@@ -2,20 +2,32 @@
 
 Guida tecnica interattiva e personale per la stampa 3D FDM, ottimizzata per **Anycubic Kobra X** (ugello `0.4 mm` in acciaio temprato, piatto PEI ruvido), **Anycubic Slicer Next**, **Autodesk Fusion 360** e **Tinkercad**.
 
-- **Versione attuale:** `v0.1.0`
+- **Versione attuale:** `v0.2.0`
 - **Stack:** Vanilla HTML5, CSS3, JavaScript ES6+ (Zero Build Step, Offline PWA)
-- **Pubblicazione prevista:** `https://debartoloa.github.io/LayerZero3D/`
+- **Pubblicazione live:** `https://debartoloa.github.io/LayerZero3D/`
+
+---
+
+## Sezioni della Guida
+
+1. **Profili Filamenti & Velocità:** `eSUN PETG+`, `eSUN PETG Basic (High-Speed)`, `SUNLU PLA+ v.2`, `Creality PETG Refill`.
+2. **Preset "TOP" Supporti ad Albero per PETG:** parametri esatti per distacco pulito + schema comparativo zoomabile (`assets/img/supporti.jpg`).
+3. **Adesione al Piatto PEI & Tesa (Brim):** configurazione tesa facile (`0,1 mm`), pulizia PEI, checklist pre-stampa e schema comparativo zoomabile (`assets/img/tesa.jpg`).
+4. **Risoluzione Problemi — Warping (Imbarcamento):** illustrazione tecnica espandibile (`assets/img/warping.jpg`), le 3 cause principali, rimedi collaudati (Bottom Shell Layers 3–4, Giroide 15–25%, Brim/Mouse Ears, piatto a temperatura costante) e checklist anti-warping.
+5. **Guida ai Formati di Esportazione (CAD → Slicer):** confronto pratico tra `3MF`, `STEP` (deflessione lineare `0,003 mm`, angolare `0,50`, opzione *Dividi composti*) e `STL`.
+6. **Tecniche CAD & Design per FDM:** *Sacrificial Bridging* `0,2 mm` in Fusion 360, Viti Metriche ISO M5 su Tinkercad con calcolatore rotazioni live, scorciatoia `F` nello slicer.
+7. **Manutenzione Meccanica Kobra X:** sintomi, intervalli, lubrificanti PTFE / litio bianco, divieto WD-40 e checklist interattiva.
 
 ---
 
 ## Funzionalità Principali
 
-- **Dark Maker UI ad alto contrasto:** leggibile anche da smartphone accanto alla stampante, senza colori arcobaleno.
+- **Dark Maker UI ad alto contrasto:** CSS Variables con accenti `#00d2ff` (cyan) e `#ff6b00` (orange), leggibile anche da smartphone accanto alla stampante.
+- **Illustrazioni tecniche zoomabili:** Lightbox/Modal integrato per ispezionare gli schemi su Warping, Supporti PETG e Tesa.
 - **Navigazione rapida:** sidebar fissa su desktop con scroll-spy attivo e drawer collassabile su mobile.
-- **Ricerca istantanea:** filtra materiali, parametri slicer, tecniche CAD o soluzioni (`PETG`, `bridging`, `tesa`, `M5`, `WD-40`) con scorciatoia `/` o `Ctrl+K`.
+- **Ricerca istantanea:** filtra materiali, parametri slicer, formati o soluzioni (`warping`, `imbarcamento`, `3mf`, `step`, `deflection`, `mouse ears`, `PETG`, `tesa`, `M5`) con scorciatoia `/` o `Ctrl+K`.
 - **Copia rapida 1-tap:** pulsanti **Copia** sui parametri chiave di Anycubic Slicer Next.
-- **Checklist persistenti:** controlli pre-stampa e manutenzione Kobra X salvati automaticamente in `localStorage`.
-- **Calcolatore Rotazioni ISO (Tinkercad):** calcola istantaneamente i giri (`Turns = Lunghezza / Passo`) per viti metriche M5 e altri passi.
+- **Checklist persistenti:** controlli pre-stampa, anti-warping e manutenzione Kobra X salvati automaticamente in `localStorage`.
 - **Installabile come PWA:** funziona anche offline grazie a `manifest.json` e `sw.js`.
 
 ---
@@ -24,9 +36,14 @@ Guida tecnica interattiva e personale per la stampa 3D FDM, ottimizzata per **An
 
 ```text
 LayerZero3D/
-├── index.html               # Struttura semantica e contenuti tecnici (5 sezioni)
-├── styles.css               # Tema Dark Maker UI, layout responsive e tabelle
-├── app.js                   # Ricerca, copia appunti, scroll-spy, checklist e calcolatore
+├── index.html               # Struttura semantica e contenuti tecnici (7 sezioni)
+├── styles.css               # Tema Dark Maker UI (#00d2ff / #ff6b00), lightbox e responsive
+├── app.js                   # Ricerca, copia appunti, scroll-spy, checklist, calcolatore e lightbox
+├── assets/
+│   └── img/
+│       ├── warping.jpg      # Illustrazione tecnica Warping (cause e rimedi)
+│       ├── supporti.jpg     # Confronto visivo supporti PETG saldati vs distacco facile
+│       └── tesa.jpg         # Confronto visivo tesa incollata vs spazio 0,1 mm
 ├── manifest.json            # Configurazione PWA (installabile su iOS/Android)
 ├── sw.js                    # Service Worker (Network-First con fallback offline)
 ├── icon-192.png             # Icona PWA 192x192

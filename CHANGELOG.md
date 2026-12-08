@@ -2,6 +2,18 @@
 
 Tutte le modifiche rilevanti a **LayerZero3D** sono documentate in questo file secondo il formato [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-08
+
+### Added
+- **Nuova Sezione 04 — Risoluzione Problemi: Warping (Imbarcamento):** spiegazione del fenomeno, le 3 cause principali, rimedi collaudati con pulsanti copia-valore (Bottom Shell Layers `3–4`, Giroide `15–25%`, Tesa esterna `6–8 mm` / gap `0,1 mm`, *Mouse Ears*, piatto costante `80 °C` PETG / `65 °C` PLA+, pulizia PEI) e checklist anti-warping salvata in `localStorage`.
+- **Nuova Sezione 05 — Guida ai Formati di Esportazione (CAD → Slicer):** confronto pratico tra `3MF`, `STEP` (deflessione lineare `0,003 mm`, deflessione angolare `0,50`, opzione *Dividi composti*) e `STL`.
+- **Illustrazioni tecniche integrate con Lightbox zoomabile:** `assets/img/warping.jpg`, `assets/img/supporti.jpg` e `assets/img/tesa.jpg` espandibili a schermo intero con chiusura via pulsante, backdrop o tasto `Esc`.
+
+### Changed
+- Aggiornata la palette CSS Variables Dark Maker UI con accenti tecnici `#00d2ff` (cyan) e `#ff6b00` (orange).
+- Aggiornati sidebar, filtri rapidi e ricerca istantanea per supportare `warping`, `imbarcamento`, `3mf`, `step`, `deflection`, `mouse ears`.
+- Aggiornata cache Service Worker (`layerzero3d-v0.2.0`) per includere le illustrazioni offline.
+
 ## [0.1.0] - 2026-12-08
 
 ### Added

@@ -6,7 +6,7 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = 'v0.1.0';
+  const APP_VERSION = 'v0.2.0';
   const STORAGE_KEY = 'layerzero3d_checklists_v1';
 
   /* ========================================================================
@@ -395,7 +395,62 @@
   }
 
   /* ========================================================================
-     8. Service Worker Registration (Offline PWA Support)
+     8. Lightbox Modal for Technical Illustrations
+     ======================================================================== */
+  function initLightbox() {
+    const modal = document.getElementById('lightbox-modal');
+    const imgEl = document.getElementById('lightbox-img');
+    const captionEl = document.getElementById('lightbox-caption');
+    const closeBtn = document.getElementById('lightbox-close-btn');
+
+    if (!modal || !imgEl) return;
+
+    let lastTrigger = null;
+
+    function openLightbox(trigger) {
+      const src = trigger.dataset.lightboxSrc;
+      if (!src) return;
+      const title = trigger.dataset.lightboxTitle || '';
+      const thumbImg = trigger.querySelector('img');
+
+      lastTrigger = trigger;
+      imgEl.src = src;
+      imgEl.alt = thumbImg ? thumbImg.alt : title;
+      if (captionEl) captionEl.textContent = title;
+      modal.hidden = false;
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeLightbox() {
+      if (modal.hidden) return;
+      modal.hidden = true;
+      imgEl.src = '';
+      if (lastTrigger) {
+        lastTrigger.focus();
+        lastTrigger = null;
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('.lightbox-trigger');
+      if (trigger) {
+        openLightbox(trigger);
+        return;
+      }
+      if (e.target.closest('[data-lightbox-close]')) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.hidden) {
+        closeLightbox();
+      }
+    });
+  }
+
+  /* ========================================================================
+     9. Service Worker Registration (Offline PWA Support)
      ======================================================================== */
   function registerServiceWorker() {
     if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
@@ -418,6 +473,7 @@
     initCopyButtons();
     initChecklists();
     initTurnsCalculator();
+    initLightbox();
     registerServiceWorker();
   });
 })();

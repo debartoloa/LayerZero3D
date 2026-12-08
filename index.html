@@ -17,7 +17,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link rel="apple-touch-icon" href="./icon-192.png">
-  <link rel="stylesheet" href="./styles.css?v=0.1.0">
+  <link rel="stylesheet" href="./styles.css?v=0.2.0">
 </head>
 <body>
   <div id="app-container" class="app-shell">
@@ -86,19 +86,37 @@
           </svg>
           <span>3. Adesione PEI &amp; Tesa</span>
         </a>
+        <a href="#warping" class="nav-link" data-section="warping">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 17c4 0 5-5 9-5s5 5 9 5"></path>
+            <path d="M3 20h18"></path>
+            <path d="M12 4v5"></path>
+            <polyline points="9 6 12 3 15 6"></polyline>
+          </svg>
+          <span>4. Warping &amp; Adesione</span>
+        </a>
+        <a href="#formati" class="nav-link" data-section="formati">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="8" y1="13" x2="16" y2="13"></line>
+            <line x1="8" y1="17" x2="13" y2="17"></line>
+          </svg>
+          <span>5. Formati Esportazione</span>
+        </a>
         <a href="#cad" class="nav-link" data-section="cad">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
             <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
             <line x1="12" y1="22.08" x2="12" y2="12"></line>
           </svg>
-          <span>4. CAD &amp; Design FDM</span>
+          <span>6. CAD &amp; Design FDM</span>
         </a>
         <a href="#manutenzione" class="nav-link" data-section="manutenzione">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
           </svg>
-          <span>5. Manutenzione Kobra X</span>
+          <span>7. Manutenzione Kobra X</span>
         </a>
       </nav>
 
@@ -114,7 +132,7 @@
         </div>
         <div class="sidebar-meta">
           <span>Anycubic Slicer Next</span>
-          <span class="version-pill" data-app-version>v0.1.0</span>
+          <span class="version-pill" data-app-version>v0.2.0</span>
         </div>
       </div>
     </aside>
@@ -141,7 +159,7 @@
               id="search-input"
               class="search-input"
               type="search"
-              placeholder="Cerca parametri, materiali, soluzioni (es. PETG, bridging, tesa, M5, WD-40)..."
+              placeholder="Cerca parametri, materiali, soluzioni (es. warping, 3mf, step, mouse ears, PETG, tesa, M5)..."
               autocomplete="off"
               spellcheck="false"
               aria-label="Filtra parametri, materiali o soluzioni"
@@ -174,12 +192,13 @@
           </p>
           <div class="quick-filters" aria-label="Filtri rapidi">
             <button type="button" class="chip-btn" data-quick-search="PETG">PETG</button>
-            <button type="button" class="chip-btn" data-quick-search="PLA+">PLA+ v.2</button>
+            <button type="button" class="chip-btn" data-quick-search="warping">Warping</button>
+            <button type="button" class="chip-btn" data-quick-search="mouse ears">Mouse Ears</button>
+            <button type="button" class="chip-btn" data-quick-search="step">STEP / 3MF</button>
             <button type="button" class="chip-btn" data-quick-search="supporti">Supporti Albero</button>
             <button type="button" class="chip-btn" data-quick-search="tesa">Tesa / Brim</button>
             <button type="button" class="chip-btn" data-quick-search="bridging">Bridging 0.2</button>
             <button type="button" class="chip-btn" data-quick-search="M5">Vite M5</button>
-            <button type="button" class="chip-btn" data-quick-search="PTFE">Lubrificazione</button>
           </div>
         </section>
 
@@ -191,7 +210,7 @@
             <line x1="8" y1="11" x2="14" y2="11"></line>
           </svg>
           <h2>Nessun parametro trovato</h2>
-          <p>Nessun blocco corrisponde a <strong id="search-empty-term"></strong>. Prova con termini come <code>PETG</code>, <code>0,24</code>, <code>tesa</code>, <code>M5</code> o <code>PTFE</code>.</p>
+          <p>Nessun blocco corrisponde a <strong id="search-empty-term"></strong>. Prova con termini come <code>warping</code>, <code>3mf</code>, <code>step</code>, <code>mouse ears</code>, <code>PETG</code> o <code>0,24</code>.</p>
           <button id="search-reset-btn" class="btn-primary" type="button">Mostra tutti i contenuti</button>
         </div>
 
@@ -427,6 +446,30 @@
             </div>
           </div>
 
+          <figure class="figure-card searchable-item" data-keywords="supporti albero petg saldati incollati distacco facile velcro distanza z 0.2 0.24 0.28 interfaccia 3 strati rettilineo schema illustrazione">
+            <button
+              type="button"
+              class="figure-btn lightbox-trigger"
+              data-lightbox-src="./assets/img/supporti.jpg"
+              data-lightbox-title="Supporti in PETG: Saldati (Z 0,1–0,2 mm) vs Distacco Facile (Z 0,24–0,28 mm + 3 strati interfaccia)"
+              aria-label="Espandi schema visivo supporti PETG"
+            >
+              <img src="./assets/img/supporti.jpg" alt="Confronto visivo tra supporti PETG saldati con distanza Z troppo ridotta e supporti a distacco facile con distanza Z 0,24 mm e 3 strati di interfaccia rettilinei" loading="lazy">
+              <span class="zoom-badge" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  <line x1="11" y1="8" x2="11" y2="14"></line>
+                  <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
+                Espandi schema
+              </span>
+            </button>
+            <figcaption class="figure-caption">
+              <strong>Confronto Supporti Tree PETG:</strong> differenza tra supporti che si saldano (distanza Z &le; 0,2 mm) e preset a distacco pulito (<code>Z 0,24–0,28 mm</code> + <code>3</code> strati interfaccia + spaziatura <code>0,2 mm</code>). Clicca per ingrandire.
+            </figcaption>
+          </figure>
+
           <div class="card card-featured searchable-item" data-keywords="supporti albero tree petg angolo soglia 30 top z distance distanza z superiore 0,24 0.24 0,28 0.28 strati interfaccia 3 4 rettilineo rectilinear spaziatura 0,2 0.2 xy 0,7 1,0 rami punta 0,8 1 mm densita 30% diametro 2 mm">
             <div class="card-header card-header-inline">
               <div>
@@ -552,6 +595,30 @@
             </div>
           </div>
 
+          <figure class="figure-card searchable-item" data-keywords="tesa brim incollata fusa 0.0 0.1 mm spazio distacco pellicola schema illustrazione adesione">
+            <button
+              type="button"
+              class="figure-btn lightbox-trigger"
+              data-lightbox-src="./assets/img/tesa.jpg"
+              data-lightbox-title="Tesa / Brim: Incollata al pezzo (0,0 mm) vs Facile da staccare come pellicola (spazio 0,1 mm)"
+              aria-label="Espandi schema visivo Tesa e Brim"
+            >
+              <img src="./assets/img/tesa.jpg" alt="Confronto visivo tra tesa incollata a 0,0 mm difficile da rimuovere e tesa con micro-intercapedine 0,1 mm che si stacca pulita come una pellicola" loading="lazy">
+              <span class="zoom-badge" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  <line x1="11" y1="8" x2="11" y2="14"></line>
+                  <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
+                Espandi schema
+              </span>
+            </button>
+            <figcaption class="figure-caption">
+              <strong>Tesa incollata (0,0 mm) vs Tesa facile (0,1 mm):</strong> una micro-intercapedine di <code>0,1 mm</code> blocca il pezzo sul piatto PEI e lascia il bordo pulito senza usare lame. Clicca per ingrandire.
+            </figcaption>
+          </figure>
+
           <div class="cards-grid cards-grid-2">
             <!-- Parametri Brim -->
             <article class="card searchable-item" data-keywords="tesa brim adesione solo tesa esterna outer brim only 5 8 mm spazio tesa oggetto 0,1 0.1 pellicola flusso 1.0 bulloni perni leva">
@@ -669,11 +736,265 @@
         </section>
 
         <!-- ================================================================ -->
-        <!-- SECTION 4: TECNICHE CAD & DESIGN PER FDM                         -->
+        <!-- SECTION 4: RISOLUZIONE PROBLEMI: WARPING (IMBARCAMENTO)          -->
+        <!-- ================================================================ -->
+        <section id="warping" class="guide-section" data-section-id="warping">
+          <div class="section-header">
+            <div class="section-index section-index-orange">04</div>
+            <div>
+              <h2 class="section-title">Risoluzione Problemi: Warping (Imbarcamento)</h2>
+              <p class="section-desc">Perché gli spigoli e i lati si sollevano dal piatto PEI e come eliminare definitivamente il ritiro termico.</p>
+            </div>
+          </div>
+
+          <figure class="figure-card figure-card-orange searchable-item" data-keywords="warping imbarcamento spigoli sollevati ritiro termico correnti aria mouse ears orecchie di topo giroide gyroid brim tesa piatto 80 65 schema illustrazione">
+            <button
+              type="button"
+              class="figure-btn lightbox-trigger"
+              data-lightbox-src="./assets/img/warping.jpg"
+              data-lightbox-title="Problema Warping (Imbarcamento): Cause del ritiro termico e rimedi collaudati su piatto PEI"
+              aria-label="Espandi illustrazione tecnica sul Warping"
+            >
+              <img src="./assets/img/warping.jpg" alt="Illustrazione tecnica del fenomeno warping: a sinistra ritiro termico, correnti d'aria e angoli a 90 gradi; a destra rimedi con brim, mouse ears, giroide 15-25% e piatto caldo costante" loading="lazy">
+              <span class="zoom-badge zoom-badge-orange" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  <line x1="11" y1="8" x2="11" y2="14"></line>
+                  <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
+                Espandi illustrazione
+              </span>
+            </button>
+            <figcaption class="figure-caption">
+              <strong>Fenomeno del Warping:</strong> mentre gli strati superiori si raffreddano, la plastica si contrae generando trazione verso l'alto che supera l'adesione del piatto PEI sugli spigoli. Clicca per lo zoom ad alta definizione.
+            </figcaption>
+          </figure>
+
+          <div class="cards-grid cards-grid-2">
+            <!-- Cause Principali & Checklist Anti-Warping -->
+            <article class="card searchable-item" data-keywords="warping imbarcamento cause principali layer pieni inferiori 5+ angoli vivi 90 gradi correnti aria sbalzi termici ritiro contrazione">
+              <div class="card-header">
+                <div>
+                  <div class="card-badges">
+                    <span class="badge badge-orange">Diagnosi Cause</span>
+                    <span class="badge badge-neutral">Ritiro Termico</span>
+                  </div>
+                  <h3 class="card-title">Le 3 Cause Principali del Warping</h3>
+                  <p class="card-subtitle">Quando gli strati caldi si raffreddano, si ritirano tirando verso l'interno e sollevando gli angoli dal PEI.</p>
+                </div>
+              </div>
+
+              <ol class="step-list step-list-orange">
+                <li>
+                  <span class="step-num step-num-orange">1</span>
+                  <div><strong>Troppi layer pieni inferiori:</strong> <code>5+</code> strati massicci alla base accumulano un'enorme forza di contrazione durante il raffreddamento.</div>
+                </li>
+                <li>
+                  <span class="step-num step-num-orange">2</span>
+                  <div><strong>Angoli vivi a 90° su geometrie ampie:</strong> concentrano le tensioni di trazione in un punto ridotto, innescando il distacco dello spigolo.</div>
+                </li>
+                <li>
+                  <span class="step-num step-num-orange">3</span>
+                  <div><strong>Correnti d'aria e sbalzi termici:</strong> finestre aperte, climatizzatori o cali di temperatura del piatto dopo il 1° strato accelerano il ritiro differenziale.</div>
+                </li>
+              </ol>
+
+              <div class="checklist-header">
+                <span class="checklist-counter" data-checklist-counter="warping">0 / 4 verificati</span>
+                <button type="button" class="text-btn" data-checklist-reset="warping">Reimposta</button>
+              </div>
+
+              <ul class="checklist" data-checklist-group="warping">
+                <li>
+                  <label class="check-item">
+                    <input type="checkbox" data-check-id="warp-bottom-layers">
+                    <span class="check-box" aria-hidden="true"></span>
+                    <span class="check-text">Guscio inferiore limitato a <strong>3–4 layer</strong> e riempimento <strong>Giroide 15–25%</strong></span>
+                  </label>
+                </li>
+                <li>
+                  <label class="check-item">
+                    <input type="checkbox" data-check-id="warp-brim-ears">
+                    <span class="check-box" aria-hidden="true"></span>
+                    <span class="check-text">Tesa esterna (<code>6–8 mm</code>, gap <code>0,1 mm</code>) oppure <strong>Mouse Ears</strong> sugli angoli a 90°</span>
+                  </label>
+                </li>
+                <li>
+                  <label class="check-item">
+                    <input type="checkbox" data-check-id="warp-bed-const">
+                    <span class="check-box" aria-hidden="true"></span>
+                    <span class="check-text">Temperatura piatto costante (<code>80 °C</code> PETG / <code>65 °C</code> PLA+) e zero correnti d'aria</span>
+                  </label>
+                </li>
+                <li>
+                  <label class="check-item">
+                    <input type="checkbox" data-check-id="warp-pei-clean">
+                    <span class="check-box" aria-hidden="true"></span>
+                    <span class="check-text">Piatto PEI lavato con detersivo piatti + risciacquo finale con IPA</span>
+                  </label>
+                </li>
+              </ul>
+            </article>
+
+            <!-- Soluzioni Collaudate con Copia-Valore -->
+            <article class="card card-featured searchable-item" data-keywords="soluzioni warping bottom shell layers 3 4 giroide gyroid 15 25 tesa brim 6 8 mm 0,1 mouse ears orecchie di topo piatto costante 80 petg 65 pla+ ipa detersivo">
+              <div class="card-header">
+                <div>
+                  <div class="card-badges">
+                    <span class="badge badge-accent">Soluzioni Collaudate</span>
+                    <span class="badge badge-neutral">Anycubic Slicer Next</span>
+                  </div>
+                  <h3 class="card-title">Rimedi Anti-Warping (Pronti da Copiare)</h3>
+                  <p class="card-subtitle">Impostazioni verificate per azzerare il sollevamento su pezzi larghi e basi piatte.</p>
+                </div>
+              </div>
+
+              <div class="param-list">
+                <div class="param-row">
+                  <div class="param-label">Strati guscio inferiore<br><small>Bottom Shell Layers</small></div>
+                  <div class="param-value-group">
+                    <span class="mono-val highlight-val">3 – 4 max</span>
+                    <button type="button" class="copy-btn" data-copy="3"><span class="copy-label">Copia</span></button>
+                  </div>
+                </div>
+                <div class="param-row">
+                  <div class="param-label">Riempimento consigliato<br><small>Evita 100% o pattern densi</small></div>
+                  <div class="param-value-group">
+                    <span class="mono-val highlight-val">Giroide 15–25%</span>
+                    <button type="button" class="copy-btn" data-copy="Gyroid 20%"><span class="copy-label">Copia</span></button>
+                  </div>
+                </div>
+                <div class="param-row">
+                  <div class="param-label">Tesa facile anti-warping<br><small>Solo esterna · Gap 0,1 mm</small></div>
+                  <div class="param-value-group">
+                    <span class="mono-val">6–8 mm / 0,1 mm</span>
+                    <button type="button" class="copy-btn" data-copy="Outer brim only | 8 mm | 0.1 mm"><span class="copy-label">Copia</span></button>
+                  </div>
+                </div>
+                <div class="param-row">
+                  <div class="param-label">Ancoraggio selettivo angoli<br><small>Alternativa alla tesa completa</small></div>
+                  <div class="param-value-group">
+                    <span class="mono-val highlight-orange">Mouse Ears</span>
+                    <button type="button" class="copy-btn" data-copy="Mouse Ears"><span class="copy-label">Copia</span></button>
+                  </div>
+                </div>
+                <div class="param-row">
+                  <div class="param-label">Piatto a temperatura costante<br><small>Non far scendere dopo il 1° layer</small></div>
+                  <div class="param-value-group">
+                    <span class="temp-badge temp-badge-orange">80 °C PETG · 65 °C PLA+</span>
+                    <button type="button" class="copy-btn" data-copy="80"><span class="copy-label">Copia</span></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-note card-note-orange">
+                <strong>Pulizia PEI obbligatoria:</strong> lavaggio con <strong>detersivo per piatti</strong> sgrassante + passata finale con <strong>alcol isopropilico (IPA)</strong> prima di ogni stampa ampia.
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 5: GUIDA AI FORMATI DI ESPORTAZIONE (CAD -> SLICER)      -->
+        <!-- ================================================================ -->
+        <section id="formati" class="guide-section" data-section-id="formati">
+          <div class="section-header">
+            <div class="section-index">05</div>
+            <div>
+              <h2 class="section-title">Guida ai Formati di Esportazione (CAD &rarr; Slicer)</h2>
+              <p class="section-desc">Quando e perché scegliere <code>3MF</code>, <code>STEP</code> o <code>STL</code> nel passaggio da Fusion 360 / Tinkercad ad Anycubic Slicer Next.</p>
+            </div>
+          </div>
+
+          <div class="cards-grid cards-grid-3">
+            <!-- 3MF -->
+            <article class="card card-featured searchable-item" data-keywords="3mf .3mf formato moderno raccomandato anycubic slicer precisione unita mm geometrie curve corpi multipli esportazione cad">
+              <div class="card-header">
+                <div>
+                  <div class="card-badges">
+                    <span class="badge badge-accent">Raccomandato</span>
+                    <span class="badge badge-neutral">*.3mf</span>
+                  </div>
+                  <h3 class="card-title">3MF — Standard Moderno</h3>
+                  <p class="card-subtitle">Scelta predefinita per Anycubic Slicer Next</p>
+                </div>
+              </div>
+              <ul class="bullet-list">
+                <li>Conserva <strong>precisione geometrica</strong> e <strong>unità in mm</strong> senza errori di scala.</li>
+                <li>Preserva al meglio <strong>geometrie curve</strong> e <strong>corpi multipli</strong> nello stesso file.</li>
+                <li>File compatto e moderno, ideale per il workflow quotidiano CAD &rarr; Slicer.</li>
+              </ul>
+            </article>
+
+            <!-- STEP -->
+            <article class="card card-orange-accent searchable-item" data-keywords="step stp .stp .step cad puro asole filettature precisione deflessione lineare deflection 0,003 0.003 deflessione angolare 0,50 0.50 dividi composti split compounds assiemi">
+              <div class="card-header">
+                <div>
+                  <div class="card-badges">
+                    <span class="badge badge-orange">CAD Puro</span>
+                    <span class="badge badge-neutral">*.stp / *.step</span>
+                  </div>
+                  <h3 class="card-title">STEP — Massima Precisione</h3>
+                  <p class="card-subtitle">Perfetto per asole, fori e filettature meccaniche</p>
+                </div>
+              </div>
+
+              <div class="param-list">
+                <div class="param-row">
+                  <div class="param-label">Deflessione lineare<br><small>Precisione / velocità</small></div>
+                  <div class="param-value-group">
+                    <span class="mono-val highlight-val">0,003 mm</span>
+                    <button type="button" class="copy-btn" data-copy="0.003"><span class="copy-label">Copia</span></button>
+                  </div>
+                </div>
+                <div class="param-row">
+                  <div class="param-label">Deflessione angolare<br><small>Curve fluide</small></div>
+                  <div class="param-value-group">
+                    <span class="mono-val highlight-val">0,50</span>
+                    <button type="button" class="copy-btn" data-copy="0.50"><span class="copy-label">Copia</span></button>
+                  </div>
+                </div>
+                <div class="param-row">
+                  <div class="param-label">Dividi composti</div>
+                  <div class="param-value-group">
+                    <span class="mono-val">OFF (corpo unico)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-note card-note-orange">
+                Attiva <strong>"Dividi composti"</strong> solo quando importi <strong>assiemi multi-parte</strong> che vuoi separare sul piatto.
+              </div>
+            </article>
+
+            <!-- STL -->
+            <article class="card searchable-item" data-keywords="stl .stl vecchio standard mesh triangoli sfaccettature fori curve bassa risoluzione esportazione">
+              <div class="card-header">
+                <div>
+                  <div class="card-badges">
+                    <span class="badge badge-warn">Legacy</span>
+                    <span class="badge badge-neutral">*.stl</span>
+                  </div>
+                  <h3 class="card-title">STL — Solo se Inevitabile</h3>
+                  <p class="card-subtitle">Vecchio standard a mesh di triangoli</p>
+                </div>
+              </div>
+              <ul class="bullet-list">
+                <li>Usare solo quando il software o la sorgente non offre <code>3MF</code> o <code>STEP</code>.</li>
+                <li><strong>Rischio sfaccettature</strong> evidenti su fori, raccordi e curve se esportato a bassa risoluzione.</li>
+                <li>Non salva unità di misura native né struttura di assiemi/corpi multipli.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 6: TECNICHE CAD & DESIGN PER FDM                         -->
         <!-- ================================================================ -->
         <section id="cad" class="guide-section" data-section-id="cad">
           <div class="section-header">
-            <div class="section-index">04</div>
+            <div class="section-index">06</div>
             <div>
               <h2 class="section-title">Tecniche CAD &amp; Design per FDM</h2>
               <p class="section-desc">Accorgimenti pratici in <strong>Autodesk Fusion 360</strong>, <strong>Tinkercad</strong> e <strong>Anycubic Slicer Next</strong>.</p>
@@ -821,11 +1142,11 @@
         </section>
 
         <!-- ================================================================ -->
-        <!-- SECTION 5: MANUTENZIONE MECCANICA KOBRA X                        -->
+        <!-- SECTION 7: MANUTENZIONE MECCANICA KOBRA X                        -->
         <!-- ================================================================ -->
         <section id="manutenzione" class="guide-section" data-section-id="manutenzione">
           <div class="section-header">
-            <div class="section-index">05</div>
+            <div class="section-index">07</div>
             <div>
               <h2 class="section-title">Manutenzione Meccanica Kobra X</h2>
               <p class="section-desc">Diagnosi rapida dei sintomi, intervalli di lubrificazione e prodotti approvati.</p>
@@ -941,7 +1262,7 @@
           <div class="footer-left">
             <strong>LayerZero3D</strong>
             <span class="footer-sep" aria-hidden="true">·</span>
-            <span class="version-pill" data-app-version>v0.1.0</span>
+            <span class="version-pill" data-app-version>v0.2.0</span>
           </div>
           <div class="footer-right">
             <a href="https://github.com/debartoloa" target="_blank" rel="noopener noreferrer" class="footer-link">
@@ -956,9 +1277,28 @@
     </div>
   </div>
 
+  <!-- Lightbox Modal for Technical Illustrations -->
+  <div id="lightbox-modal" class="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-toolbar">
+        <span id="lightbox-caption" class="lightbox-caption"></span>
+        <button id="lightbox-close-btn" class="icon-btn" type="button" data-lightbox-close aria-label="Chiudi anteprima ingrandita">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="" alt="">
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="./app.js?v=0.1.0" defer></script>
+  <script src="./app.js?v=0.2.0" defer></script>
 </body>
 </html>
