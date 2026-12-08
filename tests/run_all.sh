@@ -58,8 +58,8 @@ if command -v node >/dev/null 2>&1; then
 fi
 
 # Verify version alignment
-grep -q "v0.3.0" index.html && echo "[OK] Version v0.3.0 present in index.html"
-grep -q "v0.3.0" app.js && echo "[OK] Version v0.3.0 present in app.js"
-grep -q "v0.3.0" sw.js && echo "[OK] Version v0.3.0 present in sw.js"
+grep -q "v0.4.0" index.html && echo "[OK] Version v0.4.0 present in index.html"
+grep -q "v0.4.0" app.js && echo "[OK] Version v0.4.0 present in app.js"
+grep -q "v0.4.0" sw.js && echo "[OK] Version v0.4.0 present in sw.js"
 
 echo "=== ALL CHECKS PASSED ==="

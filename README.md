@@ -2,7 +2,7 @@
 
 Guida tecnica interattiva e personale per la stampa 3D FDM, ottimizzata per **Anycubic Kobra X** (ugello `0.4 mm` in acciaio temprato, piatto PEI ruvido), **Anycubic Slicer Next**, **Autodesk Fusion 360** e **Tinkercad**.
 
-- **Versione attuale:** `v0.3.0`
+- **Versione attuale:** `v0.4.0`
 - **Stack:** Vanilla HTML5, CSS3, JavaScript ES6+ (Zero Build Step, Offline PWA)
 - **Pubblicazione live:** `https://debartoloa.github.io/LayerZero3D/`
 
@@ -15,7 +15,7 @@ Guida tecnica interattiva e personale per la stampa 3D FDM, ottimizzata per **An
 3. **Adesione al Piatto PEI & Tesa (Brim):** configurazione tesa facile (`0,1 mm`), pulizia PEI, checklist pre-stampa e schema comparativo zoomabile (`assets/img/tesa.jpg`).
 4. **Risoluzione Problemi — Warping (Imbarcamento):** illustrazione tecnica espandibile (`assets/img/warping.jpg`), le 3 cause principali, rimedi collaudati (Bottom Shell Layers 3–4, riempimento Giroide 15–25% che distribuisce le tensioni termiche senza tirare gli angoli, Brim/Mouse Ears, piatto a temperatura costante) e checklist anti-warping.
 5. **Guida ai Formati di Esportazione (CAD → Slicer):** confronto pratico tra `3MF`, `STEP` (deflessione lineare `0,003 mm`, angolare `0,50`, opzione *Dividi composti*) e `STL`.
-6. **Tecniche CAD & Design per FDM:** *Sacrificial Bridging* `0,2 mm` in Fusion 360, Viti Metriche ISO M5 su Tinkercad con calcolatore rotazioni live, scorciatoia `F` nello slicer e **sotto-sezione 6.B Tolleranze Incastri Meccanici (Fusion 360 / PETG)** con regola dell'Offset (`Q`), tabella tolleranze calibrate (`-0,05` / `-0,08` / `-0,10` / `-0,15 mm`), micro-nervature di frizione (`0,15–0,20 mm`) / *snap-fit* e illustrazione zoomabile (`assets/img/tolleranze.jpg`).
+6. **Tecniche CAD & Design per FDM:** *Sacrificial Bridging* `0,2 mm` in Fusion 360, Viti Metriche ISO M5 su Tinkercad con calcolatore rotazioni live, scorciatoia `F` nello slicer e **sotto-sezione 6.B Tolleranze Incastri Meccanici (Fusion 360 / PETG & PLA)** con regola dell'Offset (`Q`), tabelle tolleranze calibrate distinte per **PETG** (`-0,05` / `-0,08` / `-0,10` / `-0,15 mm`) e **PLA / PLA+** (`-0,02` / `-0,03 mm` fermo, `0,00` / `+0,02 mm` interferenza leggera con smusso, `-0,06` / `-0,08 mm` scorrimento preciso), micro-nervature di frizione (`0,10–0,20 mm`) / *snap-fit* e illustrazione zoomabile (`assets/img/tolleranze.jpg`).
 7. **Manutenzione Meccanica Kobra X:** sintomi, intervalli, lubrificanti PTFE / litio bianco, divieto WD-40 e checklist interattiva.
 
 ---

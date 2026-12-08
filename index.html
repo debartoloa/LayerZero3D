@@ -17,7 +17,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link rel="apple-touch-icon" href="./icon-192.png">
-  <link rel="stylesheet" href="./styles.css?v=0.3.0">
+  <link rel="stylesheet" href="./styles.css?v=0.4.0">
 </head>
 <body>
   <div id="app-container" class="app-shell">
@@ -120,7 +120,7 @@
             <path d="M14 10l4 4 4-4"></path>
             <path d="M18 14V6"></path>
           </svg>
-          <span>Tolleranze Incastri PETG</span>
+          <span>Tolleranze Incastri PETG / PLA</span>
         </a>
         <a href="#manutenzione" class="nav-link" data-section="manutenzione">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -142,7 +142,7 @@
         </div>
         <div class="sidebar-meta">
           <span>Anycubic Slicer Next</span>
-          <span class="version-pill" data-app-version>v0.3.0</span>
+          <span class="version-pill" data-app-version>v0.4.0</span>
         </div>
       </div>
     </aside>
@@ -1157,8 +1157,8 @@
           <div id="tolleranze" class="subsection-block" data-section-id="tolleranze">
             <div class="subsection-header">
               <span class="badge badge-accent">Sotto-sezione 6.B</span>
-              <h3 class="subsection-title">Tolleranze Incastri Meccanici (Fusion 360 / PETG)</h3>
-              <p class="section-desc">Come calibrare il comando <strong>Premi/Trascina</strong> (<kbd>Q</kbd>) per evitare giochi eccessivi e ottenere incastri fermi con ugello <code>0,4 mm</code> in PETG.</p>
+              <h3 class="subsection-title">Tolleranze Incastri Meccanici (Fusion 360 / PETG &amp; PLA)</h3>
+              <p class="section-desc">Come calibrare il comando <strong>Premi/Trascina</strong> (<kbd>Q</kbd>) per evitare giochi eccessivi e ottenere incastri fermi con ugello <code>0,4 mm</code> su Anycubic Kobra X (valori distinti per PETG e PLA/PLA+).</p>
             </div>
 
             <figure class="figure-card searchable-item" data-keywords="tolleranze incastri incastro petg balla gioco eccessivo 0.15 0.30 0.05 0.08 offset per lato micro-nervature nervature frizione snap-fit fusion 360 schema illustrazione">
@@ -1314,6 +1314,70 @@
                 </table>
               </div>
             </div>
+
+            <!-- Tabella Tolleranze Calibrate PLA / PLA+ -->
+            <div class="card card-orange-accent card-wide searchable-item" data-keywords="tabella tolleranze pla pla+ pla piu stretto piu stretto ugello 0,4 mm anycubic kobra x incastro fermo pressione balla -0.02 -0.03 -0,02 -0,03 0,04 0,06 interferenza leggera 0.00 +0.02 smusso imbocco elephant foot delaminazione scorrimento preciso -0.06 -0.08 -0,06 -0,08 0,12 0,16 micro-nervature 0,10 0,15">
+              <div class="card-header">
+                <div>
+                  <div class="card-badges">
+                    <span class="badge badge-orange">Valori Più Restrittivi</span>
+                    <span class="badge badge-neutral">Ugello 0,4 mm · PLA / PLA+</span>
+                  </div>
+                  <h4 class="card-title">Tolleranze Calibrate per Incastri in PLA / PLA+ (Kobra X)</h4>
+                  <p class="card-subtitle">Sul campo il PLA ritira e spancia meno del PETG: un offset di <code>-0,05 mm</code> per lato può risultare ancora lasco.</p>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="spec-table">
+                  <thead>
+                    <tr>
+                      <th>Tipo Accoppiamento (PLA)</th>
+                      <th>Offset per Lato (Q)</th>
+                      <th>Gioco Totale</th>
+                      <th>Comportamento &amp; Note</th>
+                      <th class="col-action">Copia Valore</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="row-critical">
+                      <td><strong>Incastro fermo / a pressione (PLA)</strong></td>
+                      <td><span class="mono-val highlight-orange">-0,02 / -0,03 mm</span></td>
+                      <td><span class="mono-val">0,04 – 0,06 mm</span></td>
+                      <td>Sostituisce il <code>-0,05 mm</code> quando il pezzo balla ancora.</td>
+                      <td class="col-action col-action-multi">
+                        <button type="button" class="copy-btn" data-copy="-0.02"><span class="copy-label">-0.02</span></button>
+                        <button type="button" class="copy-btn" data-copy="-0.03"><span class="copy-label">-0.03</span></button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Incastro molto saldo / interferenza leggera (PLA)</strong></td>
+                      <td><span class="mono-val highlight-orange">0,00 / +0,02 mm</span></td>
+                      <td><span class="mono-val">Interferenza leggera</span></td>
+                      <td>Solo con <strong>smusso d'imbocco (0,3–0,5 mm)</strong> e 1° strato senza <em>elephant's foot</em>, per evitare delaminazione tra i layer.</td>
+                      <td class="col-action col-action-multi">
+                        <button type="button" class="copy-btn" data-copy="0.00"><span class="copy-label">0.00</span></button>
+                        <button type="button" class="copy-btn" data-copy="+0.02"><span class="copy-label">+0.02</span></button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Scorrimento preciso (PLA)</strong></td>
+                      <td><span class="mono-val">-0,06 / -0,08 mm</span></td>
+                      <td><span class="mono-val">0,12 – 0,16 mm</span></td>
+                      <td>Scorre fluido e preciso senza giochi evidenti.</td>
+                      <td class="col-action col-action-multi">
+                        <button type="button" class="copy-btn" data-copy="-0.06"><span class="copy-label">-0.06</span></button>
+                        <button type="button" class="copy-btn" data-copy="-0.08"><span class="copy-label">-0.08</span></button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="card-note card-note-orange">
+                <strong>Nota pratica:</strong> se con <code>-0,05 mm</code> il pezzo in PLA balla ancora, scendi a <strong><code>-0,03</code></strong> o <strong><code>-0,02 mm</code></strong> per lato (oppure aggiungi micro-nervature di frizione da <strong><code>0,10–0,15 mm</code></strong>) invece di ricorrere a colla o spessori improvvisati.
+              </div>
+            </div>
           </div>
         </section>
 
@@ -1438,7 +1502,7 @@
           <div class="footer-left">
             <strong>LayerZero3D</strong>
             <span class="footer-sep" aria-hidden="true">·</span>
-            <span class="version-pill" data-app-version>v0.3.0</span>
+            <span class="version-pill" data-app-version>v0.4.0</span>
           </div>
           <div class="footer-right">
             <a href="https://github.com/debartoloa" target="_blank" rel="noopener noreferrer" class="footer-link">
@@ -1475,6 +1539,6 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="./app.js?v=0.3.0" defer></script>
+  <script src="./app.js?v=0.4.0" defer></script>
 </body>
 </html>

@@ -2,6 +2,16 @@
 
 Tutte le modifiche rilevanti a **LayerZero3D** sono documentate in questo file secondo il formato [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-08
+
+### Added
+- **Tabella Tolleranze Calibrate PLA / PLA+ (ugello `0,4 mm` — Anycubic Kobra X)** nella sotto-sezione 6.B:
+  - Incastro fermo / a pressione: `-0,02 / -0,03 mm` per lato (gioco totale `0,04 – 0,06 mm`) per sostituire il `-0,05 mm` quando il pezzo balla.
+  - Incastro molto saldo / interferenza leggera: `0,00 / +0,02 mm` per lato (con smusso d'imbocco `0,3–0,5 mm` e assenza di *elephant's foot*).
+  - Scorrimento preciso: `-0,06 / -0,08 mm` per lato (gioco totale `0,12 – 0,16 mm`).
+  - Nota pratica per evitare colla/spessori improvvisati e pulsanti **Copia** dedicati (`-0.02`, `-0.03`, `0.00`, `+0.02`, `-0.06`, `-0.08`).
+- Keyword di ricerca istantanea aggiornate (`pla più stretto`, `balla`, `-0.02`, `-0.03`, `interferenza`, `elephant's foot`, `smusso`).
+
 ## [0.3.0] - 2026-12-08
 
 ### Added
