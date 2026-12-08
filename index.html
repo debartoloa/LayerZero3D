@@ -17,7 +17,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link rel="apple-touch-icon" href="./icon-192.png">
-  <link rel="stylesheet" href="./styles.css?v=0.2.1">
+  <link rel="stylesheet" href="./styles.css?v=0.3.0">
 </head>
 <body>
   <div id="app-container" class="app-shell">
@@ -112,6 +112,16 @@
           </svg>
           <span>6. CAD &amp; Design FDM</span>
         </a>
+        <a href="#tolleranze" class="nav-link nav-sublink" data-section="tolleranze">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 6H3"></path>
+            <path d="M10 12H3"></path>
+            <path d="M10 18H3"></path>
+            <path d="M14 10l4 4 4-4"></path>
+            <path d="M18 14V6"></path>
+          </svg>
+          <span>Tolleranze Incastri PETG</span>
+        </a>
         <a href="#manutenzione" class="nav-link" data-section="manutenzione">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
@@ -132,7 +142,7 @@
         </div>
         <div class="sidebar-meta">
           <span>Anycubic Slicer Next</span>
-          <span class="version-pill" data-app-version>v0.2.1</span>
+          <span class="version-pill" data-app-version>v0.3.0</span>
         </div>
       </div>
     </aside>
@@ -159,7 +169,7 @@
               id="search-input"
               class="search-input"
               type="search"
-              placeholder="Cerca parametri, materiali, soluzioni (es. warping, 3mf, step, mouse ears, PETG, tesa, M5)..."
+              placeholder="Cerca parametri, materiali, soluzioni (es. tolleranze, incastro, offset, warping, 3mf, step, PETG)..."
               autocomplete="off"
               spellcheck="false"
               aria-label="Filtra parametri, materiali o soluzioni"
@@ -192,6 +202,7 @@
           </p>
           <div class="quick-filters" aria-label="Filtri rapidi">
             <button type="button" class="chip-btn" data-quick-search="PETG">PETG</button>
+            <button type="button" class="chip-btn" data-quick-search="tolleranze">Tolleranze</button>
             <button type="button" class="chip-btn" data-quick-search="warping">Warping</button>
             <button type="button" class="chip-btn" data-quick-search="mouse ears">Mouse Ears</button>
             <button type="button" class="chip-btn" data-quick-search="step">STEP / 3MF</button>
@@ -210,7 +221,7 @@
             <line x1="8" y1="11" x2="14" y2="11"></line>
           </svg>
           <h2>Nessun parametro trovato</h2>
-          <p>Nessun blocco corrisponde a <strong id="search-empty-term"></strong>. Prova con termini come <code>warping</code>, <code>3mf</code>, <code>step</code>, <code>mouse ears</code>, <code>PETG</code> o <code>0,24</code>.</p>
+          <p>Nessun blocco corrisponde a <strong id="search-empty-term"></strong>. Prova con termini come <code>tolleranze</code>, <code>incastro</code>, <code>warping</code>, <code>3mf</code>, <code>step</code> o <code>PETG</code>.</p>
           <button id="search-reset-btn" class="btn-primary" type="button">Mostra tutti i contenuti</button>
         </div>
 
@@ -1139,6 +1150,171 @@
               </div>
             </div>
           </article>
+
+          <!-- ============================================================== -->
+          <!-- SUB-SECTION 6B: TOLLERANZE INCASTRI MECCANICI (FUSION 360/PETG)-->
+          <!-- ============================================================== -->
+          <div id="tolleranze" class="subsection-block" data-section-id="tolleranze">
+            <div class="subsection-header">
+              <span class="badge badge-accent">Sotto-sezione 6.B</span>
+              <h3 class="subsection-title">Tolleranze Incastri Meccanici (Fusion 360 / PETG)</h3>
+              <p class="section-desc">Come calibrare il comando <strong>Premi/Trascina</strong> (<kbd>Q</kbd>) per evitare giochi eccessivi e ottenere incastri fermi con ugello <code>0,4 mm</code> in PETG.</p>
+            </div>
+
+            <figure class="figure-card searchable-item" data-keywords="tolleranze incastri incastro petg balla gioco eccessivo 0.15 0.30 0.05 0.08 offset per lato micro-nervature nervature frizione snap-fit fusion 360 schema illustrazione">
+              <button
+                type="button"
+                class="figure-btn lightbox-trigger"
+                data-lightbox-src="./assets/img/tolleranze.jpg"
+                data-lightbox-title="Tolleranze Incastri in PETG: Gioco eccessivo (-0,15 mm/lato = 0,30 mm) vs Incastro fermo (-0,05/-0,08 mm/lato + micro-nervature)"
+                aria-label="Espandi schema visivo tolleranze incastri PETG"
+              >
+                <img src="./assets/img/tolleranze.jpg" alt="Confronto visivo tra incastro PETG con gioco eccessivo (-0,15 mm per lato, 0,30 mm totali) e incastro fermo a pressione (-0,05/-0,08 mm per lato con micro-nervature di frizione da 0,15 mm)" loading="lazy">
+                <span class="zoom-badge" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                  </svg>
+                  Espandi schema
+                </span>
+              </button>
+              <figcaption class="figure-caption">
+                <strong>Tolleranze Incastri PETG:</strong> differenza tra gioco eccessivo (<code>-0,15 mm</code>/lato = <code>0,30 mm</code> totali) e incastro fermo a pressione (<code>-0,05 / -0,08 mm</code> per lato + micro-nervature da <code>0,15 mm</code>). Clicca per ingrandire.
+              </figcaption>
+            </figure>
+
+            <div class="cards-grid cards-grid-2">
+              <!-- Regola d'oro Offset Q -->
+              <article class="card card-orange-accent searchable-item" data-keywords="regola d oro offset premi trascina press pull tasto q raddoppio gioco 0,15 0,30 facce contatto fianchi laterali rilievo fusion 360 tolleranze incastro">
+                <div class="card-header">
+                  <div>
+                    <div class="card-badges">
+                      <span class="badge badge-orange">Regola d'Oro</span>
+                      <span class="badge badge-neutral">Tasto Q · Fusion 360</span>
+                    </div>
+                    <h4 class="card-title">Offset (Premi/Trascina — tasto <kbd>Q</kbd>)</h4>
+                  </div>
+                </div>
+
+                <div class="callout callout-warn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                  </svg>
+                  <p><strong>Attenzione al raddoppio del gioco:</strong> restringere di <code>0,15 mm</code> su entrambi i lati crea un gioco totale di <strong><code>0,30 mm</code></strong>, eccessivo per un incastro a pressione in PETG (il pezzo balla e si sfila).</p>
+                </div>
+
+                <ul class="bullet-list">
+                  <li>Seleziona <strong>solo le facce effettivamente a contatto</strong> (es. i due fianchi laterali del maschio o della sede).</li>
+                  <li>Evita di selezionare per errore il <strong>piano superiore del rilievo</strong>, che verrebbe abbassato compromettendo la quota in Z.</li>
+                </ul>
+              </article>
+
+              <!-- Trucco extra tenuta meccanica -->
+              <article class="card searchable-item" data-keywords="trucco extra tenuta meccanica micro-nervature nervature frizione rilievi sporgenti 0,15 0,20 0.15 0.20 dentino scatto snap-fit vibrazioni tolleranze incastro petg">
+                <div class="card-header">
+                  <div>
+                    <div class="card-badges">
+                      <span class="badge badge-accent">Extra Tenuta</span>
+                      <span class="badge badge-neutral">Anti-Vibrazione</span>
+                    </div>
+                    <h4 class="card-title">Micro-nervature di Frizione &amp; Snap-Fit</h4>
+                  </div>
+                </div>
+
+                <p class="card-subtitle">Come bloccare saldamente l'incastro sotto vibrazioni senza dover forzare l'intera parete:</p>
+
+                <div class="param-list">
+                  <div class="param-row">
+                    <div class="param-label">Sporgenza micro-nervature<br><small>Sulle pareti laterali del maschio</small></div>
+                    <div class="param-value-group">
+                      <span class="mono-val highlight-val">0,15 – 0,20 mm</span>
+                      <button type="button" class="copy-btn" data-copy="0.15"><span class="copy-label">Copia</span></button>
+                    </div>
+                  </div>
+                  <div class="param-row">
+                    <div class="param-label">Alternativa meccanica</div>
+                    <div class="param-value-group">
+                      <span class="mono-val">Dentino a scatto (Snap-Fit)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card-note">
+                  Le micro-nervature si deformano elasticamente quel tanto che basta per creare attrito localizzato, mantenendo facile l'inserimento e stabile la tenuta nel tempo.
+                </div>
+              </article>
+            </div>
+
+            <!-- Tabella Tolleranze Calibrate -->
+            <div class="card card-featured card-wide searchable-item" data-keywords="tabella tolleranze calibrate ugello 0,4 mm petg incastro fermo pressione -0.05 -0.08 0,10 0,16 scorrimento preciso -0.10 -0.12 0,20 0,24 accoppiamento libero -0.15 -0.20 0,30 0,40 gioco totale offset">
+              <div class="card-header">
+                <div>
+                  <div class="card-badges">
+                    <span class="badge badge-accent">Tabella Calibrata</span>
+                    <span class="badge badge-neutral">Ugello 0,4 mm · PETG</span>
+                  </div>
+                  <h4 class="card-title">Tolleranze Calibrate per Accoppiamenti Meccanici in PETG</h4>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="spec-table">
+                  <thead>
+                    <tr>
+                      <th>Tipo Accoppiamento</th>
+                      <th>Offset per Lato (Q)</th>
+                      <th>Gioco Totale</th>
+                      <th>Comportamento</th>
+                      <th class="col-action">Copia Valore</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="row-critical">
+                      <td><strong>Incastro fermo / a pressione</strong></td>
+                      <td><span class="mono-val highlight-val">-0,05 / -0,08 mm</span></td>
+                      <td><span class="mono-val">0,10 – 0,16 mm</span></td>
+                      <td>Entra con leggera pressione, non balla.</td>
+                      <td class="col-action col-action-multi">
+                        <button type="button" class="copy-btn" data-copy="-0.05"><span class="copy-label">-0.05</span></button>
+                        <button type="button" class="copy-btn" data-copy="-0.08"><span class="copy-label">-0.08</span></button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Scorrimento preciso</strong></td>
+                      <td><span class="mono-val">-0,10 / -0,12 mm</span></td>
+                      <td><span class="mono-val">0,20 – 0,24 mm</span></td>
+                      <td>Scorre senza attrito, minimo gioco.</td>
+                      <td class="col-action">
+                        <button type="button" class="copy-btn" data-copy="-0.10"><span class="copy-label">-0.10</span></button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Accoppiamento libero</strong></td>
+                      <td><span class="mono-val">-0,15 / -0,20 mm</span></td>
+                      <td><span class="mono-val">0,30 – 0,40 mm</span></td>
+                      <td>Entra subito ma ha gioco evidente.</td>
+                      <td class="col-action">
+                        <button type="button" class="copy-btn" data-copy="-0.15"><span class="copy-label">-0.15</span></button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Micro-nervature frizione</strong></td>
+                      <td><span class="mono-val highlight-val">+0,15 / +0,20 mm</span></td>
+                      <td><span class="mono-val">Contatto localizzato</span></td>
+                      <td>Blocca l'incastro contro vibrazioni.</td>
+                      <td class="col-action">
+                        <button type="button" class="copy-btn" data-copy="0.15"><span class="copy-label">0.15</span></button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
         </section>
 
         <!-- ================================================================ -->
@@ -1262,7 +1438,7 @@
           <div class="footer-left">
             <strong>LayerZero3D</strong>
             <span class="footer-sep" aria-hidden="true">·</span>
-            <span class="version-pill" data-app-version>v0.2.1</span>
+            <span class="version-pill" data-app-version>v0.3.0</span>
           </div>
           <div class="footer-right">
             <a href="https://github.com/debartoloa" target="_blank" rel="noopener noreferrer" class="footer-link">
@@ -1299,6 +1475,6 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="./app.js?v=0.2.1" defer></script>
+  <script src="./app.js?v=0.3.0" defer></script>
 </body>
 </html>

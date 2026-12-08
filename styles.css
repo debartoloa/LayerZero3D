@@ -1,6 +1,6 @@
 /* ==========================================================================
    LayerZero3D — Dark Maker UI (Zero-Build Vanilla CSS3)
-   Version: v0.2.1
+   Version: v0.3.0
    ========================================================================== */
 
 :root {
@@ -303,6 +303,19 @@ input {
 .nav-link svg {
   flex-shrink: 0;
   opacity: 0.85;
+}
+
+.nav-sublink {
+  margin-left: 14px;
+  min-height: 38px;
+  padding: 7px 12px;
+  font-size: 0.83rem;
+  border-left: 2px solid var(--border-subtle);
+  border-radius: 0 8px 8px 0;
+}
+
+.nav-sublink.active {
+  border-left-color: var(--accent);
 }
 
 .sidebar-footer {
@@ -1105,6 +1118,36 @@ input {
 .spec-table .col-action {
   width: 92px;
   text-align: right;
+}
+
+.spec-table .col-action-multi {
+  width: 148px;
+  white-space: nowrap;
+}
+
+.spec-table .col-action-multi .copy-btn + .copy-btn {
+  margin-left: 6px;
+}
+
+.subsection-block {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.subsection-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.subsection-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .subpanel {

@@ -2,6 +2,16 @@
 
 Tutte le modifiche rilevanti a **LayerZero3D** sono documentate in questo file secondo il formato [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-08
+
+### Added
+- **Sotto-sezione 6.B — Tolleranze Incastri Meccanici (Fusion 360 / PETG):**
+  - Regola d'oro del comando **Premi/Trascina** (`Q`) sul raddoppio del gioco e selezione delle sole facce a contatto.
+  - Tabella tolleranze calibrate per ugello `0,4 mm` in PETG (incastro fermo `-0,05 / -0,08 mm`, scorrimento preciso `-0,10 / -0,12 mm`, accoppiamento libero `-0,15 / -0,20 mm`) con pulsanti **Copia** rapidi (`-0.05`, `-0.08`, `-0.10`, `-0.15`, `0.15`).
+  - Trucco per extra tenuta meccanica con **micro-nervature di frizione** (`0,15 – 0,20 mm`) o dentino *snap-fit*.
+  - Illustrazione tecnica `assets/img/tolleranze.jpg` integrata con lightbox zoomabile e cache offline `sw.js`.
+- Sotto-voce dedicata nella sidebar (`Tolleranze Incastri PETG`), chip filtro rapido `Tolleranze` e keyword di ricerca aggiornate (`tolleranze`, `incastro`, `gioco`, `offset`, `premi trascina`, `nervature`, `snap-fit`).
+
 ## [0.2.1] - 2026-12-08
 
 ### Changed

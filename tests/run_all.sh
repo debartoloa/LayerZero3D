@@ -19,6 +19,7 @@ REQUIRED_FILES=(
   "assets/img/warping.jpg"
   "assets/img/supporti.jpg"
   "assets/img/tesa.jpg"
+  "assets/img/tolleranze.jpg"
   ".well-known/assetlinks.json"
   "README.md"
   "CHANGELOG.md"
@@ -57,8 +58,8 @@ if command -v node >/dev/null 2>&1; then
 fi
 
 # Verify version alignment
-grep -q "v0.2.1" index.html && echo "[OK] Version v0.2.1 present in index.html"
-grep -q "v0.2.1" app.js && echo "[OK] Version v0.2.1 present in app.js"
-grep -q "v0.2.1" sw.js && echo "[OK] Version v0.2.1 present in sw.js"
+grep -q "v0.3.0" index.html && echo "[OK] Version v0.3.0 present in index.html"
+grep -q "v0.3.0" app.js && echo "[OK] Version v0.3.0 present in app.js"
+grep -q "v0.3.0" sw.js && echo "[OK] Version v0.3.0 present in sw.js"
 
 echo "=== ALL CHECKS PASSED ==="

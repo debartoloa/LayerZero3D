@@ -6,7 +6,7 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = 'v0.2.1';
+  const APP_VERSION = 'v0.3.0';
   const STORAGE_KEY = 'layerzero3d_checklists_v1';
 
   /* ========================================================================
@@ -86,7 +86,7 @@
      3. Active Section Scroll-Spy
      ======================================================================== */
   function initScrollSpy() {
-    const sections = Array.from(document.querySelectorAll('.guide-section[data-section-id]'));
+    const sections = Array.from(document.querySelectorAll('.guide-section[data-section-id], .subsection-block[data-section-id]'));
     const navLinks = Array.from(document.querySelectorAll('.sidebar-nav .nav-link[data-section]'));
     if (!sections.length || !navLinks.length) return;
 
@@ -166,10 +166,14 @@
         if (isMatch) matchCount += 1;
       });
 
-      // Hide sections with zero visible items
+      // Hide sections and subsections with zero visible items
       sections.forEach((section) => {
         const visibleInSec = section.querySelectorAll('.searchable-item:not(.is-filtered-out)').length;
         section.classList.toggle('is-filtered-out', terms.length > 0 && visibleInSec === 0);
+      });
+      document.querySelectorAll('.subsection-block').forEach((sub) => {
+        const visibleInSub = sub.querySelectorAll('.searchable-item:not(.is-filtered-out)').length;
+        sub.classList.toggle('is-filtered-out', terms.length > 0 && visibleInSub === 0);
       });
 
       if (statusEl) {
