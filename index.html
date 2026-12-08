@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="LayerZero3D — Guida tecnica interattiva FDM per Anycubic Kobra X (ugello 0.4 mm acciaio temprato, piatto PEI ruvido), Anycubic Slicer Next, Fusion 360 e Tinkercad.">
+  <meta name="theme-color" content="#0b0f14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="LayerZero3D">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+
+  <title>LayerZero3D · Guida Tecnica Kobra X</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./styles.css?v=0.1.0">
+</head>
+<body>
+  <div id="app-container" class="app-shell">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Fixed Desktop Sidebar / Mobile Slide-Over Drawer -->
+    <aside id="sidebar" class="sidebar" aria-label="Indice delle sezioni">
+      <div class="sidebar-header">
+        <a href="#top" class="brand" aria-label="LayerZero3D Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L16 8H8L12 2Z"></path>
+              <path d="M12 8V12"></path>
+              <line x1="5" y1="15" x2="19" y2="15"></line>
+              <line x1="3" y1="19" x2="21" y2="19"></line>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>LayerZero3D</strong>
+            <small>Kobra X · Field Manual</small>
+          </span>
+        </a>
+        <button id="sidebar-close" class="icon-btn mobile-only" type="button" aria-label="Chiudi menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="hardware-chip" title="Configurazione macchina attiva">
+        <span class="status-dot" aria-hidden="true"></span>
+        <div>
+          <div class="hardware-chip-title">Anycubic Kobra X</div>
+          <div class="hardware-chip-meta">Nozzle 0.4 mm Steel · PEI Ruvido</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Sezioni guida">
+        <div class="nav-group-label">Indice Tecnico</div>
+        <a href="#filamenti" class="nav-link active" data-section="filamenti">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M12 3v3M12 18v3"></path>
+          </svg>
+          <span>1. Filamenti &amp; Velocità</span>
+        </a>
+        <a href="#supporti" class="nav-link" data-section="supporti">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22V12"></path>
+            <path d="M12 12L7 7"></path>
+            <path d="M12 12L17 7"></path>
+            <path d="M12 16L6 13"></path>
+            <path d="M12 16L18 13"></path>
+            <line x1="4" y1="22" x2="20" y2="22"></line>
+          </svg>
+          <span>2. Supporti Albero PETG</span>
+        </a>
+        <a href="#adesione" class="nav-link" data-section="adesione">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="15" width="18" height="5" rx="1"></rect>
+            <path d="M7 15V9h10v6"></path>
+            <path d="M9 9V5h6v4"></path>
+          </svg>
+          <span>3. Adesione PEI &amp; Tesa</span>
+        </a>
+        <a href="#cad" class="nav-link" data-section="cad">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+          </svg>
+          <span>4. CAD &amp; Design FDM</span>
+        </a>
+        <a href="#manutenzione" class="nav-link" data-section="manutenzione">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+          </svg>
+          <span>5. Manutenzione Kobra X</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-progress">
+          <div class="sidebar-progress-row">
+            <span>Checklist salvate</span>
+            <span id="sidebar-check-summary" class="mono">0/0</span>
+          </div>
+          <div class="progress-track">
+            <div id="sidebar-check-bar" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="sidebar-meta">
+          <span>Anycubic Slicer Next</span>
+          <span class="version-pill" data-app-version>v0.1.0</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="workspace" id="top">
+      <!-- Sticky Top Bar with Search -->
+      <header class="topbar">
+        <div class="topbar-inner">
+          <button id="sidebar-toggle" class="icon-btn mobile-only" type="button" aria-label="Apri indice sezioni" aria-expanded="false" aria-controls="sidebar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+
+          <div class="search-wrap" role="search">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              id="search-input"
+              class="search-input"
+              type="search"
+              placeholder="Cerca parametri, materiali, soluzioni (es. PETG, bridging, tesa, M5, WD-40)..."
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Filtra parametri, materiali o soluzioni"
+            >
+            <kbd class="search-kbd desktop-only" aria-hidden="true">/</kbd>
+            <button id="search-clear" class="search-clear" type="button" aria-label="Cancella ricerca" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <div id="search-status" class="search-status" aria-live="polite" hidden></div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main-content" id="main-content">
+        <!-- Hero Banner -->
+        <section class="hero" aria-label="Intestazione profilo stampante">
+          <div class="hero-top">
+            <span class="badge badge-accent">FDM Technical Reference</span>
+            <span class="badge badge-neutral">Anycubic Slicer Next</span>
+            <span class="badge badge-neutral">Fusion 360 &amp; Tinkercad</span>
+          </div>
+          <h1 class="hero-title">LayerZero3D — Manuale Operativo <span class="text-accent">Kobra X</span></h1>
+          <p class="hero-subtitle">
+            Parametri verificati sul campo per <strong>Anycubic Kobra X</strong> con ugello <strong>0.4 mm in acciaio temprato</strong> e <strong>piatto PEI ruvido</strong>. Tocca qualsiasi valore per copiarlo direttamente nello slicer.
+          </p>
+          <div class="quick-filters" aria-label="Filtri rapidi">
+            <button type="button" class="chip-btn" data-quick-search="PETG">PETG</button>
+            <button type="button" class="chip-btn" data-quick-search="PLA+">PLA+ v.2</button>
+            <button type="button" class="chip-btn" data-quick-search="supporti">Supporti Albero</button>
+            <button type="button" class="chip-btn" data-quick-search="tesa">Tesa / Brim</button>
+            <button type="button" class="chip-btn" data-quick-search="bridging">Bridging 0.2</button>
+            <button type="button" class="chip-btn" data-quick-search="M5">Vite M5</button>
+            <button type="button" class="chip-btn" data-quick-search="PTFE">Lubrificazione</button>
+          </div>
+        </section>
+
+        <!-- Empty Search State -->
+        <div id="search-empty" class="empty-state" hidden>
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <line x1="8" y1="11" x2="14" y2="11"></line>
+          </svg>
+          <h2>Nessun parametro trovato</h2>
+          <p>Nessun blocco corrisponde a <strong id="search-empty-term"></strong>. Prova con termini come <code>PETG</code>, <code>0,24</code>, <code>tesa</code>, <code>M5</code> o <code>PTFE</code>.</p>
+          <button id="search-reset-btn" class="btn-primary" type="button">Mostra tutti i contenuti</button>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 1: PROFILI FILAMENTI & VELOCITA                          -->
+        <!-- ================================================================ -->
+        <section id="filamenti" class="guide-section" data-section-id="filamenti">
+          <div class="section-header">
+            <div class="section-index">01</div>
+            <div>
+              <h2 class="section-title">Profili Filamenti &amp; Velocità</h2>
+              <p class="section-desc">Calibrati per ugello 0.4 mm acciaio temprato e piatto PEI ruvido in <strong>Anycubic Slicer Next</strong>.</p>
+            </div>
+          </div>
+
+          <div class="cards-grid cards-grid-2">
+            <!-- eSUN PETG+ -->
+            <article class="card card-featured searchable-item" data-keywords="esun petg+ petg plus strutturali estetici satinata opaca stringing 240 245 80 75 essiccazione 60 65 6 ore">
+              <div class="card-header">
+                <div>
+                  <div class="card-badges">
+                    <span class="badge badge-accent">Preferito</span>
+                    <span class="badge badge-neutral">PETG+</span>
+                  </div>
+                  <h3 class="card-title">eSUN PETG+</h3>
+                  <p class="card-subtitle">Pezzi strutturali ed estetici</p>
+                </div>
+              </div>
+
+              <div class="param-list">
+                <div class="param-row">
+                  <div class="param-label">Ugello (Acciaio 0.4 mm)</div>
+                  <div class="param-value-group">
+                    <span class="temp-badge">240–245 °C</span>
+                    <button type="button" class="copy-btn" data-copy="245" aria-label="Copia temperatura ugello eSUN PETG+">
+                      <span class="copy-label">Copia</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="param-row">
+                  <div class="param-label">Piatto PEI ruvido</div>
+                  <div class="param-value-group">
+                    <span class="temp-badge">80 °C (1°) / 75 °C</span>
+                    <button type="button" class="copy-btn" data-copy="80 / 75" aria-label="Copia temperatura piatto eSUN PETG+">
+                      <span class="copy-label">Copia</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="param-row">
+                  <div class="param-label">Essiccazione consigliata</div>
+                  <div class="param-value-group">
+                    <span class="mono-val">60–65 °C · 6 h</span>
+                    <button type="button" class="copy-btn" data-copy="60-65 °C per 6 ore" aria-label="Copia parametri essiccazione">
+                      <span class="copy-label">Copia</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-note">
+                <strong>Resa:</strong> finitura satinata/semi-opaca, stringing minimo e ottima tenuta meccanica. Essiccare prima di stampe critiche.
+              </div>
+            </article>
+
+            <!-- eSUN PETG Basic High-Speed -->
+            <article class="card searchable-item" data-keywords="esun petg basic high speed high-speed anycubic volumetric 16 18 245 250 255 80 75 ventola raffreddamento 0% 3 layer 15% 30s 45 50 12s ponti">
+              <div class="card-header">
+                <div>
+                  <div class="card-badges">
+                    <span class="badge badge-accent">High-Speed</span>
+                    <span class="badge badge-neutral">PETG Basic</span>
+                  </div>
+                  <h3 class="card-title">eSUN PETG Basic</h3>
+                  <p class="card-subtitle">Profilo base: <em>Anycubic High Speed PETG</em></p>
+                </div>
+              </div>
+
+              <div class="param-list">
+                <div class="param-row">
+                  <div class="param-label">Ugello (Acciaio temprato)</div>
+                  <div class="param-value-group">
+                    <span class="temp-badge">245–250 °C <small>(max 255 °C)</small></span>
+                    <button type="button" class="copy-btn" data-copy="250" aria-label="Copia temperatura ugello PETG Basic">
+                      <span class="copy-label">Copia</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="param-row">
+                  <div class="param-label">Piatto PEI ruvido</div>
+                  <div class="param-value-group">
+                    <span class="temp-badge">80 °C (1°) / 75 °C</span>
+                    <button type="button" class="copy-btn" data-copy="80 / 75" aria-label="Copia temperatura piatto PETG Basic">
+                      <span class="copy-label">Copia</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="param-row">
+                  <div class="param-label">Velocità volumetrica max</div>
+                  <div class="param-value-group">
+                    <span class="mono-val highlight-val">16 mm³/s <small>(max 18 a 250 °C)</small></span>
+                    <button type="button" class="copy-btn" data-copy="16" aria-label="Copia velocità volumetrica sicura 16">
+                      <span class="copy-label">Copia</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="param-row">
+                  <div class="param-label">Ventola primi layer</div>
+                  <div class="param-value-group">
+                    <span class="mono-val">0% per 3 layer</span>
+                    <button type="button" class="copy-btn" data-copy="0% (3 layer)" aria-label="Copia ventola primi 3 layer">
+                      <span class="copy-label">Copia</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="param-row">
+                  <div class="param-label">Soglia ventola min / max</div>
+                  <div class="param-value-group">
+                    <span class="mono-val">15% (30s) · 45–50% (12s)</span>
+                    <button type="button" class="copy-btn" data-copy="15% (30s) / 50% (12s)" aria-label="Copia soglie raffreddamento">
+                      <span class="copy-label">Copia</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-note">
+                <strong>Raffreddamento controllato:</strong> limita la ventola al 45–50% per evitare l'indebolimento tra i layer mantenendo puliti i ponti.
+              </div>
+            </article>
+
+            <!-- SUNLU PLA+ v.2 -->
+            <article class="card searchable-item" data-keywords="sunlu pla+ pla plus v.2 v2 215 210 60 65 flusso flow ratio 0.98 umidita 40% 35%">
+              <div class="card-header">
+                <div>
+                  <div class="card-badges">
+                    <span class="badge badge-neutral">PLA+ v.2</span>
+                  </div>
+                  <h3 class="card-title">SUNLU PLA+ v.2</h3>
+                  <p class="card-subtitle">Prototipi rapidi e parti rigide</p>
+                </div>
+              </div>
+
+              <div class="param-list">
+                <div class="param-row">
+                  <div class="param-label">Ugello</div>
+                  <div class="param-value-group">
+                    <span class="temp-badge">215 °C (1°) / 210 °C</span>
+                    <button type="button" class="copy-btn" data-copy="215 / 210" aria-label="Copia temperatura ugello PLA+">
+                      <span class="copy-label">Copia</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="param-row">
+                  <div class="param-label">Piatto PEI ruvido</div>
+                  <div class="param-value-group">
+                    <span class="temp-badge">60–65 °C</span>
+                    <button type="button" class="copy-btn" data-copy="60" aria-label="Copia temperatura piatto PLA+">
+                      <span class="copy-label">Copia</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="param-row">
+                  <div class="param-label">Flusso (Flow Ratio)</div>
+                  <div class="param-value-group">
+                    <span class="mono-val highlight-val">0.98</span>
+                    <button type="button" class="copy-btn" data-copy="0.98" aria-label="Copia Flow Ratio 0.98">
+                      <span class="copy-label">Copia</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="param-row">
+                  <div class="param-label">Umidità ambientale ideale</div>
+                  <div class="param-value-group">
+                    <span class="mono-val">&lt; 40% (ottimale ~35%)</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Altre marche: Creality PETG Refill -->
+            <article class="card searchable-item" data-keywords="creality petg refill master spool bobina smontabile 140 160 mm/s lucida altre marche">
+              <div class="card-header">
+                <div>
+                  <div class="card-badges">
+                    <span class="badge badge-warn">Nota Marca</span>
+                    <span class="badge badge-neutral">Refill</span>
+                  </div>
+                  <h3 class="card-title">Creality PETG Refill</h3>
+                  <p class="card-subtitle">Note su altre marche compatibili</p>
+                </div>
+              </div>
+
+              <div class="param-list">
+                <div class="param-row">
+                  <div class="param-label">Velocità consigliata</div>
+                  <div class="param-value-group">
+                    <span class="mono-val">~140–160 mm/s max</span>
+                    <button type="button" class="copy-btn" data-copy="150" aria-label="Copia velocità Creality PETG">
+                      <span class="copy-label">Copia</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="param-row">
+                  <div class="param-label">Supporto bobina</div>
+                  <div class="param-value-group">
+                    <span class="mono-val">Master Spool smontabile</span>
+                  </div>
+                </div>
+                <div class="param-row">
+                  <div class="param-label">Finitura superficiale</div>
+                  <div class="param-value-group">
+                    <span class="mono-val">Più lucida rispetto a eSUN</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-note">
+                Meno fluido di eSUN alle alte velocità: limitare la velocità lineare a <strong>140–160 mm/s</strong> per evitare sotto-estrusione o opaco irregolare.
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 2: PRESET TOP SUPPORTI AD ALBERO PER PETG                -->
+        <!-- ================================================================ -->
+        <section id="supporti" class="guide-section" data-section-id="supporti">
+          <div class="section-header">
+            <div class="section-index">02</div>
+            <div>
+              <h2 class="section-title">Preset "TOP" Supporti ad Albero per PETG</h2>
+              <p class="section-desc">Combinazione collaudata per staccare i supporti in PETG in modo pulito senza saldarli alla superficie.</p>
+            </div>
+          </div>
+
+          <div class="card card-featured searchable-item" data-keywords="supporti albero tree petg angolo soglia 30 top z distance distanza z superiore 0,24 0.24 0,28 0.28 strati interfaccia 3 4 rettilineo rectilinear spaziatura 0,2 0.2 xy 0,7 1,0 rami punta 0,8 1 mm densita 30% diametro 2 mm">
+            <div class="card-header card-header-inline">
+              <div>
+                <div class="card-badges">
+                  <span class="badge badge-accent">Preset Collaudato</span>
+                  <span class="badge badge-neutral">Anycubic Slicer Next</span>
+                </div>
+                <h3 class="card-title">Parametri Supporti Tree — Stacco Pulito PETG</h3>
+              </div>
+              <button type="button" class="btn-secondary copy-btn" data-copy="Tipo: Tree | Angolo: 30° | Top Z: 0.24mm | Top Interface Layers: 3 | Pattern: Rectilinear | Top Interface Spacing: 0.2mm | XY Distance: 0.7-1.0mm" aria-label="Copia l'intero preset supporti PETG">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span class="copy-label">Copia Preset</span>
+              </button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="spec-table">
+                <thead>
+                  <tr>
+                    <th>Parametro Slicer</th>
+                    <th>Valore Consigliato</th>
+                    <th>Nota Tecnica</th>
+                    <th class="col-action">Copia</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Tipo supporto</strong></td>
+                    <td><span class="mono-val">Ad albero (Tree)</span></td>
+                    <td>Riduce i punti di contatto e il materiale sprecato.</td>
+                    <td class="col-action">
+                      <button type="button" class="copy-btn" data-copy="Tree"><span class="copy-label">Copia</span></button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>Angolo di soglia</strong></td>
+                    <td><span class="mono-val">30°</span></td>
+                    <td>Soglia bilanciata per sbalzi in PETG.</td>
+                    <td class="col-action">
+                      <button type="button" class="copy-btn" data-copy="30"><span class="copy-label">Copia</span></button>
+                    </td>
+                  </tr>
+                  <tr class="row-critical">
+                    <td><strong>Distanza Z superiore</strong> <span class="sub-en">(Top Z distance)</span></td>
+                    <td><span class="mono-val highlight-val">0,24 mm</span> <span class="muted">(o 0,28 mm)</span></td>
+                    <td><strong>Fondamentale</strong> per impedire che il PETG si saldi al pezzo.</td>
+                    <td class="col-action">
+                      <button type="button" class="copy-btn" data-copy="0.24"><span class="copy-label">Copia</span></button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>Strati interfaccia superiore</strong> <span class="sub-en">(Top interface layers)</span></td>
+                    <td><span class="mono-val">3</span> <span class="muted">(o 4)</span></td>
+                    <td>Crea un piano compatto che si stacca in un unico pezzo.</td>
+                    <td class="col-action">
+                      <button type="button" class="copy-btn" data-copy="3"><span class="copy-label">Copia</span></button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>Motivo interfaccia</strong></td>
+                    <td><span class="mono-val">Rettilineo (Rectilinear)</span></td>
+                    <td>Distacco più pulito rispetto a pattern concentrici.</td>
+                    <td class="col-action">
+                      <button type="button" class="copy-btn" data-copy="Rectilinear"><span class="copy-label">Copia</span></button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>Spaziatura interfaccia superiore</strong></td>
+                    <td><span class="mono-val">0,2 mm</span></td>
+                    <td>Mantiene piatta la faccia inferiore del pezzo supportato.</td>
+                    <td class="col-action">
+                      <button type="button" class="copy-btn" data-copy="0.2"><span class="copy-label">Copia</span></button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>Distanza XY supporto/oggetto</strong></td>
+                    <td><span class="mono-val">0,7 – 1,0 mm</span></td>
+                    <td>Evita fusione laterale sulle pareti verticali vicine.</td>
+                    <td class="col-action">
+                      <button type="button" class="copy-btn" data-copy="0.8"><span class="copy-label">Copia</span></button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="subpanel">
+              <div class="subpanel-title">Parametri Rami Albero (Valori Standard OK)</div>
+              <div class="metric-strip">
+                <div class="metric-box">
+                  <span class="metric-label">Diametro punta</span>
+                  <span class="metric-value">0,8 mm</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Distanza rami</span>
+                  <span class="metric-value">1 mm</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Densità rami</span>
+                  <span class="metric-value">30%</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Diametro rami</span>
+                  <span class="metric-value">2 mm</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 3: ADESIONE AL PIATTO & TESA (BRIM)                      -->
+        <!-- ================================================================ -->
+        <section id="adesione" class="guide-section" data-section-id="adesione">
+          <div class="section-header">
+            <div class="section-index">03</div>
+            <div>
+              <h2 class="section-title">Adesione al Piatto &amp; Tesa (Brim) Facile</h2>
+              <p class="section-desc">Prevenire il distacco su pezzi stretti/alti e mantenere il piatto PEI ruvido sempre aderente.</p>
+            </div>
+          </div>
+
+          <div class="cards-grid cards-grid-2">
+            <!-- Parametri Brim -->
+            <article class="card searchable-item" data-keywords="tesa brim adesione solo tesa esterna outer brim only 5 8 mm spazio tesa oggetto 0,1 0.1 pellicola flusso 1.0 bulloni perni leva">
+              <div class="card-header">
+                <div>
+                  <div class="card-badges">
+                    <span class="badge badge-accent">Tesa / Brim</span>
+                  </div>
+                  <h3 class="card-title">Parametri Tesa in Anycubic Slicer Next</h3>
+                  <p class="card-subtitle">Usare per pezzi stretti e alti (bulloni/perni verticali) o basi ridotte soggette a effetto leva.</p>
+                </div>
+              </div>
+
+              <div class="param-list">
+                <div class="param-row">
+                  <div class="param-label">Tipo di tesa</div>
+                  <div class="param-value-group">
+                    <span class="mono-val highlight-val">Solo tesa esterna</span>
+                    <button type="button" class="copy-btn" data-copy="Outer brim only"><span class="copy-label">Copia</span></button>
+                  </div>
+                </div>
+                <div class="param-row">
+                  <div class="param-label">Larghezza tesa</div>
+                  <div class="param-value-group">
+                    <span class="mono-val">5 – 8 mm</span>
+                    <button type="button" class="copy-btn" data-copy="6"><span class="copy-label">Copia</span></button>
+                  </div>
+                </div>
+                <div class="param-row">
+                  <div class="param-label">Spazio tesa-oggetto</div>
+                  <div class="param-value-group">
+                    <span class="mono-val highlight-val">0,1 mm</span>
+                    <button type="button" class="copy-btn" data-copy="0.1"><span class="copy-label">Copia</span></button>
+                  </div>
+                </div>
+                <div class="param-row">
+                  <div class="param-label">Flusso tesa</div>
+                  <div class="param-value-group">
+                    <span class="mono-val">1.0</span>
+                    <button type="button" class="copy-btn" data-copy="1.0"><span class="copy-label">Copia</span></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-note">
+                <strong>Perché funziona:</strong> <em>Outer brim only</em> evita di sporcare fori e asole interne; lo spazio di <strong>0,1 mm</strong> permette di staccare la tesa a mano come una pellicola senza intaccare il bordo.
+              </div>
+            </article>
+
+            <!-- Pulizia PEI + Checklist Pre-Stampa -->
+            <article class="card searchable-item" data-keywords="pulizia piatto pei acqua calda detersivo piatti sgrassante panno pulito alcool isopropilico ipa dita checklist pre-stampa">
+              <div class="card-header">
+                <div>
+                  <div class="card-badges">
+                    <span class="badge badge-neutral">Piatto PEI Ruvido</span>
+                  </div>
+                  <h3 class="card-title">Pulizia PEI &amp; Checklist Pre-Stampa</h3>
+                  <p class="card-subtitle">Stato salvato automaticamente in locale (<code>localStorage</code>).</p>
+                </div>
+              </div>
+
+              <div class="callout callout-info">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="16" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <p>Lavare con <strong>acqua calda e detersivo per piatti</strong> (sgrassante), asciugare con panno pulito e fare una passata finale con <strong>alcool isopropilico (IPA)</strong>. Evitare di toccare l'area di stampa con le dita.</p>
+              </div>
+
+              <div class="checklist-header">
+                <span class="checklist-counter" data-checklist-counter="preprint">0 / 5 completati</span>
+                <button type="button" class="text-btn" data-checklist-reset="preprint">Reimposta</button>
+              </div>
+
+              <ul class="checklist" data-checklist-group="preprint">
+                <li>
+                  <label class="check-item">
+                    <input type="checkbox" data-check-id="pre-pei-wash">
+                    <span class="check-box" aria-hidden="true"></span>
+                    <span class="check-text">Piatto PEI sgrassato (acqua calda + detersivo / passata IPA), senza impronte</span>
+                  </label>
+                </li>
+                <li>
+                  <label class="check-item">
+                    <input type="checkbox" data-check-id="pre-filament-dry">
+                    <span class="check-box" aria-hidden="true"></span>
+                    <span class="check-text">Filamento asciutto (PETG essiccato 60–65 °C / 6h o umidità &lt; 40% per PLA+)</span>
+                  </label>
+                </li>
+                <li>
+                  <label class="check-item">
+                    <input type="checkbox" data-check-id="pre-orient-f">
+                    <span class="check-box" aria-hidden="true"></span>
+                    <span class="check-text">Orientamento verificato con <strong>Allinea a faccia (F)</strong> nello slicer</span>
+                  </label>
+                </li>
+                <li>
+                  <label class="check-item">
+                    <input type="checkbox" data-check-id="pre-brim-supports">
+                    <span class="check-box" aria-hidden="true"></span>
+                    <span class="check-text">Controllati profili Tesa (Outer, gap 0,1 mm) e Supporti Tree (Top Z 0,24 mm)</span>
+                  </label>
+                </li>
+                <li>
+                  <label class="check-item">
+                    <input type="checkbox" data-check-id="pre-first-layer">
+                    <span class="check-box" aria-hidden="true"></span>
+                    <span class="check-text">Primo layer verificato (ventola 0% per i primi 3 layer su PETG)</span>
+                  </label>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 4: TECNICHE CAD & DESIGN PER FDM                         -->
+        <!-- ================================================================ -->
+        <section id="cad" class="guide-section" data-section-id="cad">
+          <div class="section-header">
+            <div class="section-index">04</div>
+            <div>
+              <h2 class="section-title">Tecniche CAD &amp; Design per FDM</h2>
+              <p class="section-desc">Accorgimenti pratici in <strong>Autodesk Fusion 360</strong>, <strong>Tinkercad</strong> e <strong>Anycubic Slicer Next</strong>.</p>
+            </div>
+          </div>
+
+          <div class="cards-grid cards-grid-2">
+            <!-- Pelle Sacrificale in Fusion 360 -->
+            <article class="card searchable-item" data-keywords="pelle sacrificale sacrificial bridging bridge ponte 0.2 0,2 mm fusion 360 asole fori incassati sospesi senza supporti proietta p estrudi e unisci join tappo">
+              <div class="card-header">
+                <div>
+                  <div class="card-badges">
+                    <span class="badge badge-accent">Fusion 360</span>
+                    <span class="badge badge-neutral">No Supporti</span>
+                  </div>
+                  <h3 class="card-title">Pelle Sacrificale (Sacrificial Bridging 0,2 mm)</h3>
+                  <p class="card-subtitle">Stampare pezzi capovolti con asole o fori incassati sospesi senza supporti né smussi.</p>
+                </div>
+              </div>
+
+              <ol class="step-list">
+                <li>
+                  <span class="step-num">1</span>
+                  <div>Crea uno <strong>schizzo</strong> sulla faccia interna incassata dell'asola.</div>
+                </li>
+                <li>
+                  <span class="step-num">2</span>
+                  <div>Usa <strong>Proietta</strong> (<kbd>P</kbd>) per acquisire il profilo esatto del foro.</div>
+                </li>
+                <li>
+                  <span class="step-num">3</span>
+                  <div>Usa <strong>Estrudi</strong> (<kbd>E</kbd>) di <code>0,2 mm</code> (pari all'altezza layer) con operazione <strong>Unisci (Join)</strong>.</div>
+                </li>
+                <li>
+                  <span class="step-num">4</span>
+                  <div>Lo slicer lo stamperà come un <strong>ponte (Bridge)</strong> teso; a fine stampa si sfonda facilmente con un cacciavite o punta da trapano.</div>
+                </li>
+              </ol>
+
+              <div class="param-row param-row-compact">
+                <div class="param-label">Spessore tappo sacrificale</div>
+                <div class="param-value-group">
+                  <span class="mono-val highlight-val">0,2 mm</span>
+                  <button type="button" class="copy-btn" data-copy="0.2"><span class="copy-label">Copia</span></button>
+                </div>
+              </div>
+
+              <div class="callout callout-warn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <p><strong>Nota importante:</strong> non creare blocchi separati sotto le sporgenze, ma solo un tappo da <code>0,2 mm</code> unito al corpo principale.</p>
+              </div>
+            </article>
+
+            <!-- Viti Metriche ISO su Tinkercad (M5) + Calcolatore -->
+            <article class="card searchable-item" data-keywords="viti metriche iso tinkercad m5 vite filetto metrico 5 mm 4,7 4,8 4.7 4.8 passo pitch 0,8 0.8 rotazioni turns 30 37,5 segmenti 32 64 dado metallico">
+              <div class="card-header">
+                <div>
+                  <div class="card-badges">
+                    <span class="badge badge-accent">Tinkercad</span>
+                    <span class="badge badge-neutral">ISO M5</span>
+                  </div>
+                  <h3 class="card-title">Viti Metriche ISO (es. Vite M5)</h3>
+                  <p class="card-subtitle">Forma generatore: <em>Filetto metrico ISO</em></p>
+                </div>
+              </div>
+
+              <div class="param-list">
+                <div class="param-row">
+                  <div class="param-label">Diametro M5 compensato</div>
+                  <div class="param-value-group">
+                    <span class="mono-val highlight-val">4,7 – 4,8 mm</span>
+                    <button type="button" class="copy-btn" data-copy="4.75"><span class="copy-label">Copia</span></button>
+                  </div>
+                </div>
+                <div class="param-row">
+                  <div class="param-label">Passo (Pitch) standard M5</div>
+                  <div class="param-value-group">
+                    <span class="mono-val">0,8 mm</span>
+                    <button type="button" class="copy-btn" data-copy="0.8"><span class="copy-label">Copia</span></button>
+                  </div>
+                </div>
+                <div class="param-row">
+                  <div class="param-label">Rotazioni (Turns)</div>
+                  <div class="param-value-group">
+                    <span class="mono-val">Lunghezza / 0,8</span>
+                  </div>
+                </div>
+                <div class="param-row">
+                  <div class="param-label">Segmenti</div>
+                  <div class="param-value-group">
+                    <span class="mono-val">32 o 64 (max)</span>
+                    <button type="button" class="copy-btn" data-copy="64"><span class="copy-label">Copia</span></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-note">
+                Il diametro nominale M5 è <code>5 mm</code>: imposta <strong>4,7 – 4,8 mm</strong> per compensare l'espansione della plastica se deve avvitarsi in un dado metallico reale.
+              </div>
+
+              <!-- Mini Calcolatore Rotazioni -->
+              <div class="calc-box" aria-label="Calcolatore rapido rotazioni Tinkercad">
+                <div class="calc-title">Calcolatore Rotazioni (Turns)</div>
+                <div class="calc-grid">
+                  <label class="calc-field">
+                    <span>Lunghezza (mm)</span>
+                    <input id="calc-length" type="number" min="1" max="300" step="0.5" value="30">
+                  </label>
+                  <label class="calc-field">
+                    <span>Passo (mm)</span>
+                    <input id="calc-pitch" type="number" min="0.2" max="5" step="0.05" value="0.8">
+                  </label>
+                </div>
+                <div class="calc-result-row">
+                  <div>
+                    <span class="calc-result-label">Rotazioni (Turns):</span>
+                    <strong id="calc-turns-out" class="mono-val highlight-val">37,5</strong>
+                  </div>
+                  <button id="calc-copy-btn" type="button" class="copy-btn" data-copy="37.5">
+                    <span class="copy-label">Copia</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Orientamento Rapido Slicer -->
+          <article class="card card-wide searchable-item" data-keywords="orientamento rapido slicer allinea a faccia tasto f faccia piana inclinazioni ignote anycubic slicer next">
+            <div class="inline-tip">
+              <div class="inline-tip-icon" aria-hidden="true">
+                <kbd class="kbd-lg">F</kbd>
+              </div>
+              <div>
+                <h3 class="card-title">Orientamento Rapido nello Slicer — Allinea a faccia</h3>
+                <p class="card-subtitle">
+                  Premi il tasto <kbd>F</kbd> in Anycubic Slicer Next e clicca direttamente sulla faccia piana desiderata per appoggiarla perfettamente al piatto PEI e azzerare inclinazioni ignote.
+                </p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 5: MANUTENZIONE MECCANICA KOBRA X                        -->
+        <!-- ================================================================ -->
+        <section id="manutenzione" class="guide-section" data-section-id="manutenzione">
+          <div class="section-header">
+            <div class="section-index">05</div>
+            <div>
+              <h2 class="section-title">Manutenzione Meccanica Kobra X</h2>
+              <p class="section-desc">Diagnosi rapida dei sintomi, intervalli di lubrificazione e prodotti approvati.</p>
+            </div>
+          </div>
+
+          <!-- Divieto Assoluto WD-40 -->
+          <div class="callout callout-danger searchable-item" data-keywords="divieto assoluto wd-40 wd40 multiuso sgrassante solvente secca cuscinetti">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+            </svg>
+            <div>
+              <strong>DIVIETO ASSOLUTO — Mai usare WD-40 multiuso classico:</strong>
+              è uno sgrassante/solvente che dissolve il lubrificante interno e secca i cuscinetti lineari.
+            </div>
+          </div>
+
+          <div class="cards-grid cards-grid-2">
+            <!-- Sintomi & Prodotti -->
+            <article class="card searchable-item" data-keywords="sintomi lubrificazione cigolii metallici scatti motore spento ghosting ringing pareti barra z asciutta polvere scura guide lineari x y olio ptfe iso vg 32 150 200 ore 1 2 mesi 3 6 mesi microfibra grasso litio bianco teflon">
+              <div class="card-header">
+                <div>
+                  <div class="card-badges">
+                    <span class="badge badge-warn">Diagnosi</span>
+                    <span class="badge badge-neutral">Intervalli</span>
+                  </div>
+                  <h3 class="card-title">Sintomi &amp; Piano Lubrificazione</h3>
+                </div>
+              </div>
+
+              <div class="subpanel">
+                <div class="subpanel-title">Sintomi che richiedono lubrificazione</div>
+                <ul class="bullet-list">
+                  <li>Cigolii metallici durante gli spostamenti rapidi</li>
+                  <li>Movimenti a scatti muovendo gli assi a motore spento</li>
+                  <li>Comparsa di <em>ghosting / ringing</em> sulle pareti verticali</li>
+                  <li>Barra Z asciutta o con polvere scura impastata nel filetto</li>
+                </ul>
+              </div>
+
+              <div class="param-list">
+                <div class="param-row">
+                  <div class="param-label">Ogni 150–200 h (1–2 mesi)<br><small>Guide lineari X / Y</small></div>
+                  <div class="param-value-group">
+                    <span class="mono-val highlight-val">Olio PTFE / ISO VG 32</span>
+                  </div>
+                </div>
+                <div class="param-row">
+                  <div class="param-label">Ogni 3–6 mesi<br><small>Barra filettata asse Z</small></div>
+                  <div class="param-value-group">
+                    <span class="mono-val highlight-val">Grasso Litio Bianco / PTFE</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Checklist Manutenzione Interattiva -->
+            <article class="card searchable-item" data-keywords="checklist manutenzione kobra x guide lineari barra z microfibra ptfe litio bianco">
+              <div class="card-header">
+                <div>
+                  <div class="card-badges">
+                    <span class="badge badge-accent">Checklist Interattiva</span>
+                  </div>
+                  <h3 class="card-title">Controlli Manutenzione Kobra X</h3>
+                  <p class="card-subtitle">Spunta gli interventi eseguiti — salvataggio automatico locale.</p>
+                </div>
+              </div>
+
+              <div class="checklist-header">
+                <span class="checklist-counter" data-checklist-counter="maintenance">0 / 4 completati</span>
+                <button type="button" class="text-btn" data-checklist-reset="maintenance">Reimposta</button>
+              </div>
+
+              <ul class="checklist" data-checklist-group="maintenance">
+                <li>
+                  <label class="check-item">
+                    <input type="checkbox" data-check-id="maint-symptoms">
+                    <span class="check-box" aria-hidden="true"></span>
+                    <span class="check-text">Controllo assi a motore spento: zero cigolii, nessuno scatto, nessun ghosting</span>
+                  </label>
+                </li>
+                <li>
+                  <label class="check-item">
+                    <input type="checkbox" data-check-id="maint-xy-rails">
+                    <span class="check-box" aria-hidden="true"></span>
+                    <span class="check-text"><strong>150–200 h (1–2 mesi):</strong> pulizia guide lineari X/Y + olio sintetico fluido al PTFE / ISO VG 32</span>
+                  </label>
+                </li>
+                <li>
+                  <label class="check-item">
+                    <input type="checkbox" data-check-id="maint-z-rod">
+                    <span class="check-box" aria-hidden="true"></span>
+                    <span class="check-text"><strong>3–6 mesi:</strong> pulizia profonda barra filettata Z con panno in microfibra + grasso al litio bianco o PTFE (Teflon)</span>
+                  </label>
+                </li>
+                <li>
+                  <label class="check-item">
+                    <input type="checkbox" data-check-id="maint-no-wd40">
+                    <span class="check-box" aria-hidden="true"></span>
+                    <span class="check-text">Confermato utilizzo esclusivo di lubrificanti PTFE / Litio (no WD-40 classico)</span>
+                  </label>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        <div class="footer-inner">
+          <div class="footer-left">
+            <strong>LayerZero3D</strong>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <span class="version-pill" data-app-version>v0.1.0</span>
+          </div>
+          <div class="footer-right">
+            <a href="https://github.com/debartoloa" target="_blank" rel="noopener noreferrer" class="footer-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0.5C5.37 0.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58 0-.29-.01-1.05-.02-2.06-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22 0 1.6-.01 2.9-.01 3.29 0 .32.22.7.82.58A12.01 12.01 0 0 0 24 12.5C24 5.87 18.63 0.5 12 0.5z"></path>
+              </svg>
+              <span>github.com/debartoloa</span>
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js?v=0.1.0" defer></script>
+</body>
+</html>

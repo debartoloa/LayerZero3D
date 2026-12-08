@@ -1,0 +1,57 @@
+{
+  "id": "./",
+  "name": "LayerZero3D — Guida Tecnica Kobra X",
+  "short_name": "LayerZero3D",
+  "description": "Guida tecnica interattiva FDM per Anycubic Kobra X (ugello 0.4 mm acciaio temprato, piatto PEI ruvido), Anycubic Slicer Next, Fusion 360 e Tinkercad.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0f14",
+  "theme_color": "#0b0f14",
+  "dir": "ltr",
+  "lang": "it",
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./screenshot-mobile.png",
+      "sizes": "540x720",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "LayerZero3D su smartphone accanto alla stampante"
+    },
+    {
+      "src": "./screenshot-desktop.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "LayerZero3D su desktop con sidebar tecnica"
+    }
+  ]
+}

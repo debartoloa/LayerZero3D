@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT_DIR"
+
+echo "=== LayerZero3D CLI Verification ==="
+
+REQUIRED_FILES=(
+  "index.html"
+  "styles.css"
+  "app.js"
+  "manifest.json"
+  "sw.js"
+  "icon-192.png"
+  "icon-512.png"
+  "screenshot-mobile.png"
+  "screenshot-desktop.png"
+  ".well-known/assetlinks.json"
+  "README.md"
+  "CHANGELOG.md"
+)
+
+for f in "${REQUIRED_FILES[@]}"; do
+  if [[ ! -f "$f" ]]; then
+    echo "[FAIL] Missing required file: $f"
+    exit 1
+  fi
+  echo "[OK] Found $f"
+done
+
+# Validate JSON files
+if command -v python3 >/dev/null 2>&1; then
+  PY=python3
+elif command -v python >/dev/null 2>&1; then
+  PY=python
+else
+  PY=""
+fi
+
+if [[ -n "$PY" ]]; then
+  "$PY" -m json.tool manifest.json >/dev/null
+  echo "[OK] manifest.json is valid JSON"
+  "$PY" -m json.tool .well-known/assetlinks.json >/dev/null
+  echo "[OK] .well-known/assetlinks.json is valid JSON"
+fi
+
+# Validate JS syntax if node is installed
+if command -v node >/dev/null 2>&1; then
+  node --check app.js
+  echo "[OK] app.js syntax valid"
+  node --check sw.js
+  echo "[OK] sw.js syntax valid"
+fi
+
+# Verify version alignment
+grep -q "v0.1.0" index.html && echo "[OK] Version v0.1.0 present in index.html"
+grep -q "v0.1.0" app.js && echo "[OK] Version v0.1.0 present in app.js"
+grep -q "v0.1.0" sw.js && echo "[OK] Version v0.1.0 present in sw.js"
+
+echo "=== ALL CHECKS PASSED ==="
