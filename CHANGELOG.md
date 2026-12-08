@@ -2,6 +2,11 @@
 
 Tutte le modifiche rilevanti a **LayerZero3D** sono documentate in questo file secondo il formato [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e [Semantic Versioning](https://semver.org/).
 
+## [0.2.1] - 2026-12-08
+
+### Changed
+- Arricchita la sezione **Risoluzione Problemi: Warping** evidenziando esplicitamente il ruolo del riempimento **Giroide (Gyroid) 15–25%** nel distribuire le tensioni termiche senza tirare gli angoli (rispetto a pattern lineari o al 100%).
+
 ## [0.2.0] - 2026-12-08
 
 ### Added

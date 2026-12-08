@@ -17,7 +17,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link rel="apple-touch-icon" href="./icon-192.png">
-  <link rel="stylesheet" href="./styles.css?v=0.2.0">
+  <link rel="stylesheet" href="./styles.css?v=0.2.1">
 </head>
 <body>
   <div id="app-container" class="app-shell">
@@ -132,7 +132,7 @@
         </div>
         <div class="sidebar-meta">
           <span>Anycubic Slicer Next</span>
-          <span class="version-pill" data-app-version>v0.2.0</span>
+          <span class="version-pill" data-app-version>v0.2.1</span>
         </div>
       </div>
     </aside>
@@ -810,7 +810,7 @@
                   <label class="check-item">
                     <input type="checkbox" data-check-id="warp-bottom-layers">
                     <span class="check-box" aria-hidden="true"></span>
-                    <span class="check-text">Guscio inferiore limitato a <strong>3–4 layer</strong> e riempimento <strong>Giroide 15–25%</strong></span>
+                    <span class="check-text">Guscio inferiore limitato a <strong>3–4 layer</strong> e riempimento <strong>Giroide 15–25%</strong> (distribuisce le tensioni termiche senza tirare gli angoli)</span>
                   </label>
                 </li>
                 <li>
@@ -838,7 +838,7 @@
             </article>
 
             <!-- Soluzioni Collaudate con Copia-Valore -->
-            <article class="card card-featured searchable-item" data-keywords="soluzioni warping bottom shell layers 3 4 giroide gyroid 15 25 tesa brim 6 8 mm 0,1 mouse ears orecchie di topo piatto costante 80 petg 65 pla+ ipa detersivo">
+            <article class="card card-featured searchable-item" data-keywords="soluzioni warping bottom shell layers 3 4 giroide gyroid 15 25 tensioni termiche angoli tesa brim 6 8 mm 0,1 mouse ears orecchie di topo piatto costante 80 petg 65 pla+ ipa detersivo">
               <div class="card-header">
                 <div>
                   <div class="card-badges">
@@ -859,7 +859,7 @@
                   </div>
                 </div>
                 <div class="param-row">
-                  <div class="param-label">Riempimento consigliato<br><small>Evita 100% o pattern densi</small></div>
+                  <div class="param-label">Riempimento Giroide (Gyroid)<br><small>Distribuisce le tensioni termiche senza tirare gli angoli (evita 100% o griglie lineari)</small></div>
                   <div class="param-value-group">
                     <span class="mono-val highlight-val">Giroide 15–25%</span>
                     <button type="button" class="copy-btn" data-copy="Gyroid 20%"><span class="copy-label">Copia</span></button>
@@ -1262,7 +1262,7 @@
           <div class="footer-left">
             <strong>LayerZero3D</strong>
             <span class="footer-sep" aria-hidden="true">·</span>
-            <span class="version-pill" data-app-version>v0.2.0</span>
+            <span class="version-pill" data-app-version>v0.2.1</span>
           </div>
           <div class="footer-right">
             <a href="https://github.com/debartoloa" target="_blank" rel="noopener noreferrer" class="footer-link">
@@ -1299,6 +1299,6 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="./app.js?v=0.2.0" defer></script>
+  <script src="./app.js?v=0.2.1" defer></script>
 </body>
 </html>
