@@ -2,6 +2,19 @@
 
 Tutte le modifiche rilevanti a **LayerZero3D** sono documentate in questo file secondo il formato [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] - 2026-12-20
+
+### Added
+- **Nuova Sezione 05 — Risoluzione Problemi: Primo Strato con Ondulazioni (Rippling / Creste):**
+  - Spiegazione del fenomeno (*rippling*, onde, creste perpendicolari all'ugello) e delle 4 cause principali (Z-Offset troppo basso, sovraestrusione > 100%, piatto PEI non sgrassato, mesh non aggiornata a caldo).
+  - Soluzioni immediate con pulsanti **Copia** rapidi per `+0.02 mm`, `+0.05 mm`, `95%` e `100%`, oltre ai parametri di autolivellamento a caldo (`60–65 °C` piatto / `140 °C` ugello) e pulizia PEI con Svelto/Nelsen + IPA.
+  - Checklist interattiva salvata in `localStorage`: *"Procedura step-by-step se il primo strato fa le onde"*.
+  - Illustrazione tecnica `assets/img/rippling.jpeg` integrata con lightbox zoomabile e cache offline in `sw.js`.
+- Voce dedicata nella sidebar (`5. Primo Strato (Rippling)`), chip rapido `Rippling / Onde` e keyword di ricerca aggiornate (`rippling`, `ondulazioni`, `creste`, `primo strato`, `onde`, `z-offset basso`, `rugosità`, `prima passata`).
+
+### Changed
+- Rinumerate le sezioni successive (06 Formati Esportazione, 07 CAD & Design FDM, 08 Manutenzione Kobra X) e aggiornati README, cache PWA (`layerzero3d-v0.5.0`) e test CLI.
+
 ## [0.4.0] - 2026-12-08
 
 ### Added
