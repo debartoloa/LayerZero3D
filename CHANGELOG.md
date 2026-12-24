@@ -2,6 +2,12 @@
 
 Tutte le modifiche rilevanti a **LayerZero3D** sono documentate in questo file secondo il formato [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e [Semantic Versioning](https://semver.org/).
 
+## [0.5.1] - 2026-12-24
+
+### Fixed
+- **Installabilità PWA su GitHub Pages:** impostati percorsi espliciti `/LayerZero3D/` in `manifest.json` (`id`, `start_url`, `scope`), aggiunto meta tag `mobile-web-app-capable` in `index.html` e registrazione Service Worker con `scope: './'` esplicito.
+- **Pulsante "Installa App" in-app:** aggiunto supporto a `beforeinstallprompt` e `appinstalled` con pulsante dedicato nella sidebar e nella topbar, più istruzioni contestuali per iOS Safari (*Condividi → Aggiungi alla Home*).
+
 ## [0.5.0] - 2026-12-20
 
 ### Added

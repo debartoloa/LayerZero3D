@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="LayerZero3D — Guida tecnica interattiva FDM per Anycubic Kobra X (ugello 0.4 mm acciaio temprato, piatto PEI ruvido), Anycubic Slicer Next, Fusion 360 e Tinkercad.">
   <meta name="theme-color" content="#0b0f14">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="LayerZero3D">
@@ -17,7 +18,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link rel="apple-touch-icon" href="./icon-192.png">
-  <link rel="stylesheet" href="./styles.css?v=0.5.0">
+  <link rel="stylesheet" href="./styles.css?v=0.5.1">
 </head>
 <body>
   <div id="app-container" class="app-shell">
@@ -149,9 +150,17 @@
             <div id="sidebar-check-bar" class="progress-fill" style="width: 0%"></div>
           </div>
         </div>
+        <button id="install-pwa-btn" class="install-btn" type="button" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Installa App</span>
+        </button>
         <div class="sidebar-meta">
           <span>Anycubic Slicer Next</span>
-          <span class="version-pill" data-app-version>v0.5.0</span>
+          <span class="version-pill" data-app-version>v0.5.1</span>
         </div>
       </div>
     </aside>
@@ -193,6 +202,14 @@
           </div>
 
           <div id="search-status" class="search-status" aria-live="polite" hidden></div>
+          <button id="install-pwa-topbar" class="install-topbar-btn" type="button" aria-label="Installa web app LayerZero3D" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span class="desktop-only">Installa</span>
+          </button>
         </div>
       </header>
 
@@ -1676,7 +1693,7 @@
           <div class="footer-left">
             <strong>LayerZero3D</strong>
             <span class="footer-sep" aria-hidden="true">·</span>
-            <span class="version-pill" data-app-version>v0.5.0</span>
+            <span class="version-pill" data-app-version>v0.5.1</span>
           </div>
           <div class="footer-right">
             <a href="https://github.com/debartoloa" target="_blank" rel="noopener noreferrer" class="footer-link">
@@ -1713,6 +1730,6 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="./app.js?v=0.5.0" defer></script>
+  <script src="./app.js?v=0.5.1" defer></script>
 </body>
 </html>

@@ -6,7 +6,7 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = 'v0.5.0';
+  const APP_VERSION = 'v0.5.1';
   const STORAGE_KEY = 'layerzero3d_checklists_v1';
 
   /* ========================================================================
@@ -454,16 +454,77 @@
   }
 
   /* ========================================================================
-     9. Service Worker Registration (Offline PWA Support)
+     9. Service Worker & PWA Install Prompt
      ======================================================================== */
   function registerServiceWorker() {
     if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {
-          // Silently ignore SW errors in unsupported local previews
-        });
+        navigator.serviceWorker
+          .register('./sw.js', { scope: './' })
+          .catch((err) => {
+            console.warn('LayerZero3D SW registration failed:', err);
+          });
       });
     }
+  }
+
+  function initPwaInstall() {
+    const sidebarBtn = document.getElementById('install-pwa-btn');
+    const topbarBtn = document.getElementById('install-pwa-topbar');
+    const buttons = [sidebarBtn, topbarBtn].filter(Boolean);
+    if (!buttons.length) return;
+
+    const isStandalone =
+      window.matchMedia('(display-mode: standalone)').matches ||
+      window.navigator.standalone === true;
+
+    if (isStandalone) return;
+
+    const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+    let deferredPrompt = null;
+
+    function setButtonsVisible(visible) {
+      buttons.forEach((btn) => {
+        btn.hidden = !visible;
+      });
+    }
+
+    // Show sidebar install button with fallback guidance even before prompt fires
+    if (sidebarBtn) sidebarBtn.hidden = false;
+    if (isIos && topbarBtn) topbarBtn.hidden = false;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      setButtonsVisible(true);
+    });
+
+    async function handleInstallClick() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          setButtonsVisible(false);
+          showToast('LayerZero3D installata!');
+        }
+        deferredPrompt = null;
+        return;
+      }
+
+      if (isIos) {
+        showToast('Su iOS: apri in Safari, tocca Condividi → Aggiungi alla Home');
+      } else {
+        showToast('Apri menu browser (⋮) → Installa app (no incognito)');
+      }
+    }
+
+    buttons.forEach((btn) => btn.addEventListener('click', handleInstallClick));
+
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      setButtonsVisible(false);
+      showToast('App LayerZero3D aggiunta alla schermata Home');
+    });
   }
 
   /* ========================================================================
@@ -478,6 +539,7 @@
     initChecklists();
     initTurnsCalculator();
     initLightbox();
+    initPwaInstall();
     registerServiceWorker();
   });
 })();
