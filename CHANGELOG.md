@@ -2,6 +2,14 @@
 
 Tutte le modifiche rilevanti a **LayerZero3D** sono documentate in questo file secondo il formato [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e [Semantic Versioning](https://semver.org/).
 
+## [0.7.0] - 2026-12-26
+
+### Added
+- **Bundle base ufficiale precaricato al primo avvio:** caricato nel repository `assets/bundles/Anycubic_Kobra_X_0.4_nozzle_CLEAN.anycubic_printer` e impostato come stato predefinito di `profiles.js` (`localStorage` key `layerzero3d_profiles_v2` + "Ripristina preset base"):
+  - Processo: `0.20mm TreeStaccoPulito @AC KX 0.4 nozzle` (`gyroid`, `tree(auto)`, Top Z `0.24`, interface `3` `rectilinear` `0.2`, XY `0.7`, outer brim `8 mm` / gap `0.1` / flow `1.0`).
+  - Filamenti: `Filamentor-ProfLAB PLA Matte`, `SUNLU PLA PLA+ v2`, `eSUN PETG Base`, `eSUN PETG Base LowFan 15-30`.
+- Pulsante diretto **Scarica `.anycubic_printer` base** nella Sezione 09 e precache offline del bundle in `sw.js` (`layerzero3d-v0.7.0`).
+
 ## [0.6.2] - 2026-12-26
 
 ### Fixed

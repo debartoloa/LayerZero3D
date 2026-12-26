@@ -2,7 +2,7 @@
 
 Guida tecnica interattiva e personale per la stampa 3D FDM, ottimizzata per **Anycubic Kobra X** (ugello `0.4 mm` in acciaio temprato, piatto PEI ruvido), **Anycubic Slicer Next**, **Autodesk Fusion 360** e **Tinkercad**.
 
-- **Versione attuale:** `v0.6.2`
+- **Versione attuale:** `v0.7.0`
 - **Stack:** Vanilla HTML5, CSS3, JavaScript ES6+ (Zero Build Step, Offline PWA)
 - **Pubblicazione live:** `https://debartoloa.github.io/LayerZero3D/`
 
@@ -43,6 +43,8 @@ LayerZero3D/
 ├── app.js                   # Ricerca, copia appunti, scroll-spy, checklist, calcolatore, lightbox e installazione PWA
 ├── profiles.js              # Import / Export JSON di Bundle Master, Profili Processo e Filamenti
 ├── assets/
+│   ├── bundles/
+│   │   └── Anycubic_Kobra_X_0.4_nozzle_CLEAN.anycubic_printer  # Bundle base Anycubic Slicer Next
 │   └── img/
 │       ├── warping.jpg      # Illustrazione tecnica Warping (cause e rimedi)
 │       ├── rippling.jpeg    # Illustrazione tecnica Rippling / ondulazioni primo strato
