@@ -18,7 +18,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link rel="apple-touch-icon" href="./icon-192.png">
-  <link rel="stylesheet" href="./styles.css?v=0.5.1">
+  <link rel="stylesheet" href="./styles.css?v=0.6.0">
 </head>
 <body>
   <div id="app-container" class="app-shell">
@@ -138,6 +138,14 @@
           </svg>
           <span>8. Manutenzione Kobra X</span>
         </a>
+        <a href="#profili-io" class="nav-link" data-section="profili-io">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>9. Import / Export Profili</span>
+        </a>
       </nav>
 
       <div class="sidebar-footer">
@@ -160,7 +168,7 @@
         </button>
         <div class="sidebar-meta">
           <span>Anycubic Slicer Next</span>
-          <span class="version-pill" data-app-version>v0.5.1</span>
+          <span class="version-pill" data-app-version>v0.6.0</span>
         </div>
       </div>
     </aside>
@@ -237,6 +245,7 @@
             <button type="button" class="chip-btn" data-quick-search="tesa">Tesa / Brim</button>
             <button type="button" class="chip-btn" data-quick-search="bridging">Bridging 0.2</button>
             <button type="button" class="chip-btn" data-quick-search="M5">Vite M5</button>
+            <button type="button" class="chip-btn" data-quick-search="bundle">Import / Export</button>
           </div>
         </section>
 
@@ -1685,6 +1694,113 @@
             </article>
           </div>
         </section>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 9: IMPORT / EXPORT PROFILI (JSON)                        -->
+        <!-- ================================================================ -->
+        <section id="profili-io" class="guide-section" data-section-id="profili-io">
+          <div class="section-header">
+            <div class="section-index">09</div>
+            <div>
+              <h2 class="section-title">Gestione Profili: Import / Export JSON</h2>
+              <p class="section-desc">Salva, condividi e ripristina <strong>Bundle Master</strong>, <strong>Profili di Processo</strong> e <strong>Profili Filamento</strong> in locale (<code>localStorage</code>).</p>
+            </div>
+          </div>
+
+          <div id="profile-status" class="profile-status" role="status" aria-live="polite" hidden></div>
+
+          <!-- Hidden File Inputs -->
+          <input id="import-bundle-input" type="file" accept=".json,application/json" hidden>
+          <input id="import-process-input" type="file" accept=".json,application/json" hidden>
+          <input id="import-filament-input" type="file" accept=".json,application/json" hidden>
+
+          <!-- 1. Bundle Master Card -->
+          <article class="card card-featured searchable-item" data-keywords="bundle master import export importa esporta json backup completo profili processo filamento layerzero3d">
+            <div class="card-header card-header-inline">
+              <div>
+                <div class="card-badges">
+                  <span class="badge badge-accent">1 · Bundle Master</span>
+                  <span id="bundle-counts" class="badge badge-neutral">0 processi · 0 filamenti</span>
+                </div>
+                <h3 class="card-title">Backup Completo (Processi + Filamenti)</h3>
+                <p class="card-subtitle">Esporta o importa in un unico file <code>.json</code> tutti i profili di processo e di filamento insieme.</p>
+              </div>
+              <button type="button" class="text-btn" data-action="reset-defaults">Ripristina preset base</button>
+            </div>
+
+            <div class="io-toolbar">
+              <button type="button" class="btn-primary" data-action="export-bundle">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Esporta Bundle Master</span>
+              </button>
+              <button type="button" class="copy-btn btn-secondary" data-action="import-bundle">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <span>Importa Bundle Master</span>
+              </button>
+              <label class="io-mode-select">
+                <span>Modalità import:</span>
+                <select id="bundle-import-mode" aria-label="Modalità importazione bundle master">
+                  <option value="merge">Unisci (Merge)</option>
+                  <option value="replace">Sostituisci tutto</option>
+                </select>
+              </label>
+            </div>
+          </article>
+
+          <div class="cards-grid cards-grid-2" style="margin-top: 16px;">
+            <!-- 2. Profili Specifici di Processo -->
+            <article class="card searchable-item" data-keywords="profili specifici processo process import export importa esporta json layer infill brim supporti tree gyroid">
+              <div class="card-header">
+                <div>
+                  <div class="card-badges">
+                    <span class="badge badge-accent">2 · Processo</span>
+                    <span class="badge badge-neutral">Anycubic Slicer Next</span>
+                  </div>
+                  <h3 class="card-title">Profili Specifici di Processo</h3>
+                  <p class="card-subtitle">Altezza layer, Bottom Shell, Giroide, supporti Tree e Brim facile.</p>
+                </div>
+              </div>
+
+              <div class="io-toolbar io-toolbar-compact">
+                <button type="button" class="copy-btn btn-secondary" data-action="new-process">+ Nuovo</button>
+                <button type="button" class="copy-btn btn-secondary" data-action="import-process">Importa JSON</button>
+                <button type="button" class="copy-btn btn-secondary" data-action="export-all-process">Esporta tutti</button>
+              </div>
+
+              <div id="process-profiles-list" class="profiles-list"></div>
+            </article>
+
+            <!-- 3. Profili di Filamenti -->
+            <article class="card card-orange-accent searchable-item" data-keywords="profili filamenti filament import export importa esporta json petg pla temperature flow volumetric ventola">
+              <div class="card-header">
+                <div>
+                  <div class="card-badges">
+                    <span class="badge badge-orange">3 · Filamenti</span>
+                    <span class="badge badge-neutral">PETG / PLA+</span>
+                  </div>
+                  <h3 class="card-title">Profili di Filamenti</h3>
+                  <p class="card-subtitle">Temperature ugello/PEI, flusso, velocità volumetrica e curve ventola.</p>
+                </div>
+              </div>
+
+              <div class="io-toolbar io-toolbar-compact">
+                <button type="button" class="copy-btn btn-secondary" data-action="new-filament">+ Nuovo</button>
+                <button type="button" class="copy-btn btn-secondary" data-action="import-filament">Importa JSON</button>
+                <button type="button" class="copy-btn btn-secondary" data-action="export-all-filament">Esporta tutti</button>
+              </div>
+
+              <div id="filament-profiles-list" class="profiles-list"></div>
+            </article>
+          </div>
+        </section>
       </main>
 
       <!-- Footer -->
@@ -1693,7 +1809,7 @@
           <div class="footer-left">
             <strong>LayerZero3D</strong>
             <span class="footer-sep" aria-hidden="true">·</span>
-            <span class="version-pill" data-app-version>v0.5.1</span>
+            <span class="version-pill" data-app-version>v0.6.0</span>
           </div>
           <div class="footer-right">
             <a href="https://github.com/debartoloa" target="_blank" rel="noopener noreferrer" class="footer-link">
@@ -1727,9 +1843,33 @@
     </div>
   </div>
 
+  <!-- Profile Create/Edit Modal -->
+  <div id="profile-modal" class="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title" hidden>
+    <div class="lightbox-backdrop" data-profile-modal-close></div>
+    <div class="lightbox-dialog profile-modal-dialog">
+      <div class="lightbox-toolbar">
+        <span id="profile-modal-title" class="lightbox-caption">Profilo</span>
+        <button class="icon-btn" type="button" data-profile-modal-close aria-label="Chiudi editor profilo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="profile-modal-form" class="profile-modal-form">
+        <div id="profile-modal-fields" class="profile-form-grid"></div>
+        <div class="profile-modal-actions">
+          <button type="button" class="copy-btn btn-secondary" data-profile-modal-close>Annulla</button>
+          <button type="submit" class="btn-primary">Salva profilo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="./app.js?v=0.5.1" defer></script>
+  <script src="./app.js?v=0.6.0" defer></script>
+  <script src="./profiles.js?v=0.6.0" defer></script>
 </body>
 </html>

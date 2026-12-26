@@ -2,6 +2,18 @@
 
 Tutte le modifiche rilevanti a **LayerZero3D** sono documentate in questo file secondo il formato [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e [Semantic Versioning](https://semver.org/).
 
+## [0.6.0] - 2026-12-26
+
+### Added
+- **Nuova Sezione 09 — Gestione Profili: Import / Export JSON (`profiles.js`):**
+  - **Bundle Master:** esportazione e importazione di un backup completo `.json` contenente sia profili di processo sia profili filamento, con scelta modalità **Unisci (Merge)** o **Sostituisci tutto**.
+  - **Profili Specifici di Processo:** preset precaricati Anycubic Kobra X (`PETG Supporti Tree TOP`, `Anti-Warping Base Ampia`, `Meccanica Precisione 0.16`), creazione/modifica tramite modal, copia JSON, esportazione singola/multipla e importazione JSON validata.
+  - **Profili di Filamenti:** preset precaricati (`eSUN PETG+`, `eSUN PETG Basic HS`, `SUNLU PLA+ v.2`), creazione/modifica tramite modal, copia JSON, esportazione singola/multipla e importazione JSON validata.
+  - Validazione rigorosa del tipo file con banner di stato diagnostico esplicito (`loading` → `success` | `error`) e persistenza automatica in `localStorage`.
+
+### Changed
+- Aggiornati sidebar, ricerca rapida (`Import / Export`), cache PWA (`layerzero3d-v0.6.0` con precache di `profiles.js`), `README.md` e test CLI.
+
 ## [0.5.1] - 2026-12-24
 
 ### Fixed

@@ -10,6 +10,7 @@ REQUIRED_FILES=(
   "index.html"
   "styles.css"
   "app.js"
+  "profiles.js"
   "manifest.json"
   "sw.js"
   "icon-192.png"
@@ -54,13 +55,16 @@ fi
 if command -v node >/dev/null 2>&1; then
   node --check app.js
   echo "[OK] app.js syntax valid"
+  node --check profiles.js
+  echo "[OK] profiles.js syntax valid"
   node --check sw.js
   echo "[OK] sw.js syntax valid"
 fi
 
 # Verify version alignment
-grep -q "v0.5.1" index.html && echo "[OK] Version v0.5.1 present in index.html"
-grep -q "v0.5.1" app.js && echo "[OK] Version v0.5.1 present in app.js"
-grep -q "v0.5.1" sw.js && echo "[OK] Version v0.5.1 present in sw.js"
+grep -q "v0.6.0" index.html && echo "[OK] Version v0.6.0 present in index.html"
+grep -q "v0.6.0" app.js && echo "[OK] Version v0.6.0 present in app.js"
+grep -q "v0.6.0" profiles.js && echo "[OK] Version v0.6.0 present in profiles.js"
+grep -q "v0.6.0" sw.js && echo "[OK] Version v0.6.0 present in sw.js"
 
 echo "=== ALL CHECKS PASSED ==="

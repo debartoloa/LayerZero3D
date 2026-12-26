@@ -2,7 +2,7 @@
 
 Guida tecnica interattiva e personale per la stampa 3D FDM, ottimizzata per **Anycubic Kobra X** (ugello `0.4 mm` in acciaio temprato, piatto PEI ruvido), **Anycubic Slicer Next**, **Autodesk Fusion 360** e **Tinkercad**.
 
-- **Versione attuale:** `v0.5.1`
+- **Versione attuale:** `v0.6.0`
 - **Stack:** Vanilla HTML5, CSS3, JavaScript ES6+ (Zero Build Step, Offline PWA)
 - **Pubblicazione live:** `https://debartoloa.github.io/LayerZero3D/`
 
@@ -18,6 +18,7 @@ Guida tecnica interattiva e personale per la stampa 3D FDM, ottimizzata per **An
 6. **Guida ai Formati di Esportazione (CAD → Slicer):** confronto pratico tra `3MF`, `STEP` (deflessione lineare `0,003 mm`, angolare `0,50`, opzione *Dividi composti*) e `STL`.
 7. **Tecniche CAD & Design per FDM:** *Sacrificial Bridging* `0,2 mm` in Fusion 360, Viti Metriche ISO M5 su Tinkercad con calcolatore rotazioni live, scorciatoia `F` nello slicer e **sotto-sezione Tolleranze Incastri Meccanici (Fusion 360 / PETG & PLA)** con regola dell'Offset (`Q`), tabelle tolleranze calibrate distinte per **PETG** (`-0,05` / `-0,08` / `-0,10` / `-0,15 mm`) e **PLA / PLA+** (`-0,02` / `-0,03 mm` fermo, `0,00` / `+0,02 mm` interferenza leggera con smusso, `-0,06` / `-0,08 mm` scorrimento preciso), micro-nervature di frizione (`0,10–0,20 mm`) / *snap-fit* e illustrazione zoomabile (`assets/img/tolleranze.jpg`).
 8. **Manutenzione Meccanica Kobra X:** sintomi, intervalli, lubrificanti PTFE / litio bianco, divieto WD-40 e checklist interattiva.
+9. **Gestione Profili — Import / Export JSON:** creazione, modifica, copia JSON, esportazione e importazione validata (salvata in `localStorage`) di **1) Bundle Master** (backup completo con modalità *Merge* o *Sostituisci*), **2) Profili specifici di Processo** e **3) Profili di Filamenti**.
 
 ---
 
@@ -37,9 +38,10 @@ Guida tecnica interattiva e personale per la stampa 3D FDM, ottimizzata per **An
 
 ```text
 LayerZero3D/
-├── index.html               # Struttura semantica e contenuti tecnici (8 sezioni)
+├── index.html               # Struttura semantica e contenuti tecnici (9 sezioni)
 ├── styles.css               # Tema Dark Maker UI (#00d2ff / #ff6b00), lightbox e responsive
-├── app.js                   # Ricerca, copia appunti, scroll-spy, checklist, calcolatore e lightbox
+├── app.js                   # Ricerca, copia appunti, scroll-spy, checklist, calcolatore, lightbox e installazione PWA
+├── profiles.js              # Import / Export JSON di Bundle Master, Profili Processo e Filamenti
 ├── assets/
 │   └── img/
 │       ├── warping.jpg      # Illustrazione tecnica Warping (cause e rimedi)
