@@ -2,7 +2,7 @@
 
 Guida tecnica interattiva e personale per la stampa 3D FDM, ottimizzata per **Anycubic Kobra X** (ugello `0.4 mm` in acciaio temprato, piatto PEI ruvido), **Anycubic Slicer Next**, **Autodesk Fusion 360** e **Tinkercad**.
 
-- **Versione attuale:** `v0.6.0`
+- **Versione attuale:** `v0.6.1`
 - **Stack:** Vanilla HTML5, CSS3, JavaScript ES6+ (Zero Build Step, Offline PWA)
 - **Pubblicazione live:** `https://debartoloa.github.io/LayerZero3D/`
 

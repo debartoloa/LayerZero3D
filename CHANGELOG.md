@@ -2,6 +2,14 @@
 
 Tutte le modifiche rilevanti a **LayerZero3D** sono documentate in questo file secondo il formato [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e [Semantic Versioning](https://semver.org/).
 
+## [0.6.1] - 2026-12-26
+
+### Fixed
+- **Conformità completa alla skill `pwa`:**
+  - Incorporata `apple-touch-icon` `180×180` opaca inline in Base64 in `index.html` (regola anti-blocco TLS iOS `webbookmarkd`).
+  - Aggiunti controlli automatici PWA (`mobile-web-app-capable`, `apple-touch-icon` Base64) in `tests/run_all.sh`.
+  - Allineata la versione a `v0.6.1` su asset, Service Worker (`layerzero3d-v0.6.1`), UI e documentazione.
+
 ## [0.6.0] - 2026-12-26
 
 ### Added

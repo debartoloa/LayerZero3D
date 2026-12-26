@@ -61,10 +61,12 @@ if command -v node >/dev/null 2>&1; then
   echo "[OK] sw.js syntax valid"
 fi
 
-# Verify version alignment
-grep -q "v0.6.0" index.html && echo "[OK] Version v0.6.0 present in index.html"
-grep -q "v0.6.0" app.js && echo "[OK] Version v0.6.0 present in app.js"
-grep -q "v0.6.0" profiles.js && echo "[OK] Version v0.6.0 present in profiles.js"
-grep -q "v0.6.0" sw.js && echo "[OK] Version v0.6.0 present in sw.js"
+# Verify version alignment & PWA compliance
+grep -q "v0.6.1" index.html && echo "[OK] Version v0.6.1 present in index.html"
+grep -q "v0.6.1" app.js && echo "[OK] Version v0.6.1 present in app.js"
+grep -q "v0.6.1" profiles.js && echo "[OK] Version v0.6.1 present in profiles.js"
+grep -q "v0.6.1" sw.js && echo "[OK] Version v0.6.1 present in sw.js"
+grep -q 'name="mobile-web-app-capable" content="yes"' index.html && echo "[OK] mobile-web-app-capable meta present"
+grep -q 'rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,' index.html && echo "[OK] Inline Base64 apple-touch-icon present"
 
 echo "=== ALL CHECKS PASSED ==="

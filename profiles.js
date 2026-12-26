@@ -9,7 +9,7 @@
   const SCHEMA_ID = 'layerzero3d-profile';
   const SCHEMA_VERSION = '1.0';
   const STORAGE_KEY = 'layerzero3d_profiles_v1';
-  const APP_VERSION = 'v0.6.0';
+  const APP_VERSION = 'v0.6.1';
 
   /* ========================================================================
      Default Seeded Profiles (Anycubic Kobra X · 0.4 mm · PEI Ruvido)
