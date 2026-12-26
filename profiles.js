@@ -9,7 +9,7 @@
   const SCHEMA_ID = 'layerzero3d-profile';
   const SCHEMA_VERSION = '1.0';
   const STORAGE_KEY = 'layerzero3d_profiles_v1';
-  const APP_VERSION = 'v0.6.1';
+  const APP_VERSION = 'v0.6.2';
 
   /* ========================================================================
      Default Seeded Profiles (Anycubic Kobra X · 0.4 mm · PEI Ruvido)
@@ -367,6 +367,220 @@
   }
 
   /* ========================================================================
+     Anycubic Slicer Next / OrcaSlicer JSON Mappers + Native ZIP Reader
+     ======================================================================== */
+  function firstVal(val, fallback) {
+    if (Array.isArray(val)) return val.length > 0 ? val[0] : fallback;
+    return val !== undefined && val !== null && val !== '' ? val : fallback;
+  }
+
+  function parseNumberSafe(val, fallback) {
+    const v = firstVal(val, null);
+    if (v === null || v === undefined) return fallback;
+    const cleaned = String(v).replace('%', '').replace(',', '.').trim();
+    const num = Number(cleaned);
+    return Number.isFinite(num) ? num : fallback;
+  }
+
+  function isAnycubicProcessJson(obj) {
+    if (!obj || typeof obj !== 'object') return false;
+    if (String(obj.type || '').toLowerCase() === 'process') return true;
+    return (
+      'layer_height' in obj ||
+      'bottom_shell_layers' in obj ||
+      'sparse_infill_pattern' in obj ||
+      'print_settings_id' in obj
+    );
+  }
+
+  function isAnycubicFilamentJson(obj) {
+    if (!obj || typeof obj !== 'object') return false;
+    if (String(obj.type || '').toLowerCase() === 'filament') return true;
+    return (
+      'filament_settings_id' in obj ||
+      'filament_flow_ratio' in obj ||
+      'filament_max_volumetric_speed' in obj ||
+      'nozzle_temperature' in obj
+    );
+  }
+
+  function mapAnycubicProcess(obj, entryName = '') {
+    const rawName =
+      firstVal(obj.name, '') ||
+      firstVal(obj.print_settings_id, '') ||
+      entryName.replace(/^.*\//, '').replace(/\.json$/i, '');
+    if (!String(rawName).trim()) return null;
+
+    const cleanName = String(rawName).trim();
+    return sanitizeProcessProfile({
+      id: `anyc-proc-${slugify(cleanName)}`,
+      name: cleanName,
+      description: String(obj.description || `Importato da Anycubic Slicer Next (${entryName || 'JSON'})`).trim(),
+      slicer: 'Anycubic Slicer Next',
+      nozzleMm: parseNumberSafe(obj.nozzle_diameter, 0.4),
+      layerHeightMm: parseNumberSafe(obj.layer_height, 0.2),
+      bottomShellLayers: parseNumberSafe(obj.bottom_shell_layers, 4),
+      infillPattern: String(firstVal(obj.sparse_infill_pattern, 'Gyroid')),
+      infillDensityPct: parseNumberSafe(obj.sparse_infill_density, 20),
+      supportType: String(firstVal(obj.support_type, obj.enable_support === '0' ? 'None' : 'Tree')),
+      supportThresholdDeg: parseNumberSafe(obj.support_threshold_angle, 30),
+      supportTopZMm: parseNumberSafe(obj.support_top_z_distance, 0.24),
+      supportTopInterfaceLayers: parseNumberSafe(obj.support_interface_top_layers, 3),
+      supportInterfacePattern: String(firstVal(obj.support_interface_pattern, 'Rectilinear')),
+      supportInterfaceSpacingMm: parseNumberSafe(obj.support_interface_spacing, 0.2),
+      supportXyDistanceMm: parseNumberSafe(obj.support_object_xy_distance, 0.8),
+      brimType: String(firstVal(obj.brim_type, 'Outer brim only')),
+      brimWidthMm: parseNumberSafe(obj.brim_width, 6),
+      brimGapMm: parseNumberSafe(obj.brim_object_gap, 0.1),
+      brimFlow: parseNumberSafe(obj.brim_flow, 1.0),
+      updatedAt: nowIso()
+    });
+  }
+
+  function mapAnycubicFilament(obj, entryName = '') {
+    const rawName =
+      firstVal(obj.name, '') ||
+      firstVal(obj.filament_settings_id, '') ||
+      entryName.replace(/^.*\//, '').replace(/\.json$/i, '');
+    if (!String(rawName).trim()) return null;
+
+    const cleanName = String(rawName).trim();
+    const bedFirst =
+      parseNumberSafe(obj.textured_plate_temp_initial_layer, null) ??
+      parseNumberSafe(obj.hot_plate_temp_initial_layer, null) ??
+      parseNumberSafe(obj.bed_temperature_initial_layer_single, 80);
+    const bedOther =
+      parseNumberSafe(obj.textured_plate_temp, null) ??
+      parseNumberSafe(obj.hot_plate_temp, null) ??
+      parseNumberSafe(obj.bed_temperature_single, bedFirst);
+
+    return sanitizeFilamentProfile({
+      id: `anyc-fil-${slugify(cleanName)}`,
+      name: cleanName,
+      brand: String(firstVal(obj.filament_vendor, '')).trim(),
+      material: String(firstVal(obj.filament_type, 'PETG')).trim(),
+      nozzleFirstC: parseNumberSafe(obj.nozzle_temperature_initial_layer, 245),
+      nozzleOtherC: parseNumberSafe(obj.nozzle_temperature, 240),
+      bedFirstC: bedFirst,
+      bedOtherC: bedOther,
+      flowRatio: parseNumberSafe(obj.filament_flow_ratio, 0.98),
+      maxVolumetricSpeed: parseNumberSafe(obj.filament_max_volumetric_speed, 16),
+      fanOffLayers: parseNumberSafe(obj.close_fan_the_first_x_layers, 3),
+      fanMinPct: parseNumberSafe(obj.fan_min_speed, 15),
+      fanMinTimeS: parseNumberSafe(obj.slow_down_layer_time, 30),
+      fanMaxPct: parseNumberSafe(obj.fan_max_speed, 45),
+      fanMaxTimeS: parseNumberSafe(obj.fan_cooling_layer_time, 12),
+      dryingTempC: 65,
+      dryingHours: 6,
+      notes: String(firstVal(obj.filament_notes, `Importato da Anycubic Slicer Next (${entryName || 'JSON'})`)).trim(),
+      updatedAt: nowIso()
+    });
+  }
+
+  function isZipBytes(bytes) {
+    return bytes.length >= 4 && bytes[0] === 0x50 && bytes[1] === 0x4b && bytes[2] === 0x03 && bytes[3] === 0x04;
+  }
+
+  async function inflateRaw(compressedBytes) {
+    if (typeof DecompressionStream === 'undefined') {
+      throw new Error('Questo browser non supporta DecompressionStream per aprire file .anycubic_printer/.zip.');
+    }
+    const ds = new DecompressionStream('deflate-raw');
+    const stream = new Blob([compressedBytes]).stream().pipeThrough(ds);
+    const buf = await new Response(stream).arrayBuffer();
+    return new Uint8Array(buf);
+  }
+
+  async function extractJsonEntriesFromZip(arrayBuffer) {
+    const bytes = new Uint8Array(arrayBuffer);
+    const view = new DataView(arrayBuffer);
+    const decoder = new TextDecoder('utf-8');
+
+    // Locate End of Central Directory (EOCD) signature 0x06054b50
+    let eocdOffset = -1;
+    const minOffset = Math.max(0, bytes.length - 65557);
+    for (let i = bytes.length - 22; i >= minOffset; i -= 1) {
+      if (view.getUint32(i, true) === 0x06054b50) {
+        eocdOffset = i;
+        break;
+      }
+    }
+
+    if (eocdOffset === -1) {
+      throw new Error('Archivio ZIP/.anycubic_printer non valido (Central Directory non trovata).');
+    }
+
+    const totalEntries = view.getUint16(eocdOffset + 10, true);
+    let cdOffset = view.getUint32(eocdOffset + 16, true);
+    const jsonEntries = [];
+
+    for (let idx = 0; idx < totalEntries; idx += 1) {
+      if (cdOffset + 46 > bytes.length || view.getUint32(cdOffset, true) !== 0x02014b50) {
+        break;
+      }
+      const method = view.getUint16(cdOffset + 10, true);
+      const compSize = view.getUint32(cdOffset + 20, true);
+      const nameLen = view.getUint16(cdOffset + 28, true);
+      const extraLen = view.getUint16(cdOffset + 30, true);
+      const commentLen = view.getUint16(cdOffset + 32, true);
+      const localHeaderOffset = view.getUint32(cdOffset + 42, true);
+
+      const name = decoder.decode(bytes.subarray(cdOffset + 46, cdOffset + 46 + nameLen));
+      cdOffset += 46 + nameLen + extraLen + commentLen;
+
+      if (!name.toLowerCase().endsWith('.json')) continue;
+      if (localHeaderOffset + 30 > bytes.length || view.getUint32(localHeaderOffset, true) !== 0x04034b50) {
+        continue;
+      }
+
+      const localNameLen = view.getUint16(localHeaderOffset + 26, true);
+      const localExtraLen = view.getUint16(localHeaderOffset + 28, true);
+      const dataStart = localHeaderOffset + 30 + localNameLen + localExtraLen;
+      const compSlice = bytes.subarray(dataStart, dataStart + compSize);
+
+      let contentBytes;
+      if (method === 0) {
+        contentBytes = compSlice;
+      } else if (method === 8) {
+        contentBytes = await inflateRaw(compSlice);
+      } else {
+        continue;
+      }
+
+      try {
+        const text = decoder.decode(contentBytes);
+        const parsed = JSON.parse(text);
+        jsonEntries.push({ name, data: parsed });
+      } catch {
+        // Ignore non-JSON or malformed ancillary files inside archive
+      }
+    }
+
+    return jsonEntries;
+  }
+
+  function parseAnycubicArchiveEntries(entries) {
+    const processProfiles = [];
+    const filamentProfiles = [];
+
+    entries.forEach(({ name, data }) => {
+      const lower = name.toLowerCase();
+      if (lower.includes('bundle_structure') || lower.includes('/machine/') || lower.startsWith('machine/')) {
+        return;
+      }
+      if (lower.includes('/process/') || lower.startsWith('process/') || isAnycubicProcessJson(data)) {
+        const mapped = mapAnycubicProcess(data, name);
+        if (mapped) processProfiles.push(mapped);
+      } else if (lower.includes('/filament/') || lower.startsWith('filament/') || isAnycubicFilamentJson(data)) {
+        const mapped = mapAnycubicFilament(data, name);
+        if (mapped) filamentProfiles.push(mapped);
+      }
+    });
+
+    return { processProfiles, filamentProfiles };
+  }
+
+  /* ========================================================================
      UI Controller
      ======================================================================== */
   function initProfilesManager() {
@@ -479,26 +693,64 @@
     }
 
     /* --------------------------------------------------------------------
-       Import Handlers (with strict type & JSON validation)
+       Import Handlers (LayerZero3D JSON + Anycubic Slicer Next ZIP/JSON)
        -------------------------------------------------------------------- */
-    async function readJsonFile(file) {
+    async function readUploadedProfileData(file) {
       if (!file) throw new Error('Nessun file selezionato.');
-      const text = await file.text();
-      try {
-        return JSON.parse(text);
-      } catch {
-        throw new Error(`Il file "${file.name}" non contiene JSON valido.`);
+      const buffer = await file.arrayBuffer();
+      const bytes = new Uint8Array(buffer);
+
+      // Handle Anycubic Slicer Next / OrcaSlicer ZIP bundles (.anycubic_printer, .anycubic_filament, .anycubic_process, .zip)
+      if (isZipBytes(bytes)) {
+        const entries = await extractJsonEntriesFromZip(buffer);
+        const extracted = parseAnycubicArchiveEntries(entries);
+        if (!extracted.processProfiles.length && !extracted.filamentProfiles.length) {
+          throw new Error(
+            `Archivio "${file.name}" letto (${entries.length} JSON interni), ma nessun profilo di processo o filamento compatibile è stato trovato.`
+          );
+        }
+        return {
+          schema: SCHEMA_ID,
+          type: 'bundle',
+          sourceFormat: 'anycubic-zip',
+          processProfiles: extracted.processProfiles,
+          filamentProfiles: extracted.filamentProfiles
+        };
       }
+
+      // Otherwise parse as UTF-8 JSON (LayerZero3D or standalone Anycubic/OrcaSlicer JSON)
+      const text = new TextDecoder('utf-8').decode(bytes).replace(/^\uFEFF/, '');
+      let parsed;
+      try {
+        parsed = JSON.parse(text);
+      } catch {
+        throw new Error(`Il file "${file.name}" non contiene JSON valido né è un archivio .anycubic_printer/.zip supportato.`);
+      }
+
+      // Auto-convert standalone Anycubic Slicer Next / OrcaSlicer JSON files
+      if (parsed && parsed.schema !== SCHEMA_ID && !Array.isArray(parsed)) {
+        if (isAnycubicFilamentJson(parsed)) {
+          const mapped = mapAnycubicFilament(parsed, file.name);
+          if (mapped) return { type: 'filament', sourceFormat: 'anycubic-json', profile: mapped };
+        }
+        if (isAnycubicProcessJson(parsed)) {
+          const mapped = mapAnycubicProcess(parsed, file.name);
+          if (mapped) return { type: 'process', sourceFormat: 'anycubic-json', profile: mapped };
+        }
+      }
+
+      return parsed;
     }
 
     async function handleImport(expectedType, file) {
       showStatus('info', `Lettura e validazione di "${file.name}"...`);
 
       try {
-        const data = await readJsonFile(file);
+        const data = await readUploadedProfileData(file);
         const detectedType = data && data.type ? String(data.type).toLowerCase() : null;
+        const isAnycubicZip = data && data.sourceFormat === 'anycubic-zip';
 
-        if (detectedType && detectedType !== expectedType) {
+        if (detectedType && detectedType !== expectedType && !isAnycubicZip) {
           const labels = {
             bundle: 'Bundle Master',
             process: 'Profilo di Processo',
@@ -519,12 +771,13 @@
             throw new Error('Bundle Master vuoto o non valido: attesi array "processProfiles" e/o "filamentProfiles".');
           }
 
+          const srcTag = isAnycubicZip ? ' (da Anycubic Slicer Next)' : '';
           const mode = bundleModeEl ? bundleModeEl.value : 'merge';
           if (mode === 'replace') {
             store = { processProfiles: cleanProc, filamentProfiles: cleanFil };
             saveStore(store);
             renderAll();
-            showStatus('success', `Bundle Master sostituito: ${cleanProc.length} processi e ${cleanFil.length} filamenti importati.`);
+            showStatus('success', `Bundle Master sostituito${srcTag}: ${cleanProc.length} processi e ${cleanFil.length} filamenti importati.`);
             notify('Bundle Master importato (sostituito)');
           } else {
             const pRes = mergeProfilesById(store.processProfiles, cleanProc);
@@ -534,7 +787,7 @@
             renderAll();
             showStatus(
               'success',
-              `Bundle Master unito: Processi (+${pRes.added} nuovi, ${pRes.updated} agg.) · Filamenti (+${fRes.added} nuovi, ${fRes.updated} agg.).`
+              `Bundle Master unito${srcTag}: Processi (+${pRes.added} nuovi, ${pRes.updated} agg.) · Filamenti (+${fRes.added} nuovi, ${fRes.updated} agg.).`
             );
             notify('Bundle Master unito con successo');
           }
@@ -542,16 +795,18 @@
         }
 
         if (expectedType === 'process') {
-          const rawList = Array.isArray(data.profiles)
-            ? data.profiles
-            : data.profile
-              ? [data.profile]
-              : Array.isArray(data)
-                ? data
-                : [data];
-          const cleanList = rawList.map(sanitizeProcessProfile).filter(Boolean);
+          const rawList = isAnycubicZip
+            ? data.processProfiles
+            : Array.isArray(data.profiles)
+              ? data.profiles
+              : data.profile
+                ? [data.profile]
+                : Array.isArray(data)
+                  ? data
+                  : [data];
+          const cleanList = (rawList || []).map(sanitizeProcessProfile).filter(Boolean);
           if (!cleanList.length) {
-            throw new Error('Nessun profilo di processo valido trovato nel file JSON (campo obbligatorio: "name").');
+            throw new Error('Nessun profilo di processo valido trovato nel file (campo obbligatorio: "name").');
           }
           const res = mergeProfilesById(store.processProfiles, cleanList);
           store.processProfiles = res.list;
@@ -563,16 +818,18 @@
         }
 
         if (expectedType === 'filament') {
-          const rawList = Array.isArray(data.profiles)
-            ? data.profiles
-            : data.profile
-              ? [data.profile]
-              : Array.isArray(data)
-                ? data
-                : [data];
-          const cleanList = rawList.map(sanitizeFilamentProfile).filter(Boolean);
+          const rawList = isAnycubicZip
+            ? data.filamentProfiles
+            : Array.isArray(data.profiles)
+              ? data.profiles
+              : data.profile
+                ? [data.profile]
+                : Array.isArray(data)
+                  ? data
+                  : [data];
+          const cleanList = (rawList || []).map(sanitizeFilamentProfile).filter(Boolean);
           if (!cleanList.length) {
-            throw new Error('Nessun profilo filamento valido trovato nel file JSON (campo obbligatorio: "name").');
+            throw new Error('Nessun profilo filamento valido trovato nel file (campo obbligatorio: "name").');
           }
           const res = mergeProfilesById(store.filamentProfiles, cleanList);
           store.filamentProfiles = res.list;
@@ -580,9 +837,10 @@
           renderAll();
           showStatus('success', `Importazione Filamenti completata: +${res.added} nuovi, ${res.updated} aggiornati.`);
           notify(`Importati ${cleanList.length} profili filamento`);
+          return;
         }
       } catch (err) {
-        showStatus('error', err && err.message ? err.message : 'Errore sconosciuto durante la lettura del JSON.');
+        showStatus('error', err && err.message ? err.message : 'Errore sconosciuto durante la lettura del file.');
       }
     }
 

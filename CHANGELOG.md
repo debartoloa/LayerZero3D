@@ -2,6 +2,13 @@
 
 Tutte le modifiche rilevanti a **LayerZero3D** sono documentate in questo file secondo il formato [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e [Semantic Versioning](https://semver.org/).
 
+## [0.6.2] - 2026-12-26
+
+### Fixed
+- **Supporto nativo per archivi Anycubic Slicer Next (`.anycubic_printer`, `.anycubic_process`, `.anycubic_filament`, `.orca_printer`, `.zip`):** aggiunto un estrattore ZIP pure-JS basato su `DecompressionStream('deflate-raw')` (zero dipendenze esterne) e parser automatico dei JSON OrcaSlicer / Anycubic Slicer Next in `profiles.js`.
+- **Supporto JSON standalone Anycubic / OrcaSlicer:** conversione automatica dei profili filamento e processo esportati singolarmente dallo slicer.
+- Aggiornati gli attributi `accept` dei campi file in `index.html`, cache PWA (`layerzero3d-v0.6.2`) e test CLI.
+
 ## [0.6.1] - 2026-12-26
 
 ### Fixed
