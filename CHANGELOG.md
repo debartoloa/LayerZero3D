@@ -2,6 +2,13 @@
 
 Tutte le modifiche rilevanti a **LayerZero3D** sono documentate in questo file secondo il formato [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e [Semantic Versioning](https://semver.org/).
 
+## [0.7.6] - 2026-12-29
+
+### Changed
+- **Unified full-width fixed top bar:** moved the **LayerZero3D** logo, title, and version pill (`v0.7.6`) into a single full-width fixed header bar (`position: fixed; top: 0; left: 0; right: 0;`) alongside the instant search bar and install button.
+- Positioned the desktop sidebar and mobile drawer cleanly below the fixed top bar (`top: var(--topbar-height)`), keeping the Kobra X download button and checklist progress aligned.
+- Aligned version to `v0.7.6` across all assets and CLI checks.
+
 ## [0.7.5] - 2026-12-29
 
 ### Changed

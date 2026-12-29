@@ -18,31 +18,84 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAARISURBVHhe7dwhq2VVHMbhWxwu3HDFEZM2JxkcsGgQrkVEhAFBJpgsFkFsVoNFizjBZJ0v4KeY7McwCAoG05H/0SB7NpvDuWedtdZ7n/DALXPYe60fb9rMxdX1/Zur6/vfQIKLf/94eQcJBE0UQRNF0EQRNFEETRRBE0XQRBE0UQRNFEETRdBEETRRBE0UQRNF0EQRNFEETRRBE+XkQV/ePNq98NX3cJDqZdnQbZw86HrIi193cJDqZdnQbQiargRNlOmCvvf02e7q6yewVz1MHXS9xCuvvg571YOgiSFoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogj6zN7/6OPdt9/9MI163uU7jEzQZ/bGw7d3v/3+5+6Pv/4eXj1nPe/yHUYm6A6e/PTzc/GMqJ5z+eyjE3QHM6z0jOtcBN3J6Cs94zoXQXcy8krPus5F0B2NutKzrnMRdEcjrvTM61wE3dloKz3zOhdBdzbSSs++zkXQAxhlpWdf5yLoAYyw0gnrXAQ9iN4rnbDORdCD6LnSKetcBD2QXiudss5F0APpsdJJ61wEPZhzr3TSOhdBD+acK522zkXQAzrXSqetcxH0gM6x0onrXAQ9qNYrnbjORdCDarnSqetcBD2wViudus5F0ANrsdLJ61wEPbhTr3TyOhdBD+6UK52+zkXQEzjVSqevcxH0BE6x0ndhnYugJ3Hblb4L61wEPYnbrPRdWeci6Il89vmXz/3voIeof7f8rVSCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCbuC1Bw93D958N1695/LdexN0A3XZb733Sbx6z+W79yboBgTdj6AbEHQ/gm5A0P0IugFB9yPoBgTdj6AbEHQ/gm5A0P0IugFB9yPoBgTdj6AbEHQ/gm7Atxz9CJoogiaKoIkiaKIImiiCJoqgiSLoA730zge768dfcIQ6u+V5tiLoA9XFXP74C0eos1ueZyuCPpCgjyfoDYKej6A3CHo+gt4g6PkIeoOg5yPoDYKej6A3CHo+gt4g6PkIeoOg5yPoDYKej6A39AratxzH8y3Hhl5BMwdBE0XQRBE0UQRNFEETRdD/8+KHn+5/j/Oqc1/exbHq9wT9n+VhcB4t71DQKwdOWy3vUNArB05bLe9Q0CsHTlst71DQKwdOWy3vUNArB05bLe9Q0CsHTlst71DQKwdOWy3vUNArB05bLe9Q0CsHTlst71DQKwdOWy3v8E4H7VuOPnzL0Sho5idoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkyfdD3nj7bvwSU6mHqoGGLoIkiaKIMH/TlzaP9Q8IhqpdlQ7dx8qChJ0ETRdBEETRRBE0UQRNF0EQRNFEETRRBE0UQRBE0UQRNFEETRdBEETRRBE0UQRNF0ET5ByKEpai+q9UEAAAAAElFTkSuQmCC">
-  <link rel="stylesheet" href="./styles.css?v=0.7.5">
+  <link rel="stylesheet" href="./styles.css?v=0.7.6">
 </head>
 <body>
   <div id="app-container" class="app-shell">
+    <!-- Unified Full-Width Fixed Top Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-brand-group">
+          <button id="sidebar-toggle" class="icon-btn mobile-only" type="button" aria-label="Apri indice sezioni" aria-expanded="false" aria-controls="sidebar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+
+          <a href="#top" class="brand" aria-label="LayerZero3D Home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L16 8H8L12 2Z"></path>
+                <path d="M12 8V12"></path>
+                <line x1="5" y1="15" x2="19" y2="15"></line>
+                <line x1="3" y1="19" x2="21" y2="19"></line>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-title-row">
+                <strong>LayerZero3D</strong>
+                <span class="version-pill" data-app-version>v0.7.6</span>
+              </span>
+              <small class="desktop-only">Kobra X · Field Manual</small>
+            </span>
+          </a>
+        </div>
+
+        <div class="search-wrap" role="search">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="search-input"
+            class="search-input"
+            type="search"
+            placeholder="Cerca parametri, materiali, soluzioni (es. rippling, onde, primo strato, warping, tolleranze, 3mf, PETG)..."
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Filtra parametri, materiali o soluzioni"
+          >
+          <kbd class="search-kbd desktop-only" aria-hidden="true">/</kbd>
+          <button id="search-clear" class="search-clear" type="button" aria-label="Cancella ricerca" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div id="search-status" class="search-status" aria-live="polite" hidden></div>
+        <button id="install-pwa-topbar" class="install-topbar-btn" type="button" aria-label="Installa web app LayerZero3D" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span class="desktop-only">Installa</span>
+        </button>
+      </div>
+    </header>
+
     <!-- Mobile Drawer Backdrop -->
     <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
     <!-- Fixed Desktop Sidebar / Mobile Slide-Over Drawer -->
     <aside id="sidebar" class="sidebar" aria-label="Indice delle sezioni">
-      <div class="sidebar-header">
-        <a href="#top" class="brand" aria-label="LayerZero3D Home">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2L16 8H8L12 2Z"></path>
-              <path d="M12 8V12"></path>
-              <line x1="5" y1="15" x2="19" y2="15"></line>
-              <line x1="3" y1="19" x2="21" y2="19"></line>
-            </svg>
-          </span>
-          <span class="brand-text">
-            <strong>LayerZero3D</strong>
-            <small>Kobra X · Field Manual</small>
-          </span>
-        </a>
-        <button id="sidebar-close" class="icon-btn mobile-only" type="button" aria-label="Chiudi menu">
+      <div class="sidebar-mobile-bar mobile-only">
+        <span class="nav-group-label" style="padding: 0;">Menu &amp; Indice</span>
+        <button id="sidebar-close" class="icon-btn" type="button" aria-label="Chiudi menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -181,59 +234,12 @@
         </button>
         <div class="sidebar-meta">
           <span>Anycubic Slicer Next</span>
-          <span class="version-pill" data-app-version>v0.7.5</span>
         </div>
       </div>
     </aside>
 
     <!-- Main Workspace Column -->
     <div class="workspace" id="top">
-      <!-- Sticky Top Bar with Search -->
-      <header class="topbar">
-        <div class="topbar-inner">
-          <button id="sidebar-toggle" class="icon-btn mobile-only" type="button" aria-label="Apri indice sezioni" aria-expanded="false" aria-controls="sidebar">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-              <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
-          </button>
-
-          <div class="search-wrap" role="search">
-            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input
-              id="search-input"
-              class="search-input"
-              type="search"
-              placeholder="Cerca parametri, materiali, soluzioni (es. rippling, onde, primo strato, warping, tolleranze, 3mf, PETG)..."
-              autocomplete="off"
-              spellcheck="false"
-              aria-label="Filtra parametri, materiali o soluzioni"
-            >
-            <kbd class="search-kbd desktop-only" aria-hidden="true">/</kbd>
-            <button id="search-clear" class="search-clear" type="button" aria-label="Cancella ricerca" hidden>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-              </svg>
-            </button>
-          </div>
-
-          <div id="search-status" class="search-status" aria-live="polite" hidden></div>
-          <button id="install-pwa-topbar" class="install-topbar-btn" type="button" aria-label="Installa web app LayerZero3D" hidden>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            <span class="desktop-only">Installa</span>
-          </button>
-        </div>
-      </header>
-
       <!-- Main Content -->
       <main class="main-content" id="main-content">
         <!-- Hero Banner -->
@@ -1855,7 +1861,7 @@
           <div class="footer-left">
             <strong>LayerZero3D</strong>
             <span class="footer-sep" aria-hidden="true">·</span>
-            <span class="version-pill" data-app-version>v0.7.5</span>
+            <span class="version-pill" data-app-version>v0.7.6</span>
           </div>
           <div class="footer-right">
             <a href="https://github.com/debartoloa" target="_blank" rel="noopener noreferrer" class="footer-link">
@@ -1922,7 +1928,7 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="./app.js?v=0.7.5" defer></script>
-  <script src="./profiles.js?v=0.7.5" defer></script>
+  <script src="./app.js?v=0.7.6" defer></script>
+  <script src="./profiles.js?v=0.7.6" defer></script>
 </body>
 </html>
