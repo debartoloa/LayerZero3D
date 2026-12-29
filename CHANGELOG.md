@@ -2,6 +2,14 @@
 
 Tutte le modifiche rilevanti a **LayerZero3D** sono documentate in questo file secondo il formato [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e [Semantic Versioning](https://semver.org/).
 
+## [0.7.7] - 2026-12-29
+
+### Fixed
+- **Reliable auto-update detection (`version.json` + cache purge):**
+  - Added `version.json` (excluded from Service Worker caching) polled via `fetch('./version.json?t=...', { cache: 'no-store' })` on load, tab focus/visibility, and every 2 minutes.
+  - Fixes the blind spot after hard-reload (`Ctrl+Shift+R`) where `navigator.serviceWorker.controller` was `null`.
+  - Clicking **Aggiorna ora** now shows `"Aggiornamento..."`, refreshes the Service Worker, purges stale caches, and reloads cleanly into the latest version.
+
 ## [0.7.6] - 2026-12-29
 
 ### Changed

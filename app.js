@@ -6,7 +6,7 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = 'v0.7.6';
+  const APP_VERSION = 'v0.7.7';
   const STORAGE_KEY = 'layerzero3d_checklists_v1';
 
   /* ========================================================================
@@ -456,17 +456,38 @@
   /* ========================================================================
      9. Service Worker, Auto-Update Detection & PWA Install Prompt
      ======================================================================== */
-  function showUpdateBanner() {
+  let swRegistration = null;
+
+  function showUpdateBanner(newVersion = '') {
     const banner = document.getElementById('update-banner');
+    const textEl = document.getElementById('update-banner-text');
     const reloadBtn = document.getElementById('update-reload-btn');
     const dismissBtn = document.getElementById('update-dismiss-btn');
     if (!banner) return;
 
+    if (textEl) {
+      textEl.textContent = newVersion
+        ? `Nuova versione disponibile (${newVersion})`
+        : 'Nuova versione disponibile';
+    }
     banner.hidden = false;
 
     if (reloadBtn && !reloadBtn.dataset.bound) {
       reloadBtn.dataset.bound = '1';
-      reloadBtn.addEventListener('click', () => {
+      reloadBtn.addEventListener('click', async () => {
+        reloadBtn.disabled = true;
+        reloadBtn.textContent = 'Aggiornamento...';
+        try {
+          if (swRegistration) {
+            await swRegistration.update();
+          }
+          if ('caches' in window) {
+            const keys = await caches.keys();
+            await Promise.all(keys.map((k) => caches.delete(k)));
+          }
+        } catch {
+          // Proceed with reload even if cache cleanup fails
+        }
         window.location.reload();
       });
     }
@@ -479,24 +500,41 @@
     }
   }
 
-  function registerServiceWorker() {
-    if (!('serviceWorker' in navigator) || window.location.protocol === 'file:') {
-      return;
+  async function checkRemoteVersion() {
+    if (window.location.protocol === 'file:' || !navigator.onLine) return;
+    try {
+      const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && data.version && data.version !== APP_VERSION) {
+        showUpdateBanner(data.version);
+      }
+    } catch {
+      // Offline or transient network error
     }
+  }
+
+  function registerServiceWorker() {
+    if (window.location.protocol === 'file:') return;
+
+    // 1. Direct version.json check (works even after Ctrl+Shift+R when SW controller is null)
+    checkRemoteVersion();
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        checkRemoteVersion();
+      }
+    });
+    window.addEventListener('focus', checkRemoteVersion);
+    setInterval(checkRemoteVersion, 2 * 60 * 1000);
+
+    if (!('serviceWorker' in navigator)) return;
 
     const hadController = Boolean(navigator.serviceWorker.controller);
-    let updateBannerShown = false;
 
-    function notifyUpdate() {
-      if (updateBannerShown) return;
-      updateBannerShown = true;
-      showUpdateBanner();
-    }
-
-    // Triggered when a new Service Worker takes control after skipWaiting()
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (hadController) {
-        notifyUpdate();
+        checkRemoteVersion();
+        showUpdateBanner();
       }
     });
 
@@ -504,9 +542,10 @@
       navigator.serviceWorker
         .register('./sw.js', { scope: './', updateViaCache: 'none' })
         .then((reg) => {
-          // If an updated worker is already waiting
+          swRegistration = reg;
+
           if (reg.waiting && hadController) {
-            notifyUpdate();
+            showUpdateBanner();
           }
 
           reg.addEventListener('updatefound', () => {
@@ -514,25 +553,22 @@
             if (!newWorker) return;
             newWorker.addEventListener('statechange', () => {
               if (newWorker.state === 'installed' && hadController) {
-                notifyUpdate();
+                showUpdateBanner();
               }
             });
           });
 
-          // Actively check for updates on load, tab focus, and every 30 min
-          const checkForUpdates = () => {
+          const checkSw = () => {
             reg.update().catch((err) => {
               console.warn('LayerZero3D SW update check failed:', err);
             });
           };
 
-          checkForUpdates();
+          checkSw();
           document.addEventListener('visibilitychange', () => {
-            if (document.visibilityState === 'visible') {
-              checkForUpdates();
-            }
+            if (document.visibilityState === 'visible') checkSw();
           });
-          setInterval(checkForUpdates, 30 * 60 * 1000);
+          setInterval(checkSw, 5 * 60 * 1000);
         })
         .catch((err) => {
           console.warn('LayerZero3D SW registration failed:', err);

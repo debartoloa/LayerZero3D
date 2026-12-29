@@ -3,13 +3,13 @@
  * Strategy: Network-First with Cache Fallback (Offline-Ready)
  */
 
-const CACHE_NAME = 'layerzero3d-v0.7.6';
+const CACHE_NAME = 'layerzero3d-v0.7.7';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=0.7.6',
-  './app.js?v=0.7.6',
-  './profiles.js?v=0.7.6',
+  './styles.css?v=0.7.7',
+  './app.js?v=0.7.7',
+  './profiles.js?v=0.7.7',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
@@ -44,6 +44,10 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+
+  const url = new URL(event.request.url);
+  // Never intercept or cache version.json so update checks always hit the network
+  if (url.pathname.endsWith('/version.json')) return;
 
   const isNavigate = event.request.mode === 'navigate';
   const fetchRequest = isNavigate

@@ -12,6 +12,7 @@ REQUIRED_FILES=(
   "app.js"
   "profiles.js"
   "manifest.json"
+  "version.json"
   "sw.js"
   "icon-192.png"
   "icon-512.png"
@@ -64,10 +65,11 @@ if command -v node >/dev/null 2>&1; then
 fi
 
 # Verify version alignment & PWA compliance
-grep -q "v0.7.6" index.html && echo "[OK] Version v0.7.6 present in index.html"
-grep -q "v0.7.6" app.js && echo "[OK] Version v0.7.6 present in app.js"
-grep -q "v0.7.6" profiles.js && echo "[OK] Version v0.7.6 present in profiles.js"
-grep -q "v0.7.6" sw.js && echo "[OK] Version v0.7.6 present in sw.js"
+grep -q "v0.7.7" index.html && echo "[OK] Version v0.7.7 present in index.html"
+grep -q "v0.7.7" app.js && echo "[OK] Version v0.7.7 present in app.js"
+grep -q "v0.7.7" profiles.js && echo "[OK] Version v0.7.7 present in profiles.js"
+grep -q "v0.7.7" sw.js && echo "[OK] Version v0.7.7 present in sw.js"
+grep -q "v0.7.7" version.json && echo "[OK] Version v0.7.7 present in version.json"
 grep -q 'name="mobile-web-app-capable" content="yes"' index.html && echo "[OK] mobile-web-app-capable meta present"
 grep -q 'rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,' index.html && echo "[OK] Inline Base64 apple-touch-icon present"
 
