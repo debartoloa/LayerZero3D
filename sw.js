@@ -3,13 +3,13 @@
  * Strategy: Network-First with Cache Fallback (Offline-Ready)
  */
 
-const CACHE_NAME = 'layerzero3d-v0.7.2';
+const CACHE_NAME = 'layerzero3d-v0.7.3';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=0.7.2',
-  './app.js?v=0.7.2',
-  './profiles.js?v=0.7.2',
+  './styles.css?v=0.7.3',
+  './app.js?v=0.7.3',
+  './profiles.js?v=0.7.3',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
@@ -18,7 +18,7 @@ const CORE_ASSETS = [
   './assets/img/warping.jpg?v=0.7.2',
   './assets/img/rippling.jpeg',
   './assets/img/supporti.jpg',
-  './assets/img/tesa.jpg?v=0.7.2',
+  './assets/img/tesa.jpg?v=0.7.3',
   './assets/img/tolleranze.jpg'
 ];
 

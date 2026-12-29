@@ -2,6 +2,12 @@
 
 Tutte le modifiche rilevanti a **LayerZero3D** sono documentate in questo file secondo il formato [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e [Semantic Versioning](https://semver.org/).
 
+## [0.7.3] - 2026-12-29
+
+### Changed
+- Replaced `assets/img/tesa.jpg` with the updated user-provided clean infographic (`0,15/0,20 mm`).
+- Bumped cache-busting query string and Service Worker cache (`layerzero3d-v0.7.3`) and aligned version across all files.
+
 ## [0.7.2] - 2026-12-29
 
 ### Changed
