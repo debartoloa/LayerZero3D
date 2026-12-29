@@ -6,7 +6,7 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = 'v0.7.4';
+  const APP_VERSION = 'v0.7.5';
   const STORAGE_KEY = 'layerzero3d_checklists_v1';
 
   /* ========================================================================
@@ -613,5 +613,11 @@
     initLightbox();
     initPwaInstall();
     registerServiceWorker();
+
+    document.querySelectorAll('[data-download-bundle]').forEach((el) => {
+      el.addEventListener('click', () => {
+        showToast('Download profilo Anycubic_Kobra_X_0.4_nozzle_CLEAN.anycubic_printer avviato');
+      });
+    });
   });
 })();

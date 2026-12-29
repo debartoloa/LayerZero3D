@@ -2,6 +2,13 @@
 
 Tutte le modifiche rilevanti a **LayerZero3D** sono documentate in questo file secondo il formato [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e [Semantic Versioning](https://semver.org/).
 
+## [0.7.5] - 2026-12-29
+
+### Changed
+- **Fixed sidebar top bar:** pinned the **LayerZero3D** logo header and footer inside the sidebar while keeping only the navigation list scrollable (`.sidebar-nav`).
+- **Clickable hardware download button:** converted the `"Anycubic Kobra X / Nozzle 0.4 mm Steel · PEI Ruvido"` sidebar chip into a direct download button for `Anycubic_Kobra_X_0.4_nozzle_CLEAN.anycubic_printer` with hover feedback, download icon, and toast notification.
+- Aligned version to `v0.7.5` across all assets and CLI checks.
+
 ## [0.7.4] - 2026-12-29
 
 ### Added
