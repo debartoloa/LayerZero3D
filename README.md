@@ -4,7 +4,7 @@
 
 **Interactive FDM 3D Printing Field Manual & Profile Manager for Anycubic Kobra X**
 
-[![Version](https://img.shields.io/badge/version-v0.7.1-00d2ff?style=for-the-badge)](https://github.com/debartoloa/LayerZero3D/releases)
+[![Version](https://img.shields.io/badge/version-v0.7.2-00d2ff?style=for-the-badge)](https://github.com/debartoloa/LayerZero3D/releases)
 [![Live PWA](https://img.shields.io/badge/Live_App-GitHub_Pages-161e29?style=for-the-badge&logo=github)](https://debartoloa.github.io/LayerZero3D/)
 [![Stack](https://img.shields.io/badge/Stack-Vanilla_HTML%20%7C%20CSS%20%7C%20JS-ff6b00?style=for-the-badge)](https://debartoloa.github.io/LayerZero3D/)
 [![Offline Ready](https://img.shields.io/badge/PWA-Offline_Ready-00d2ff?style=for-the-badge)](https://debartoloa.github.io/LayerZero3D/)
@@ -25,7 +25,7 @@ Zero-build, offline-first Progressive Web App engineered for **Anycubic Kobra X*
 
 1. **Download the baseline bundle** [`Anycubic_Kobra_X_0.4_nozzle_CLEAN.anycubic_printer`](./assets/bundles/Anycubic_Kobra_X_0.4_nozzle_CLEAN.anycubic_printer) directly from this repository or from **Section 09** inside the app.
 2. **Import it into Anycubic Slicer Next** (*File → Import → Import Configs / Bundle*).
-3. **Select the process preset** `0.20mm TreeStaccoPulito @AC KX 0.4 nozzle` from the **Process** dropdown (`Gyroid` infill, `Tree (auto)` supports, `0.24 mm` Top Z distance, `3` rectilinear interface layers, `0.7 mm` XY clearance, `8 mm` outer brim with `0.1 mm` gap).
+3. **Select the process preset** `0.20mm TreeStaccoPulito @AC KX 0.4 nozzle` from the **Process** dropdown (`Gyroid` infill, `Tree (auto)` supports, `0.24 mm` Top Z distance, `3` rectilinear interface layers, `0.7 mm` XY clearance, `8 mm` outer brim with `0.15–0.20 mm` gap).
 4. **Pick your calibrated filament profile** (`eSUN PETG Base`, `eSUN PETG Base LowFan 15-30`, `SUNLU PLA PLA+ v2`, or `Filamentor-ProfLAB PLA Matte`).
 
 ---
@@ -48,7 +48,7 @@ Zero-build, offline-first Progressive Web App engineered for **Anycubic Kobra X*
 | :-: | :--- | :--- |
 | **01** | **Filaments & Speeds** | `eSUN PETG+`, `eSUN PETG Basic (High-Speed)`, `SUNLU PLA+ v.2`, `Creality PETG Refill` |
 | **02** | **PETG Tree Supports ("TOP")** | Clean-release settings (`0.24–0.28 mm` Top Z, `3–4` interface layers) + visual diagram |
-| **03** | **PEI Adhesion & Easy Brim** | Outer brim only, `5–8 mm` width, `0.1 mm` gap, PEI wash routine + checklist |
+| **03** | **PEI Adhesion & Easy Brim** | Outer brim only, `5–8 mm` width, `0.15–0.20 mm` gap, PEI wash routine + checklist |
 | **04** | **Troubleshooting: Warping** | Thermal shrinkage causes, `3–4` bottom layers, **Gyroid 15–25%**, Mouse Ears + lightbox diagram |
 | **05** | **Troubleshooting: First-Layer Rippling** | Micro-step Z-Offset (`+0.02` to `+0.05 mm`), `95–100%` flow, hot bed mesh + checklist |
 | **06** | **CAD Export Formats** | `3MF` vs `STEP` (`0.003 mm` linear / `0.50` angular deflection) vs `STL` |
@@ -91,7 +91,7 @@ LayerZero3D/
 │       ├── warping.jpg         # Warping causes & fixes diagram
 │       ├── rippling.jpeg       # First-layer rippling diagram
 │       ├── supporti.jpg        # PETG tree supports comparison
-│       ├── tesa.jpg            # Easy-peel brim (0.1 mm gap) comparison
+│       ├── tesa.jpg            # Easy-peel brim (0.15–0.20 mm gap) comparison
 │       └── tolleranze.jpg      # Mechanical fit tolerances comparison
 ├── .well-known/assetlinks.json # Android TWA readiness
 ├── tests/
@@ -130,5 +130,5 @@ bash tests/run_all.sh
 ---
 
 <div align="center">
-  <sub>Maintained by <a href="https://github.com/debartoloa">@debartoloa</a> · Current release: <code>v0.7.1</code></sub>
+  <sub>Maintained by <a href="https://github.com/debartoloa">@debartoloa</a> · Current release: <code>v0.7.2</code></sub>
 </div>

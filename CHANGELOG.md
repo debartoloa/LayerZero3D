@@ -2,6 +2,15 @@
 
 Tutte le modifiche rilevanti a **LayerZero3D** sono documentate in questo file secondo il formato [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e [Semantic Versioning](https://semver.org/).
 
+## [0.7.2] - 2026-12-29
+
+### Changed
+- **Updated Brim-Object Gap to `0.15–0.20 mm` (Anycubic Slicer Next update):**
+  - Updated `brim_object_gap` to `"0.15"` inside `assets/bundles/Anycubic_Kobra_X_0.4_nozzle_CLEAN.anycubic_printer` (`0.20mm TreeStaccoPulito @AC KX 0.4 nozzle.json`).
+  - Updated default baseline profile in `profiles.js` (`layerzero3d_profiles_v3`, `brimGapMm: 0.15`).
+  - Updated all Brim/Tesa descriptions, checklists, and one-tap copy buttons (`0.15` / `0.20`) in `index.html` and `README.md`.
+  - Updated `assets/img/tesa.jpg` and `assets/img/warping.jpg` technical diagrams to display `0,15 - 0,20 mm` instead of `0,1 mm`, with cache-busting `?v=0.7.2` in `index.html` and `sw.js`.
+
 ## [0.7.1] - 2026-12-29
 
 ### Added

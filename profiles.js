@@ -8,8 +8,8 @@
 
   const SCHEMA_ID = 'layerzero3d-profile';
   const SCHEMA_VERSION = '1.0';
-  const STORAGE_KEY = 'layerzero3d_profiles_v2';
-  const APP_VERSION = 'v0.7.1';
+  const STORAGE_KEY = 'layerzero3d_profiles_v3';
+  const APP_VERSION = 'v0.7.2';
   const DEFAULT_BUNDLE_URL = './assets/bundles/Anycubic_Kobra_X_0.4_nozzle_CLEAN.anycubic_printer';
 
   /* ========================================================================
@@ -26,7 +26,7 @@
         {
           id: 'anyc-proc-0-20mm-treestaccopulito-ac-kx-0-4-nozzle',
           name: '0.20mm TreeStaccoPulito @AC KX 0.4 nozzle',
-          description: 'Bundle base Anycubic_Kobra_X_0.4_nozzle_CLEAN (gyroid, tree auto, Top Z 0.24, outer brim 8 mm / gap 0.1).',
+          description: 'Bundle base Anycubic_Kobra_X_0.4_nozzle_CLEAN (gyroid, tree auto, Top Z 0.24, outer brim 8 mm / gap 0.15-0.20).',
           slicer: 'Anycubic Slicer Next',
           nozzleMm: 0.4,
           layerHeightMm: 0.2,
@@ -42,7 +42,7 @@
           supportXyDistanceMm: 0.7,
           brimType: 'outer_only',
           brimWidthMm: 8,
-          brimGapMm: 0.1,
+          brimGapMm: 0.15,
           brimFlow: 1.0,
           updatedAt: ts
         }
@@ -291,7 +291,7 @@
       supportXyDistanceMm: Number.isFinite(Number(raw.supportXyDistanceMm)) ? Number(raw.supportXyDistanceMm) : 0.8,
       brimType: String(raw.brimType || 'Outer brim only').trim(),
       brimWidthMm: Number.isFinite(Number(raw.brimWidthMm)) ? Number(raw.brimWidthMm) : 6,
-      brimGapMm: Number.isFinite(Number(raw.brimGapMm)) ? Number(raw.brimGapMm) : 0.1,
+      brimGapMm: Number.isFinite(Number(raw.brimGapMm)) ? Number(raw.brimGapMm) : 0.15,
       brimFlow: Number.isFinite(Number(raw.brimFlow)) ? Number(raw.brimFlow) : 1.0,
       updatedAt: String(raw.updatedAt || nowIso())
     };
@@ -407,7 +407,7 @@
       supportXyDistanceMm: parseNumberSafe(obj.support_object_xy_distance, 0.8),
       brimType: String(firstVal(obj.brim_type, 'Outer brim only')),
       brimWidthMm: parseNumberSafe(obj.brim_width, 6),
-      brimGapMm: parseNumberSafe(obj.brim_object_gap, 0.1),
+      brimGapMm: parseNumberSafe(obj.brim_object_gap, 0.15),
       brimFlow: parseNumberSafe(obj.brim_flow_ratio ?? obj.brim_flow, 1.0),
       updatedAt: nowIso()
     });
