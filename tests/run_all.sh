@@ -18,6 +18,7 @@ REQUIRED_FILES=(
   "screenshot-mobile.png"
   "screenshot-desktop.png"
   "assets/bundles/Anycubic_Kobra_X_0.4_nozzle_CLEAN.anycubic_printer"
+  "assets/img/profili-install.jpg"
   "assets/img/warping.jpg"
   "assets/img/rippling.jpeg"
   "assets/img/supporti.jpg"
@@ -63,10 +64,10 @@ if command -v node >/dev/null 2>&1; then
 fi
 
 # Verify version alignment & PWA compliance
-grep -q "v0.7.0" index.html && echo "[OK] Version v0.7.0 present in index.html"
-grep -q "v0.7.0" app.js && echo "[OK] Version v0.7.0 present in app.js"
-grep -q "v0.7.0" profiles.js && echo "[OK] Version v0.7.0 present in profiles.js"
-grep -q "v0.7.0" sw.js && echo "[OK] Version v0.7.0 present in sw.js"
+grep -q "v0.7.1" index.html && echo "[OK] Version v0.7.1 present in index.html"
+grep -q "v0.7.1" app.js && echo "[OK] Version v0.7.1 present in app.js"
+grep -q "v0.7.1" profiles.js && echo "[OK] Version v0.7.1 present in profiles.js"
+grep -q "v0.7.1" sw.js && echo "[OK] Version v0.7.1 present in sw.js"
 grep -q 'name="mobile-web-app-capable" content="yes"' index.html && echo "[OK] mobile-web-app-capable meta present"
 grep -q 'rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,' index.html && echo "[OK] Inline Base64 apple-touch-icon present"
 

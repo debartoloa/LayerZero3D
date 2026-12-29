@@ -2,6 +2,15 @@
 
 Tutte le modifiche rilevanti a **LayerZero3D** sono documentate in questo file secondo il formato [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e [Semantic Versioning](https://semver.org/).
 
+## [0.7.1] - 2026-12-29
+
+### Added
+- Added visual profile installation guide (`assets/img/profili-install.jpg`) with zoomable lightbox in Section 09 and offline precache in `sw.js`.
+
+### Changed
+- Rewrote `README.md` completely from scratch in English with badges, visual profile guide, structured section table, baseline bundle summary, and deployment docs.
+- Aligned version to `v0.7.1` across all assets and CLI checks.
+
 ## [0.7.0] - 2026-12-26
 
 ### Added
