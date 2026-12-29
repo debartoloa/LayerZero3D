@@ -2,6 +2,18 @@
 
 Tutte le modifiche rilevanti a **LayerZero3D** sono documentate in questo file secondo il formato [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e [Semantic Versioning](https://semver.org/).
 
+## [0.7.4] - 2026-12-29
+
+### Added
+- **Automatic PWA update detection (`app.js` + `index.html` + `styles.css`):**
+  - Registers the Service Worker with `updateViaCache: 'none'`.
+  - Runs `reg.update()` on load, on tab `visibilitychange`, and every 30 minutes.
+  - Listens for `updatefound`, `statechange`, and `controllerchange` to show an in-app **Update Available** banner with a one-tap **Aggiorna ora** reload button.
+
+### Changed
+- `sw.js` now bypasses HTTP cache on document navigation requests (`cache: 'no-store'`) while preserving full offline fallback.
+- Aligned version to `v0.7.4` across all assets and CLI checks.
+
 ## [0.7.3] - 2026-12-29
 
 ### Changed

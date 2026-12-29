@@ -6,7 +6,7 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = 'v0.7.3';
+  const APP_VERSION = 'v0.7.4';
   const STORAGE_KEY = 'layerzero3d_checklists_v1';
 
   /* ========================================================================
@@ -454,18 +454,90 @@
   }
 
   /* ========================================================================
-     9. Service Worker & PWA Install Prompt
+     9. Service Worker, Auto-Update Detection & PWA Install Prompt
      ======================================================================== */
-  function registerServiceWorker() {
-    if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker
-          .register('./sw.js', { scope: './' })
-          .catch((err) => {
-            console.warn('LayerZero3D SW registration failed:', err);
-          });
+  function showUpdateBanner() {
+    const banner = document.getElementById('update-banner');
+    const reloadBtn = document.getElementById('update-reload-btn');
+    const dismissBtn = document.getElementById('update-dismiss-btn');
+    if (!banner) return;
+
+    banner.hidden = false;
+
+    if (reloadBtn && !reloadBtn.dataset.bound) {
+      reloadBtn.dataset.bound = '1';
+      reloadBtn.addEventListener('click', () => {
+        window.location.reload();
       });
     }
+
+    if (dismissBtn && !dismissBtn.dataset.bound) {
+      dismissBtn.dataset.bound = '1';
+      dismissBtn.addEventListener('click', () => {
+        banner.hidden = true;
+      });
+    }
+  }
+
+  function registerServiceWorker() {
+    if (!('serviceWorker' in navigator) || window.location.protocol === 'file:') {
+      return;
+    }
+
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let updateBannerShown = false;
+
+    function notifyUpdate() {
+      if (updateBannerShown) return;
+      updateBannerShown = true;
+      showUpdateBanner();
+    }
+
+    // Triggered when a new Service Worker takes control after skipWaiting()
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadController) {
+        notifyUpdate();
+      }
+    });
+
+    window.addEventListener('load', () => {
+      navigator.serviceWorker
+        .register('./sw.js', { scope: './', updateViaCache: 'none' })
+        .then((reg) => {
+          // If an updated worker is already waiting
+          if (reg.waiting && hadController) {
+            notifyUpdate();
+          }
+
+          reg.addEventListener('updatefound', () => {
+            const newWorker = reg.installing;
+            if (!newWorker) return;
+            newWorker.addEventListener('statechange', () => {
+              if (newWorker.state === 'installed' && hadController) {
+                notifyUpdate();
+              }
+            });
+          });
+
+          // Actively check for updates on load, tab focus, and every 30 min
+          const checkForUpdates = () => {
+            reg.update().catch((err) => {
+              console.warn('LayerZero3D SW update check failed:', err);
+            });
+          };
+
+          checkForUpdates();
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+              checkForUpdates();
+            }
+          });
+          setInterval(checkForUpdates, 30 * 60 * 1000);
+        })
+        .catch((err) => {
+          console.warn('LayerZero3D SW registration failed:', err);
+        });
+    });
   }
 
   function initPwaInstall() {

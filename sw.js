@@ -3,13 +3,13 @@
  * Strategy: Network-First with Cache Fallback (Offline-Ready)
  */
 
-const CACHE_NAME = 'layerzero3d-v0.7.3';
+const CACHE_NAME = 'layerzero3d-v0.7.4';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=0.7.3',
-  './app.js?v=0.7.3',
-  './profiles.js?v=0.7.3',
+  './styles.css?v=0.7.4',
+  './app.js?v=0.7.4',
+  './profiles.js?v=0.7.4',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
@@ -45,8 +45,13 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
+  const isNavigate = event.request.mode === 'navigate';
+  const fetchRequest = isNavigate
+    ? new Request(event.request, { cache: 'no-store' })
+    : event.request;
+
   event.respondWith(
-    fetch(event.request)
+    fetch(fetchRequest)
       .then((response) => {
         if (response && response.status === 200 && response.type === 'basic') {
           const clone = response.clone();
