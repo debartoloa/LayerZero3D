@@ -2,6 +2,13 @@
 
 Tutte le modifiche rilevanti a **LayerZero3D** sono documentate in questo file secondo il formato [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e [Semantic Versioning](https://semver.org/).
 
+## [0.8.1] - 2026-12-30
+
+### Added
+- Uploaded `docs/Anycubic-Kobra-X-Printhead-Technical-Guide.pdf` and `assets/3d/ACE-GEN2-KobraX-Printhead-Jig-v1.03-KIT-Standing-Dock.3mf` (service jig by Brian Cabalic) to the repository.
+- Added a **Quick Technical Resources** strip in the Hero banner and a **Resources & Downloads** block in Section 10 linking the PDF Technical Guide, the `.3MF` Service Jig, and the official [Anycubic Kobra X Wiki](https://wiki.anycubic.com/en/fdm-3d-printer/anycubic-kobra-x).
+- Updated `README.md`, `tests/run_all.sh`, `version.json`, and Service Worker (`layerzero3d-v0.8.1`).
+
 ## [0.8.0] - 2026-12-30
 
 ### Added

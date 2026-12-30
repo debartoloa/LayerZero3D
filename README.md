@@ -4,14 +4,14 @@
 
 **Interactive FDM 3D Printing Field Manual & Profile Manager for Anycubic Kobra X**
 
-[![Version](https://img.shields.io/badge/version-v0.8.0-00d2ff?style=for-the-badge)](https://github.com/debartoloa/LayerZero3D/releases)
+[![Version](https://img.shields.io/badge/version-v0.8.1-00d2ff?style=for-the-badge)](https://github.com/debartoloa/LayerZero3D/releases)
 [![Live PWA](https://img.shields.io/badge/Live_App-GitHub_Pages-161e29?style=for-the-badge&logo=github)](https://debartoloa.github.io/LayerZero3D/)
 [![Stack](https://img.shields.io/badge/Stack-Vanilla_HTML%20%7C%20CSS%20%7C%20JS-ff6b00?style=for-the-badge)](https://debartoloa.github.io/LayerZero3D/)
 [![Offline Ready](https://img.shields.io/badge/PWA-Offline_Ready-00d2ff?style=for-the-badge)](https://debartoloa.github.io/LayerZero3D/)
 
 Zero-build, offline-first Progressive Web App engineered for **Anycubic Kobra X** (`0.4 mm` hardened steel nozzle, textured PEI plate), **Anycubic Slicer Next**, **Autodesk Fusion 360**, and **Tinkercad**.
 
-[Launch Web App](https://debartoloa.github.io/LayerZero3D/) · [Download Base Bundle](https://github.com/debartoloa/LayerZero3D/raw/main/assets/bundles/Anycubic_Kobra_X_0.4_nozzle_CLEAN.anycubic_printer) · [Changelog](./CHANGELOG.md)
+[Launch Web App](https://debartoloa.github.io/LayerZero3D/) · [Download Base Bundle](https://github.com/debartoloa/LayerZero3D/raw/main/assets/bundles/Anycubic_Kobra_X_0.4_nozzle_CLEAN.anycubic_printer) · [Printhead PDF Guide](./docs/Anycubic-Kobra-X-Printhead-Technical-Guide.pdf) · [Anycubic Kobra X Wiki](https://wiki.anycubic.com/en/fdm-3d-printer/anycubic-kobra-x) · [Changelog](./CHANGELOG.md)
 
 </div>
 
@@ -85,6 +85,8 @@ LayerZero3D/
 ├── icon-192.png / icon-512.png # Opaque PNG app icons (any + maskable)
 ├── screenshot-*.png            # Mobile & desktop manifest screenshots
 ├── assets/
+│   ├── 3d/
+│   │   └── ACE-GEN2-KobraX-Printhead-Jig-v1.03-KIT-Standing-Dock.3mf  # Service jig by Brian Cabalic
 │   ├── bundles/
 │   │   └── Anycubic_Kobra_X_0.4_nozzle_CLEAN.anycubic_printer
 │   └── img/
@@ -96,6 +98,8 @@ LayerZero3D/
 │       ├── tolleranze.jpg      # Mechanical fit tolerances comparison
 │       └── testina.jpg         # Kobra X ACE GEN2 printhead disassembly (steps 1–6)
 ├── .well-known/assetlinks.json # Android TWA readiness
+├── docs/
+│   └── Anycubic-Kobra-X-Printhead-Technical-Guide.pdf  # Full printhead technical PDF manual
 ├── tests/
 │   ├── README.md
 │   └── run_all.sh              # Integrity, JSON, JS syntax & PWA compliance checks
@@ -132,5 +136,5 @@ bash tests/run_all.sh
 ---
 
 <div align="center">
-  <sub>Maintained by <a href="https://github.com/debartoloa">@debartoloa</a> · Current release: <code>v0.8.0</code></sub>
+  <sub>Maintained by <a href="https://github.com/debartoloa">@debartoloa</a> · Current release: <code>v0.8.1</code></sub>
 </div>

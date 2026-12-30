@@ -1,6 +1,6 @@
 /* ==========================================================================
    LayerZero3D — Dark Maker UI (Zero-Build Vanilla CSS3)
-   Version: v0.8.0
+   Version: v0.8.1
    ========================================================================== */
 
 :root {
@@ -712,6 +712,58 @@ input {
 
 .chip-btn:active {
   transform: scale(0.97);
+}
+
+.hero-resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.resource-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-bright);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.resource-pill:hover {
+  text-decoration: none;
+  background: rgba(0, 210, 255, 0.22);
+  border-color: var(--accent-bright);
+}
+
+.resource-pill:active {
+  transform: scale(0.97);
+}
+
+.resource-pill-orange {
+  background: var(--orange-soft);
+  border-color: var(--orange-border);
+  color: var(--orange-bright);
+}
+
+.resource-pill-orange:hover {
+  background: rgba(255, 107, 0, 0.22);
+  border-color: var(--orange-bright);
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 6px 14px;
+  font-size: 0.82rem;
 }
 
 /* ==========================================================================
