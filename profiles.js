@@ -8,8 +8,8 @@
 
   const SCHEMA_ID = 'layerzero3d-profile';
   const SCHEMA_VERSION = '1.0';
-  const STORAGE_KEY = 'layerzero3d_profiles_v3';
-  const APP_VERSION = 'v0.8.2';
+  const STORAGE_KEY = 'layerzero3d_profiles_v4';
+  const APP_VERSION = 'v0.8.3';
   const DEFAULT_BUNDLE_URL = './assets/bundles/Anycubic_Kobra_X_0.4_nozzle_CLEAN.anycubic_printer';
 
   /* ========================================================================
@@ -26,10 +26,11 @@
         {
           id: 'anyc-proc-0-20mm-treestaccopulito-ac-kx-0-4-nozzle',
           name: '0.20mm TreeStaccoPulito @AC KX 0.4 nozzle',
-          description: 'Bundle base Anycubic_Kobra_X_0.4_nozzle_CLEAN (gyroid, tree auto, Top Z 0.24, outer brim 8 mm / gap 0.15-0.20).',
+          description: 'Bundle base Anycubic_Kobra_X_0.4_nozzle_CLEAN (Arachne, gyroid, tree auto, Top Z 0.24, outer brim 8 mm / gap 0.15-0.20).',
           slicer: 'Anycubic Slicer Next',
           nozzleMm: 0.4,
           layerHeightMm: 0.2,
+          wallGenerator: 'arachne',
           bottomShellLayers: 4,
           infillPattern: 'gyroid',
           infillDensityPct: 20,
@@ -279,6 +280,7 @@
       slicer: String(raw.slicer || 'Anycubic Slicer Next').trim(),
       nozzleMm: Number.isFinite(Number(raw.nozzleMm)) ? Number(raw.nozzleMm) : 0.4,
       layerHeightMm: Number.isFinite(Number(raw.layerHeightMm)) ? Number(raw.layerHeightMm) : 0.2,
+      wallGenerator: String(raw.wallGenerator || 'arachne').trim(),
       bottomShellLayers: Number.isFinite(Number(raw.bottomShellLayers)) ? Number(raw.bottomShellLayers) : 4,
       infillPattern: String(raw.infillPattern || 'Gyroid').trim(),
       infillDensityPct: Number.isFinite(Number(raw.infillDensityPct)) ? Number(raw.infillDensityPct) : 20,
@@ -395,6 +397,7 @@
       slicer: 'Anycubic Slicer Next',
       nozzleMm: parseNumberSafe(obj.nozzle_diameter, 0.4),
       layerHeightMm: parseNumberSafe(obj.layer_height, 0.2),
+      wallGenerator: String(firstVal(obj.wall_generator, 'arachne')),
       bottomShellLayers: parseNumberSafe(obj.bottom_shell_layers, 4),
       infillPattern: String(firstVal(obj.sparse_infill_pattern, 'Gyroid')),
       infillDensityPct: parseNumberSafe(obj.sparse_infill_density, 20),
@@ -616,7 +619,7 @@
             <div class="profile-item-main">
               <div class="profile-item-title">${escapeHtml(p.name)}</div>
               <div class="profile-item-meta">
-                Layer <code>${p.layerHeightMm}</code> · Bottom <code>${p.bottomShellLayers}</code> · ${escapeHtml(p.infillPattern)} <code>${p.infillDensityPct}%</code> · Supporto <code>${escapeHtml(p.supportType)}</code> (Z <code>${p.supportTopZMm}</code>) · Brim <code>${p.brimWidthMm} mm</code>
+                Layer <code>${p.layerHeightMm}</code> · Pareti <code>${escapeHtml(p.wallGenerator || 'arachne')}</code> · Bottom <code>${p.bottomShellLayers}</code> · ${escapeHtml(p.infillPattern)} <code>${p.infillDensityPct}%</code> · Supporto <code>${escapeHtml(p.supportType)}</code> (Z <code>${p.supportTopZMm}</code>) · Brim <code>${p.brimWidthMm} mm</code>
               </div>
               ${p.description ? `<div class="profile-item-desc">${escapeHtml(p.description)}</div>` : ''}
             </div>
@@ -853,6 +856,7 @@
           <label class="form-field form-field-full"><span>Nome profilo *</span><input name="name" type="text" required value="${escapeHtml(p.name)}"></label>
           <label class="form-field form-field-full"><span>Descrizione</span><input name="description" type="text" value="${escapeHtml(p.description)}"></label>
           <label class="form-field"><span>Altezza layer (mm)</span><input name="layerHeightMm" type="number" step="0.02" value="${p.layerHeightMm}"></label>
+          <label class="form-field"><span>Generatore pareti</span><input name="wallGenerator" type="text" value="${escapeHtml(p.wallGenerator || 'arachne')}"></label>
           <label class="form-field"><span>Bottom Shell Layers</span><input name="bottomShellLayers" type="number" step="1" value="${p.bottomShellLayers}"></label>
           <label class="form-field"><span>Pattern infill</span><input name="infillPattern" type="text" value="${escapeHtml(p.infillPattern)}"></label>
           <label class="form-field"><span>Densità infill (%)</span><input name="infillDensityPct" type="number" step="1" value="${p.infillDensityPct}"></label>

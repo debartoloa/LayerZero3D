@@ -2,6 +2,14 @@
 
 Tutte le modifiche rilevanti a **LayerZero3D** sono documentate in questo file secondo il formato [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e [Semantic Versioning](https://semver.org/).
 
+## [0.8.3] - 2026-12-30
+
+### Changed
+- **Default Kobra X process profile (`wall_generator: "arachne"`):**
+  - Updated `process/0.20mm TreeStaccoPulito @AC KX 0.4 nozzle.json` inside `assets/bundles/Anycubic_Kobra_X_0.4_nozzle_CLEAN.anycubic_printer` to use the **Arachne** wall generator instead of Classic.
+  - Added `wallGenerator` (`arachne`) support to `profiles.js` (`layerzero3d_profiles_v4`), process card metadata, modal editor, and Anycubic JSON importer.
+  - Aligned version to `v0.8.3` across all assets, `version.json`, `README.md`, and CLI checks.
+
 ## [0.8.2] - 2026-12-30
 
 ### Added
