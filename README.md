@@ -4,7 +4,7 @@
 
 **Interactive FDM 3D Printing Field Manual & Profile Manager for Anycubic Kobra X**
 
-[![Version](https://img.shields.io/badge/version-v0.7.7-00d2ff?style=for-the-badge)](https://github.com/debartoloa/LayerZero3D/releases)
+[![Version](https://img.shields.io/badge/version-v0.8.0-00d2ff?style=for-the-badge)](https://github.com/debartoloa/LayerZero3D/releases)
 [![Live PWA](https://img.shields.io/badge/Live_App-GitHub_Pages-161e29?style=for-the-badge&logo=github)](https://debartoloa.github.io/LayerZero3D/)
 [![Stack](https://img.shields.io/badge/Stack-Vanilla_HTML%20%7C%20CSS%20%7C%20JS-ff6b00?style=for-the-badge)](https://debartoloa.github.io/LayerZero3D/)
 [![Offline Ready](https://img.shields.io/badge/PWA-Offline_Ready-00d2ff?style=for-the-badge)](https://debartoloa.github.io/LayerZero3D/)
@@ -55,6 +55,7 @@ Zero-build, offline-first Progressive Web App engineered for **Anycubic Kobra X*
 | **07** | **CAD & FDM Design** | `0.2 mm` sacrificial bridging (Fusion 360), ISO M5 turns calculator (Tinkercad), `F` face align, **PETG & PLA mechanical tolerances** |
 | **08** | **Kobra X Maintenance** | Symptoms, PTFE / ISO VG 32 oil (`150–200 h`), lithium/PTFE grease (`3–6 mo`), no WD-40 |
 | **09** | **Profile Manager (Import / Export)** | Preloaded official Kobra X bundle, JSON & `.anycubic_printer` import/export, inline editor |
+| **10** | **Printhead Disassembly (ACE GEN2)** | Complete 6-step guide to remove the Hotend / Cutter, tools box, strain gauge safety warning + lightbox diagram |
 
 ---
 
@@ -92,7 +93,8 @@ LayerZero3D/
 │       ├── rippling.jpeg       # First-layer rippling diagram
 │       ├── supporti.jpg        # PETG tree supports comparison
 │       ├── tesa.jpg            # Easy-peel brim (0.15–0.20 mm gap) comparison
-│       └── tolleranze.jpg      # Mechanical fit tolerances comparison
+│       ├── tolleranze.jpg      # Mechanical fit tolerances comparison
+│       └── testina.jpg         # Kobra X ACE GEN2 printhead disassembly (steps 1–6)
 ├── .well-known/assetlinks.json # Android TWA readiness
 ├── tests/
 │   ├── README.md
@@ -130,5 +132,5 @@ bash tests/run_all.sh
 ---
 
 <div align="center">
-  <sub>Maintained by <a href="https://github.com/debartoloa">@debartoloa</a> · Current release: <code>v0.7.7</code></sub>
+  <sub>Maintained by <a href="https://github.com/debartoloa">@debartoloa</a> · Current release: <code>v0.8.0</code></sub>
 </div>

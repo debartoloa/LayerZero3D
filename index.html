@@ -18,7 +18,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAARISURBVHhe7dwhq2VVHMbhWxwu3HDFEZM2JxkcsGgQrkVEhAFBJpgsFkFsVoNFizjBZJ0v4KeY7McwCAoG05H/0SB7NpvDuWedtdZ7n/DALXPYe60fb9rMxdX1/Zur6/vfQIKLf/94eQcJBE0UQRNF0EQRNFEETRRBE0XQRBE0UQRNFEETRdBEETRRBE0UQRNF0EQRNFEETRRBE+XkQV/ePNq98NX3cJDqZdnQbZw86HrIi193cJDqZdnQbQiargRNlOmCvvf02e7q6yewVz1MHXS9xCuvvg571YOgiSFoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogj6zN7/6OPdt9/9MI163uU7jEzQZ/bGw7d3v/3+5+6Pv/4eXj1nPe/yHUYm6A6e/PTzc/GMqJ5z+eyjE3QHM6z0jOtcBN3J6Cs94zoXQXcy8krPus5F0B2NutKzrnMRdEcjrvTM61wE3dloKz3zOhdBdzbSSs++zkXQAxhlpWdf5yLoAYyw0gnrXAQ9iN4rnbDORdCD6LnSKetcBD2QXiudss5F0APpsdJJ61wEPZhzr3TSOhdBD+acK522zkXQAzrXSqetcxH0gM6x0onrXAQ9qNYrnbjORdCDarnSqetcBD2wViudus5F0ANrsdLJ61wEPbhTr3TyOhdBD+6UK52+zkXQEzjVSqevcxH0BE6x0ndhnYugJ3Hblb4L61wEPYnbrPRdWeci6Il89vmXz/3voIeof7f8rVSCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCbuC1Bw93D958N1695/LdexN0A3XZb733Sbx6z+W79yboBgTdj6AbEHQ/gm5A0P0IugFB9yPoBgTdj6AbEHQ/gm5A0P0IugFB9yPoBgTdj6AbEHQ/gm7Atxz9CJoogiaKoIkiaKIImiiCJoqgiSLoA730zge768dfcIQ6u+V5tiLoA9XFXP74C0eos1ueZyuCPpCgjyfoDYKej6A3CHo+gt4g6PkIeoOg5yPoDYKej6A3CHo+gt4g6PkIeoOg5yPoDYKej6A39AratxzH8y3Hhl5BMwdBE0XQRBE0UQRNFEETRdD/8+KHn+5/j/Oqc1/exbHq9wT9n+VhcB4t71DQKwdOWy3vUNArB05bLe9Q0CsHTlst71DQKwdOWy3vUNArB05bLe9Q0CsHTlst71DQKwdOWy3vUNArB05bLe9Q0CsHTlst71DQKwdOWy3v8E4H7VuOPnzL0Sho5idoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkyfdD3nj7bvwSU6mHqoGGLoIkiaKIMH/TlzaP9Q8IhqpdlQ7dx8qChJ0ETRdBEETRRBE0UQRNF0EQRNFEETRRBE0UQRBE0UQRNFEETRdBEETRRBE0UQRNF0ET5ByKEpai+q9UEAAAAAElFTkSuQmCC">
-  <link rel="stylesheet" href="./styles.css?v=0.7.7">
+  <link rel="stylesheet" href="./styles.css?v=0.8.0">
 </head>
 <body>
   <div id="app-container" class="app-shell">
@@ -46,7 +46,7 @@
             <span class="brand-text">
               <span class="brand-title-row">
                 <strong>LayerZero3D</strong>
-                <span class="version-pill" data-app-version>v0.7.7</span>
+                <span class="version-pill" data-app-version>v0.8.0</span>
               </span>
               <small class="desktop-only">Kobra X · Field Manual</small>
             </span>
@@ -212,6 +212,15 @@
           </svg>
           <span>9. Import / Export Profili</span>
         </a>
+        <a href="#testina" class="nav-link" data-section="testina">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="3" width="12" height="11" rx="2"></rect>
+            <path d="M12 14l-2 6h4l-2-6z"></path>
+            <path d="M9 7h6"></path>
+            <path d="M9 10h4"></path>
+          </svg>
+          <span>10. Smontaggio Testina</span>
+        </a>
       </nav>
 
       <div class="sidebar-footer">
@@ -265,6 +274,7 @@
             <button type="button" class="chip-btn" data-quick-search="bridging">Bridging 0.2</button>
             <button type="button" class="chip-btn" data-quick-search="M5">Vite M5</button>
             <button type="button" class="chip-btn" data-quick-search="bundle">Import / Export</button>
+            <button type="button" class="chip-btn" data-quick-search="testina">Smontaggio Testina</button>
           </div>
         </section>
 
@@ -1853,6 +1863,218 @@
             </article>
           </div>
         </section>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 10: SMONTAGGIO TESTINA KOBRA X (ACE GEN2)                -->
+        <!-- ================================================================ -->
+        <section id="testina" class="guide-section" data-section-id="testina">
+          <div class="section-header">
+            <div class="section-index section-index-orange">10</div>
+            <div>
+              <h2 class="section-title">GUIDA COMPLETA: Come smontare la testina di stampa Anycubic Kobra X e rimuovere l'Hotend / Cutter (ACE GEN2)</h2>
+              <p class="section-desc">Procedura passo-passo in 6 step per manutenzione, rimozione <em>blob of death</em> e sostituzione del gruppo Hotend / Cutter sul banco da lavoro.</p>
+            </div>
+          </div>
+
+          <!-- Infografica Principale -->
+          <figure class="figure-card figure-card-orange searchable-item" data-keywords="testina smontaggio anycubic kobra x hotend cutter ace gen2 bowden carrello x cover ventola connettori estensimetro strain gauge termocoppia riscaldatore schema illustrazione">
+            <button
+              type="button"
+              class="figure-btn lightbox-trigger"
+              data-lightbox-src="./assets/img/testina.jpg?v=0.8.0"
+              data-lightbox-title="Guida smontaggio testina Anycubic Kobra X: procedura passo-passo (1–6) per rimuovere il gruppo Hotend / Cutter"
+              aria-label="Espandi infografica smontaggio testina Kobra X"
+            >
+              <img src="./assets/img/testina.jpg?v=0.8.0" alt="Infografica a 6 passi per smontare la testina di stampa Anycubic Kobra X e rimuovere il gruppo Hotend e Cutter ACE GEN2" loading="lazy">
+              <span class="zoom-badge zoom-badge-orange" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  <line x1="11" y1="8" x2="11" y2="14"></line>
+                  <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
+                Espandi infografica
+              </span>
+            </button>
+            <figcaption class="figure-caption">
+              <strong>Mappa visiva completa (Step 1–6):</strong> segui i riquadri numerati per scollegare e smontare in sicurezza la testina ACE GEN2 di Anycubic Kobra X. Clicca per lo zoom ad alta definizione.
+            </figcaption>
+          </figure>
+
+          <!-- Avvertenza Critica -->
+          <div class="callout callout-danger searchable-item" data-keywords="avvertenza critica spenta scollegata freddo estensimetro strain gauge fili microscopici fragili non torcere non pinzare">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <div>
+              <strong>AVVERTENZA CRITICA — Sicurezza prima di iniziare:</strong>
+              <ul class="bullet-list" style="margin-top: 6px; color: inherit;">
+                <li>Operare esclusivamente a <strong>macchina spenta</strong>, <strong>scollegata dalla rete elettrica</strong> e con <strong>ugello a temperatura ambiente</strong> (completamente freddo).</li>
+                <li><strong>Fragilità dell'estensimetro (Strain Gauge):</strong> i fili sono microscopici e si rompono facilmente. Non torcerli e non pinzarli mai durante l'estrazione o il rimontaggio.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Intro & Attrezzatura -->
+          <div class="cards-grid cards-grid-2">
+            <article class="card searchable-item" data-keywords="introduzione quando serve smontare testina manutenzione blocchi filamento blob of death sostituzione hotend cutter ace gen2 jig banco">
+              <div class="card-header">
+                <div>
+                  <div class="card-badges">
+                    <span class="badge badge-accent">1 · Introduzione</span>
+                    <span class="badge badge-neutral">ACE GEN2</span>
+                  </div>
+                  <h3 class="card-title">Quando serve smontare la testina</h3>
+                </div>
+              </div>
+              <p class="card-subtitle">
+                Questa procedura è fondamentale per la <strong>manutenzione straordinaria</strong>, la rimozione di <strong>blocchi di filamento</strong>, il recupero da <strong><em>blob of death</em></strong> e la <strong>sostituzione del gruppo Hotend / Cutter ACE GEN2</strong>.
+              </p>
+              <div class="card-note">
+                <strong>Vantaggio pratico:</strong> smontare l'intera testina richiede solo pochi minuti e permette di lavorare comodamente su un <strong>banco o jig di servizio</strong>, evitando di piegare o danneggiare i cablaggi direttamente sulla stampante.
+              </div>
+            </article>
+
+            <article class="card card-featured searchable-item" data-keywords="attrezzatura necessaria brugola allen 2.0 2.5 cacciavite piatto pinzette vaschetta magnetica porta viti jig supporto servizio">
+              <div class="card-header">
+                <div>
+                  <div class="card-badges">
+                    <span class="badge badge-orange">2 · Attrezzatura</span>
+                    <span class="badge badge-neutral">Checklist Banco</span>
+                  </div>
+                  <h3 class="card-title">Attrezzatura Necessaria</h3>
+                </div>
+              </div>
+              <ul class="bullet-list">
+                <li><strong>Chiave a brugola da <code>2.0 mm</code></strong> — canale Bowden superiore e viti ventola pezzo</li>
+                <li><strong>Chiave a brugola da <code>2.5 mm</code></strong> — 4 viti di fissaggio al carrello X</li>
+                <li><strong>Cacciavite piatto di precisione o pinzette</strong> — per scollegare i connettori interni</li>
+                <li><strong>Vaschetta magnetica porta-viti</strong> — per non perdere viteria fine</li>
+                <li><em>Opzionale:</em> <strong>Supporto / Jig di servizio</strong> per appoggiare la testina in verticale</li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- I 6 Passi Dettagliati -->
+          <div class="subsection-block">
+            <div class="subsection-header">
+              <span class="badge badge-accent">3 · Procedura 1–6</span>
+              <h3 class="subsection-title">I 6 Passi Dettagliati (Riferimento Infografica)</h3>
+            </div>
+
+            <div class="cards-grid cards-grid-2">
+              <!-- Passo 1 -->
+              <article class="card step-card searchable-item" data-keywords="passo 1 rimozione canale tubi bowden allen 2 mm collettore superiore filamento tagliarlo a filo">
+                <div class="step-card-head">
+                  <span class="step-num step-num-lg">1</span>
+                  <div>
+                    <h4 class="card-title">Rimozione canale tubi Bowden</h4>
+                    <span class="badge badge-neutral">Allen 2.0 mm</span>
+                  </div>
+                </div>
+                <p class="step-card-text">
+                  Svitare le <strong>due viti superiori</strong> con chiave Allen da <code>2 mm</code> che bloccano il collettore superiore dei tubi Bowden. Sollevare con delicatezza il blocco verso l'alto.
+                </p>
+                <div class="card-note">
+                  <strong>Nota:</strong> se c'è filamento bloccato all'interno, tagliarlo a filo prima di sollevare il collettore.
+                </div>
+              </article>
+
+              <!-- Passo 2 -->
+              <article class="card step-card searchable-item" data-keywords="passo 2 smontaggio carrello x 4 viti montaggio piastra allen 2.5 mm sostenere testina">
+                <div class="step-card-head">
+                  <span class="step-num step-num-lg">2</span>
+                  <div>
+                    <h4 class="card-title">Smontaggio dal Carrello X</h4>
+                    <span class="badge badge-neutral">Allen 2.5 mm</span>
+                  </div>
+                </div>
+                <p class="step-card-text">
+                  Lavorando dal retro o inclinando la visuale, individuare le <strong>4 viti di montaggio</strong> sulla piastra del carrello (<code>2 superiori</code>, <code>2 inferiori</code>). Usare la chiave Allen da <code>2.5 mm</code> per rimuoverle, <strong>sostenendo la testina con la mano</strong> per evitare che cada, quindi sfilare il blocco dal carrello.
+                </p>
+              </article>
+
+              <!-- Passo 3 -->
+              <article class="card step-card searchable-item" data-keywords="passo 3 cover posteriore scollegamento cavo principale pressacavo connettore generale banco lavoro">
+                <div class="step-card-head">
+                  <span class="step-num step-num-lg">3</span>
+                  <div>
+                    <h4 class="card-title">Rimozione cover posteriore e cavo principale</h4>
+                    <span class="badge badge-neutral">A scatto</span>
+                  </div>
+                </div>
+                <p class="step-card-text">
+                  Sganciare la <strong>cover posteriore a scatto</strong> della testina, rimuovere il <strong>pressacavo</strong> del cablaggio principale e scollegare con fermezza il <strong>connettore generale</strong> afferrando il corpo plastico del connettore (mai i fili). Ora la testina è libera e pronta per il banco da lavoro.
+                </p>
+              </article>
+
+              <!-- Passo 4 -->
+              <article class="card step-card searchable-item" data-keywords="passo 4 cover frontale bianca ace gen2 anycubic ventola pezzo 2 viti laterali allen 2 mm connettore interno">
+                <div class="step-card-head">
+                  <span class="step-num step-num-lg">4</span>
+                  <div>
+                    <h4 class="card-title">Rimozione cover frontale e ventola pezzo</h4>
+                    <span class="badge badge-neutral">Allen 2.0 mm</span>
+                  </div>
+                </div>
+                <p class="step-card-text">
+                  Rimuovere la <strong>cover frontale bianca</strong> (marchiata <em>ACE GEN2 / Anycubic</em>). Svitare le <strong>2 viti laterali</strong> che fissano la ventola pezzo inferiore e sfilarla delicatamente verso il basso, scollegandone il connettore interno.
+                </p>
+              </article>
+
+              <!-- Passo 5 -->
+              <article class="card step-card card-orange-accent searchable-item" data-keywords="passo 5 scollegamento connettori interni scheda estensimetro strain gauge sinistra riscaldatore termocoppia destra chiave innesto pinzette">
+                <div class="step-card-head">
+                  <span class="step-num step-num-lg step-num-orange">5</span>
+                  <div>
+                    <h4 class="card-title">Scollegamento connettori interni sulla scheda</h4>
+                    <span class="badge badge-orange">Massima Cautela</span>
+                  </div>
+                </div>
+                <p class="step-card-text">Identificare i <strong>3 connettori critici</strong> sulla scheda interna:</p>
+                <ul class="bullet-list">
+                  <li><strong>A sinistra:</strong> connettore dell'<strong>estensimetro (strain gauge)</strong> — maneggiare con estrema cautela.</li>
+                  <li><strong>A destra:</strong> connettore <strong>riscaldatore</strong> (più spesso) e <strong>termocoppia</strong> (entrambi con chiave d'innesto).</li>
+                </ul>
+                <p class="step-card-text">
+                  Scollegarli tutti e tre aiutandosi con un piccolo cacciavite o pinzette, <strong>senza tirare i cavetti</strong>.
+                </p>
+              </article>
+
+              <!-- Passo 6 -->
+              <article class="card step-card searchable-item" data-keywords="passo 6 estrazione gruppo hotend cutter calza silicone 2 viti fissaggio laterali frenafiletti spanare teste">
+                <div class="step-card-head">
+                  <span class="step-num step-num-lg">6</span>
+                  <div>
+                    <h4 class="card-title">Estrazione del gruppo Hotend / Cutter</h4>
+                    <span class="badge badge-neutral">Frenafiletti</span>
+                  </div>
+                </div>
+                <p class="step-card-text">
+                  Rimuovere la <strong>calza in silicone</strong> inferiore. Svitare le <strong>2 viti di fissaggio laterali</strong> che bloccano l'hotend al corpo della testina (attenzione al <strong>frenafiletti di fabbrica</strong> per non spanare le teste). Sfilare verso il basso l'intero gruppo <strong>Hotend + Cutter</strong> accompagnandone i cavi.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Consiglio LayerZero3D per il Rimontaggio -->
+          <div class="callout callout-info card-wide searchable-item" data-keywords="consiglio layerzero3d rimontaggio linguetta centraggio retro scanalatura piastra posteriore percorso cavi schiacciati cover">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <div>
+              <strong>CONSIGLIO DELL'ESPERTO (LayerZero3D) — Per il rimontaggio:</strong>
+              <ul class="bullet-list" style="margin-top: 6px;">
+                <li>Sul retro del gruppo <strong>Hotend / Cutter</strong> è presente una <strong>linguetta di centraggio</strong> che deve entrare esattamente nella scanalatura della piastra posteriore prima di stringere le viti.</li>
+                <li>Verificare il percorso di tutti i cavi (in particolare quelli dello <em>strain gauge</em>) per evitare che vengano schiacciati o pizzicati rimettendo le cover.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
       </main>
 
       <!-- Footer -->
@@ -1861,7 +2083,7 @@
           <div class="footer-left">
             <strong>LayerZero3D</strong>
             <span class="footer-sep" aria-hidden="true">·</span>
-            <span class="version-pill" data-app-version>v0.7.7</span>
+            <span class="version-pill" data-app-version>v0.8.0</span>
           </div>
           <div class="footer-right">
             <a href="https://github.com/debartoloa" target="_blank" rel="noopener noreferrer" class="footer-link">
@@ -1928,7 +2150,7 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="./app.js?v=0.7.7" defer></script>
-  <script src="./profiles.js?v=0.7.7" defer></script>
+  <script src="./app.js?v=0.8.0" defer></script>
+  <script src="./profiles.js?v=0.8.0" defer></script>
 </body>
 </html>

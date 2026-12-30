@@ -2,6 +2,17 @@
 
 Tutte le modifiche rilevanti a **LayerZero3D** sono documentate in questo file secondo il formato [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e [Semantic Versioning](https://semver.org/).
 
+## [0.8.0] - 2026-12-30
+
+### Added
+- **Section 10 — Anycubic Kobra X Printhead Disassembly & Hotend/Cutter Guide (ACE GEN2):**
+  - Embedded `assets/img/testina.jpg` infographic with full-screen zoomable lightbox and offline precache in `sw.js`.
+  - Added Introduction ("When needed"), Required Tools box (`2.0 mm` / `2.5 mm` Allen keys, tweezers/flathead, magnetic tray, optional service jig), Critical Safety Warning (powered off, unplugged, cold nozzle, fragile strain gauge wires), all **6 detailed step cards** referencing the infographic, and LayerZero3D Reassembly Tip (rear alignment tab & cable routing).
+  - Added sidebar entry (`10. Smontaggio Testina`) and quick search filter chip (`Smontaggio Testina`).
+
+### Changed
+- Aligned version to `v0.8.0` across all assets, `version.json`, `README.md`, and CLI checks.
+
 ## [0.7.7] - 2026-12-29
 
 ### Fixed

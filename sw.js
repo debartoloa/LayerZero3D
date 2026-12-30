@@ -3,13 +3,13 @@
  * Strategy: Network-First with Cache Fallback (Offline-Ready)
  */
 
-const CACHE_NAME = 'layerzero3d-v0.7.7';
+const CACHE_NAME = 'layerzero3d-v0.8.0';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=0.7.7',
-  './app.js?v=0.7.7',
-  './profiles.js?v=0.7.7',
+  './styles.css?v=0.8.0',
+  './app.js?v=0.8.0',
+  './profiles.js?v=0.8.0',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
@@ -19,7 +19,8 @@ const CORE_ASSETS = [
   './assets/img/rippling.jpeg',
   './assets/img/supporti.jpg',
   './assets/img/tesa.jpg?v=0.7.3',
-  './assets/img/tolleranze.jpg'
+  './assets/img/tolleranze.jpg',
+  './assets/img/testina.jpg?v=0.8.0'
 ];
 
 self.addEventListener('install', (event) => {

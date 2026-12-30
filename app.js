@@ -6,7 +6,7 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = 'v0.7.7';
+  const APP_VERSION = 'v0.8.0';
   const STORAGE_KEY = 'layerzero3d_checklists_v1';
 
   /* ========================================================================

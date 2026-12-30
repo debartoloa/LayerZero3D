@@ -1,6 +1,6 @@
 /* ==========================================================================
    LayerZero3D — Dark Maker UI (Zero-Build Vanilla CSS3)
-   Version: v0.7.7
+   Version: v0.8.0
    ========================================================================== */
 
 :root {
@@ -804,6 +804,29 @@ input {
   background: var(--orange-soft);
   border-color: var(--orange-border);
   color: var(--orange-bright);
+}
+
+.step-card {
+  gap: 12px;
+}
+
+.step-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.step-num-lg {
+  width: 32px;
+  height: 32px;
+  font-size: 0.92rem;
+}
+
+.step-card-text {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
 }
 
 /* ==========================================================================
