@@ -18,7 +18,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAARISURBVHhe7dwhq2VVHMbhWxwu3HDFEZM2JxkcsGgQrkVEhAFBJpgsFkFsVoNFizjBZJ0v4KeY7McwCAoG05H/0SB7NpvDuWedtdZ7n/DALXPYe60fb9rMxdX1/Zur6/vfQIKLf/94eQcJBE0UQRNF0EQRNFEETRRBE0XQRBE0UQRNFEETRdBEETRRBE0UQRNF0EQRNFEETRRBE+XkQV/ePNq98NX3cJDqZdnQbZw86HrIi193cJDqZdnQbQiargRNlOmCvvf02e7q6yewVz1MHXS9xCuvvg571YOgiSFoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogj6zN7/6OPdt9/9MI163uU7jEzQZ/bGw7d3v/3+5+6Pv/4eXj1nPe/yHUYm6A6e/PTzc/GMqJ5z+eyjE3QHM6z0jOtcBN3J6Cs94zoXQXcy8krPus5F0B2NutKzrnMRdEcjrvTM61wE3dloKz3zOhdBdzbSSs++zkXQAxhlpWdf5yLoAYyw0gnrXAQ9iN4rnbDORdCD6LnSKetcBD2QXiudss5F0APpsdJJ61wEPZhzr3TSOhdBD+acK522zkXQAzrXSqetcxH0gM6x0onrXAQ9qNYrnbjORdCDarnSqetcBD2wViudus5F0ANrsdLJ61wEPbhTr3TyOhdBD+6UK52+zkXQEzjVSqevcxH0BE6x0ndhnYugJ3Hblb4L61wEPYnbrPRdWeci6Il89vmXz/3voIeof7f8rVSCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCbuC1Bw93D958N1695/LdexN0A3XZb733Sbx6z+W79yboBgTdj6AbEHQ/gm5A0P0IugFB9yPoBgTdj6AbEHQ/gm5A0P0IugFB9yPoBgTdj6AbEHQ/gm7Atxz9CJoogiaKoIkiaKIImiiCJoqgiSLoA730zge768dfcIQ6u+V5tiLoA9XFXP74C0eos1ueZyuCPpCgjyfoDYKej6A3CHo+gt4g6PkIeoOg5yPoDYKej6A3CHo+gt4g6PkIeoOg5yPoDYKej6A39AratxzH8y3Hhl5BMwdBE0XQRBE0UQRNFEETRdD/8+KHn+5/j/Oqc1/exbHq9wT9n+VhcB4t71DQKwdOWy3vUNArB05bLe9Q0CsHTlst71DQKwdOWy3vUNArB05bLe9Q0CsHTlst71DQKwdOWy3vUNArB05bLe9Q0CsHTlst71DQKwdOWy3v8E4H7VuOPnzL0Sho5idoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkyfdD3nj7bvwSU6mHqoGGLoIkiaKIMH/TlzaP9Q8IhqpdlQ7dx8qChJ0ETRdBEETRRBE0UQRNF0EQRNFEETRRBE0UQRBE0UQRNFEETRdBEETRRBE0UQRNF0ET5ByKEpai+q9UEAAAAAElFTkSuQmCC">
-  <link rel="stylesheet" href="./styles.css?v=0.8.1">
+  <link rel="stylesheet" href="./styles.css?v=0.8.2">
 </head>
 <body>
   <div id="app-container" class="app-shell">
@@ -46,7 +46,7 @@
             <span class="brand-text">
               <span class="brand-title-row">
                 <strong>LayerZero3D</strong>
-                <span class="version-pill" data-app-version>v0.8.1</span>
+                <span class="version-pill" data-app-version>v0.8.2</span>
               </span>
               <small class="desktop-only">Kobra X · Field Manual</small>
             </span>
@@ -253,56 +253,78 @@
       <main class="main-content" id="main-content">
         <!-- Hero Banner -->
         <section class="hero" aria-label="Intestazione profilo stampante">
-          <div class="hero-top">
-            <span class="badge badge-accent">FDM Technical Reference</span>
-            <span class="badge badge-neutral">Anycubic Slicer Next</span>
-            <span class="badge badge-neutral">Fusion 360 &amp; Tinkercad</span>
-          </div>
-          <h1 class="hero-title">LayerZero3D — Manuale Operativo <span class="text-accent">Kobra X</span></h1>
-          <p class="hero-subtitle">
-            Parametri verificati sul campo per <strong>Anycubic Kobra X</strong> con ugello <strong>0.4 mm in acciaio temprato</strong> e <strong>piatto PEI ruvido</strong>. Tocca qualsiasi valore per copiarlo direttamente nello slicer.
-          </p>
-          <div class="quick-filters" aria-label="Filtri rapidi">
-            <button type="button" class="chip-btn" data-quick-search="PETG">PETG</button>
-            <button type="button" class="chip-btn" data-quick-search="rippling">Rippling / Onde</button>
-            <button type="button" class="chip-btn" data-quick-search="tolleranze">Tolleranze</button>
-            <button type="button" class="chip-btn" data-quick-search="warping">Warping</button>
-            <button type="button" class="chip-btn" data-quick-search="mouse ears">Mouse Ears</button>
-            <button type="button" class="chip-btn" data-quick-search="step">STEP / 3MF</button>
-            <button type="button" class="chip-btn" data-quick-search="supporti">Supporti Albero</button>
-            <button type="button" class="chip-btn" data-quick-search="tesa">Tesa / Brim</button>
-            <button type="button" class="chip-btn" data-quick-search="bridging">Bridging 0.2</button>
-            <button type="button" class="chip-btn" data-quick-search="M5">Vite M5</button>
-            <button type="button" class="chip-btn" data-quick-search="bundle">Import / Export</button>
-            <button type="button" class="chip-btn" data-quick-search="testina">Smontaggio Testina</button>
-          </div>
+          <div class="hero-layout">
+            <div class="hero-copy">
+              <div class="hero-top">
+                <span class="badge badge-accent">FDM Technical Reference</span>
+                <span class="badge badge-neutral">Anycubic Slicer Next</span>
+                <span class="badge badge-neutral">Fusion 360 &amp; Tinkercad</span>
+              </div>
+              <h1 class="hero-title">LayerZero3D — Manuale Operativo <span class="text-accent">Kobra X</span></h1>
+              <p class="hero-subtitle">
+                Parametri verificati sul campo per <strong>Anycubic Kobra X</strong> con ugello <strong>0.4 mm in acciaio temprato</strong> e <strong>piatto PEI ruvido</strong>. Tocca qualsiasi valore per copiarlo direttamente nello slicer.
+              </p>
+              <div class="quick-filters" aria-label="Filtri rapidi">
+                <button type="button" class="chip-btn" data-quick-search="PETG">PETG</button>
+                <button type="button" class="chip-btn" data-quick-search="rippling">Rippling / Onde</button>
+                <button type="button" class="chip-btn" data-quick-search="tolleranze">Tolleranze</button>
+                <button type="button" class="chip-btn" data-quick-search="warping">Warping</button>
+                <button type="button" class="chip-btn" data-quick-search="mouse ears">Mouse Ears</button>
+                <button type="button" class="chip-btn" data-quick-search="step">STEP / 3MF</button>
+                <button type="button" class="chip-btn" data-quick-search="supporti">Supporti Albero</button>
+                <button type="button" class="chip-btn" data-quick-search="tesa">Tesa / Brim</button>
+                <button type="button" class="chip-btn" data-quick-search="bridging">Bridging 0.2</button>
+                <button type="button" class="chip-btn" data-quick-search="M5">Vite M5</button>
+                <button type="button" class="chip-btn" data-quick-search="bundle">Import / Export</button>
+                <button type="button" class="chip-btn" data-quick-search="testina">Smontaggio Testina</button>
+              </div>
 
-          <div class="hero-resources" aria-label="Risorse tecniche rapide Kobra X">
-            <a class="resource-pill" href="./docs/Anycubic-Kobra-X-Printhead-Technical-Guide.pdf" target="_blank" rel="noopener noreferrer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-              </svg>
-              <span>Guida PDF Testina</span>
-            </a>
-            <a class="resource-pill resource-pill-orange" href="./assets/3d/ACE-GEN2-KobraX-Printhead-Jig-v1.03-KIT-Standing-Dock.3mf" download="ACE-GEN2-KobraX-Printhead-Jig-v1.03-KIT-Standing-Dock.3mf">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                <line x1="12" y1="22.08" x2="12" y2="12"></line>
-              </svg>
-              <span>Service Jig .3MF (B. Cabalic)</span>
-            </a>
-            <a class="resource-pill" href="https://wiki.anycubic.com/en/fdm-3d-printer/anycubic-kobra-x" target="_blank" rel="noopener noreferrer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-              <span>Wiki Ufficiale Anycubic</span>
-            </a>
+              <div class="hero-resources" aria-label="Risorse tecniche rapide Kobra X">
+                <a class="resource-pill" href="./docs/Anycubic-Kobra-X-Printhead-Technical-Guide.pdf" target="_blank" rel="noopener noreferrer">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                  </svg>
+                  <span>Guida PDF Testina</span>
+                </a>
+                <a class="resource-pill resource-pill-orange" href="./assets/3d/ACE-GEN2-KobraX-Printhead-Jig-v1.03-KIT-Standing-Dock.3mf" download="ACE-GEN2-KobraX-Printhead-Jig-v1.03-KIT-Standing-Dock.3mf">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                  </svg>
+                  <span>Service Jig .3MF (B. Cabalic)</span>
+                </a>
+                <a class="resource-pill" href="https://wiki.anycubic.com/en/fdm-3d-printer/anycubic-kobra-x" target="_blank" rel="noopener noreferrer">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                  <span>Wiki Ufficiale Anycubic</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="hero-visual">
+              <button
+                type="button"
+                class="hero-printer-btn lightbox-trigger"
+                data-lightbox-src="./assets/img/kobra-x-hero.png"
+                data-lightbox-title="Anycubic Kobra X — Volume di stampa 260 × 260 × 260 mm · ACE GEN2"
+                aria-label="Ingrandisci immagine Anycubic Kobra X"
+              >
+                <img
+                  src="./assets/img/kobra-x-hero.png"
+                  alt="Stampante 3D Anycubic Kobra X con volume di stampa 260x260x260 mm e modulo multicolore ACE GEN2"
+                  width="380"
+                  height="520"
+                  loading="eager"
+                >
+              </button>
+            </div>
           </div>
         </section>
 
@@ -2163,7 +2185,7 @@
           <div class="footer-left">
             <strong>LayerZero3D</strong>
             <span class="footer-sep" aria-hidden="true">·</span>
-            <span class="version-pill" data-app-version>v0.8.1</span>
+            <span class="version-pill" data-app-version>v0.8.2</span>
           </div>
           <div class="footer-right">
             <a href="https://github.com/debartoloa" target="_blank" rel="noopener noreferrer" class="footer-link">
@@ -2230,7 +2252,7 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="./app.js?v=0.8.1" defer></script>
-  <script src="./profiles.js?v=0.8.1" defer></script>
+  <script src="./app.js?v=0.8.2" defer></script>
+  <script src="./profiles.js?v=0.8.2" defer></script>
 </body>
 </html>

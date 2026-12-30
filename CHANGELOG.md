@@ -2,6 +2,12 @@
 
 Tutte le modifiche rilevanti a **LayerZero3D** sono documentate in questo file secondo il formato [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e [Semantic Versioning](https://semver.org/).
 
+## [0.8.2] - 2026-12-30
+
+### Added
+- Trimmed and scaled the transparent **Anycubic Kobra X** render (`380×520`, `assets/img/kobra-x-hero.png`) and placed it cleanly on the right side of the Hero banner (with lightbox zoom on click, responsive stacking on mobile, and offline precache in `sw.js`).
+- Aligned version to `v0.8.2` across all assets, `version.json`, `README.md`, and CLI checks.
+
 ## [0.8.1] - 2026-12-30
 
 ### Added

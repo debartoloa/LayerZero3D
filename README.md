@@ -4,7 +4,7 @@
 
 **Interactive FDM 3D Printing Field Manual & Profile Manager for Anycubic Kobra X**
 
-[![Version](https://img.shields.io/badge/version-v0.8.1-00d2ff?style=for-the-badge)](https://github.com/debartoloa/LayerZero3D/releases)
+[![Version](https://img.shields.io/badge/version-v0.8.2-00d2ff?style=for-the-badge)](https://github.com/debartoloa/LayerZero3D/releases)
 [![Live PWA](https://img.shields.io/badge/Live_App-GitHub_Pages-161e29?style=for-the-badge&logo=github)](https://debartoloa.github.io/LayerZero3D/)
 [![Stack](https://img.shields.io/badge/Stack-Vanilla_HTML%20%7C%20CSS%20%7C%20JS-ff6b00?style=for-the-badge)](https://debartoloa.github.io/LayerZero3D/)
 [![Offline Ready](https://img.shields.io/badge/PWA-Offline_Ready-00d2ff?style=for-the-badge)](https://debartoloa.github.io/LayerZero3D/)
@@ -90,6 +90,7 @@ LayerZero3D/
 │   ├── bundles/
 │   │   └── Anycubic_Kobra_X_0.4_nozzle_CLEAN.anycubic_printer
 │   └── img/
+│       ├── kobra-x-hero.png    # Transparent Kobra X render (380x520) for hero banner
 │       ├── profili-install.jpg # Profile selection & install guide
 │       ├── warping.jpg         # Warping causes & fixes diagram
 │       ├── rippling.jpeg       # First-layer rippling diagram
@@ -136,5 +137,5 @@ bash tests/run_all.sh
 ---
 
 <div align="center">
-  <sub>Maintained by <a href="https://github.com/debartoloa">@debartoloa</a> · Current release: <code>v0.8.1</code></sub>
+  <sub>Maintained by <a href="https://github.com/debartoloa">@debartoloa</a> · Current release: <code>v0.8.2</code></sub>
 </div>
