@@ -9,7 +9,7 @@
   const SCHEMA_ID = 'layerzero3d-profile';
   const SCHEMA_VERSION = '1.0';
   const STORAGE_KEY = 'layerzero3d_profiles_v5';
-  const APP_VERSION = 'v0.8.4';
+  const APP_VERSION = 'v0.8.5';
   const DEFAULT_BUNDLE_URL = './assets/bundles/Anycubic_Kobra_X_0.4_nozzle_CLEAN.anycubic_printer';
 
   /* ========================================================================

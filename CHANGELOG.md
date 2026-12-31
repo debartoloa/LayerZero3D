@@ -2,6 +2,12 @@
 
 Tutte le modifiche rilevanti a **LayerZero3D** sono documentate in questo file secondo il formato [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e [Semantic Versioning](https://semver.org/).
 
+## [0.8.5] - 2026-12-31
+
+### Fixed
+- **Anycubic Slicer Next Hardened Steel & all plate temperature keys:** updated `nozzle_temperature_HS`, `nozzle_temperature_initial_layer_HS`, `hot_plate_temp*`, `textured_cool_plate_temp*`, and `supertack_plate_temp*` (in addition to `cool_plate_temp*` and `textured_plate_temp*`) across all 4 filament profiles in `assets/bundles/Anycubic_Kobra_X_0.4_nozzle_CLEAN.anycubic_printer`.
+- Aligned version to `v0.8.5` across all assets, `version.json`, `sw.js`, `README.md`, and CLI checks.
+
 ## [0.8.4] - 2026-12-31
 
 ### Changed

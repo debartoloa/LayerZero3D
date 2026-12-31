@@ -70,11 +70,11 @@ if command -v node >/dev/null 2>&1; then
 fi
 
 # Verify version alignment & PWA compliance
-grep -q "v0.8.4" index.html && echo "[OK] Version v0.8.4 present in index.html"
-grep -q "v0.8.4" app.js && echo "[OK] Version v0.8.4 present in app.js"
-grep -q "v0.8.4" profiles.js && echo "[OK] Version v0.8.4 present in profiles.js"
-grep -q "v0.8.4" sw.js && echo "[OK] Version v0.8.4 present in sw.js"
-grep -q "v0.8.4" version.json && echo "[OK] Version v0.8.4 present in version.json"
+grep -q "v0.8.5" index.html && echo "[OK] Version v0.8.5 present in index.html"
+grep -q "v0.8.5" app.js && echo "[OK] Version v0.8.5 present in app.js"
+grep -q "v0.8.5" profiles.js && echo "[OK] Version v0.8.5 present in profiles.js"
+grep -q "v0.8.5" sw.js && echo "[OK] Version v0.8.5 present in sw.js"
+grep -q "v0.8.5" version.json && echo "[OK] Version v0.8.5 present in version.json"
 grep -q 'name="mobile-web-app-capable" content="yes"' index.html && echo "[OK] mobile-web-app-capable meta present"
 grep -q 'rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,' index.html && echo "[OK] Inline Base64 apple-touch-icon present"
 
