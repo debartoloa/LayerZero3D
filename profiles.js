@@ -8,8 +8,8 @@
 
   const SCHEMA_ID = 'layerzero3d-profile';
   const SCHEMA_VERSION = '1.0';
-  const STORAGE_KEY = 'layerzero3d_profiles_v4';
-  const APP_VERSION = 'v0.8.3';
+  const STORAGE_KEY = 'layerzero3d_profiles_v5';
+  const APP_VERSION = 'v0.8.4';
   const DEFAULT_BUNDLE_URL = './assets/bundles/Anycubic_Kobra_X_0.4_nozzle_CLEAN.anycubic_printer';
 
   /* ========================================================================
@@ -55,9 +55,9 @@
           brand: 'Filamentor-ProfLAB',
           material: 'PLA',
           nozzleFirstC: 215,
-          nozzleOtherC: 205,
-          bedFirstC: 60,
-          bedOtherC: 60,
+          nozzleOtherC: 210,
+          bedFirstC: 45,
+          bedOtherC: 40,
           flowRatio: 0.96,
           maxVolumetricSpeed: 13,
           fanOffLayers: 3,
@@ -67,7 +67,7 @@
           fanMaxTimeS: 12,
           dryingTempC: 50,
           dryingHours: 4,
-          notes: 'Bundle base Anycubic_Kobra_X_0.4_nozzle_CLEAN.',
+          notes: 'UniTak3D Cold Plate (Lato Opaco): piatto 45/40 °C (range 30–50 °C), nozzle 215/210 °C.',
           updatedAt: ts
         },
         {
@@ -77,8 +77,8 @@
           material: 'PLA',
           nozzleFirstC: 215,
           nozzleOtherC: 210,
-          bedFirstC: 60,
-          bedOtherC: 60,
+          bedFirstC: 45,
+          bedOtherC: 40,
           flowRatio: 0.98,
           maxVolumetricSpeed: 18,
           fanOffLayers: 1,
@@ -88,7 +88,7 @@
           fanMaxTimeS: 12,
           dryingTempC: 50,
           dryingHours: 4,
-          notes: 'Bundle base Anycubic_Kobra_X_0.4_nozzle_CLEAN.',
+          notes: 'UniTak3D Cold Plate (Lato Opaco): piatto 45/40 °C (range 30–50 °C), nozzle 215/210 °C.',
           updatedAt: ts
         },
         {
@@ -96,10 +96,10 @@
           name: 'eSUN PETG Base @Anycubic Kobra X 0.4 nozzle',
           brand: 'eSUN',
           material: 'PETG',
-          nozzleFirstC: 240,
-          nozzleOtherC: 240,
-          bedFirstC: 80,
-          bedOtherC: 75,
+          nozzleFirstC: 250,
+          nozzleOtherC: 245,
+          bedFirstC: 65,
+          bedOtherC: 60,
           flowRatio: 0.96,
           maxVolumetricSpeed: 14,
           fanOffLayers: 3,
@@ -109,7 +109,7 @@
           fanMaxTimeS: 12,
           dryingTempC: 65,
           dryingHours: 6,
-          notes: 'Bundle base Anycubic_Kobra_X_0.4_nozzle_CLEAN.',
+          notes: 'UniTak3D Cold Plate (Lato Lucido): piatto 65/60 °C (range 50–70 °C), nozzle 250/245 °C.',
           updatedAt: ts
         },
         {
@@ -117,10 +117,10 @@
           name: 'eSUN PETG Base LowFan 15-30 @Anycubic Kobra X 0.4 nozzle',
           brand: 'eSUN',
           material: 'PETG',
-          nozzleFirstC: 240,
-          nozzleOtherC: 240,
-          bedFirstC: 80,
-          bedOtherC: 75,
+          nozzleFirstC: 250,
+          nozzleOtherC: 245,
+          bedFirstC: 65,
+          bedOtherC: 60,
           flowRatio: 0.96,
           maxVolumetricSpeed: 16,
           fanOffLayers: 3,
@@ -130,7 +130,7 @@
           fanMaxTimeS: 12,
           dryingTempC: 65,
           dryingHours: 6,
-          notes: 'Bundle base Anycubic_Kobra_X_0.4_nozzle_CLEAN.',
+          notes: 'UniTak3D Cold Plate (Lato Lucido): piatto 65/60 °C (range 50–70 °C), nozzle 250/245 °C.',
           updatedAt: ts
         }
       ]
@@ -425,10 +425,12 @@
 
     const cleanName = String(rawName).trim();
     const bedFirst =
+      parseNumberSafe(obj.cool_plate_temp_initial_layer, null) ??
       parseNumberSafe(obj.textured_plate_temp_initial_layer, null) ??
       parseNumberSafe(obj.hot_plate_temp_initial_layer, null) ??
-      parseNumberSafe(obj.bed_temperature_initial_layer_single, 80);
+      parseNumberSafe(obj.bed_temperature_initial_layer_single, 65);
     const bedOther =
+      parseNumberSafe(obj.cool_plate_temp, null) ??
       parseNumberSafe(obj.textured_plate_temp, null) ??
       parseNumberSafe(obj.hot_plate_temp, null) ??
       parseNumberSafe(obj.bed_temperature_single, bedFirst);

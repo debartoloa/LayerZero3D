@@ -3,18 +3,19 @@
  * Strategy: Network-First with Cache Fallback (Offline-Ready)
  */
 
-const CACHE_NAME = 'layerzero3d-v0.8.3';
+const CACHE_NAME = 'layerzero3d-v0.8.4';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=0.8.3',
-  './app.js?v=0.8.3',
-  './profiles.js?v=0.8.3',
+  './styles.css?v=0.8.4',
+  './app.js?v=0.8.4',
+  './profiles.js?v=0.8.4',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
   './assets/bundles/Anycubic_Kobra_X_0.4_nozzle_CLEAN.anycubic_printer',
   './assets/img/kobra-x-hero.png',
+  './assets/img/cold-plate.jpg',
   './assets/img/profili-install.jpg',
   './assets/img/warping.jpg?v=0.7.2',
   './assets/img/rippling.jpeg',

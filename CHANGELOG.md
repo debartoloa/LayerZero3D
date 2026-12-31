@@ -2,6 +2,14 @@
 
 Tutte le modifiche rilevanti a **LayerZero3D** sono documentate in questo file secondo il formato [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e [Semantic Versioning](https://semver.org/).
 
+## [0.8.4] - 2026-12-31
+
+### Changed
+- **UniTak3D Cold Build Plate (Double Sided Matte + Glossy) temperatures applied to all default filament profiles** (both in `assets/bundles/Anycubic_Kobra_X_0.4_nozzle_CLEAN.anycubic_printer` and `profiles.js` `layerzero3d_profiles_v5`):
+  - **PLA / PLA+ (Matte side, spec 30–50 °C bed / 210–225 °C nozzle):** Bed `45 °C` (1st) / `40 °C`, Nozzle `215 °C` (1st) / `210 °C`.
+  - **PETG (Glossy side, spec 50–70 °C bed / 245–260 °C nozzle):** Bed `65 °C` (1st) / `60 °C`, Nozzle `250 °C` (1st) / `245 °C`.
+- Added the **UniTak3D Cold Build Plate** reference card and zoomable spec sheet (`assets/img/cold-plate.jpg`) inside Section 03, plus offline precache in `sw.js` (`layerzero3d-v0.8.4`).
+
 ## [0.8.3] - 2026-12-30
 
 ### Changed

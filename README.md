@@ -4,7 +4,7 @@
 
 **Interactive FDM 3D Printing Field Manual & Profile Manager for Anycubic Kobra X**
 
-[![Version](https://img.shields.io/badge/version-v0.8.3-00d2ff?style=for-the-badge)](https://github.com/debartoloa/LayerZero3D/releases)
+[![Version](https://img.shields.io/badge/version-v0.8.4-00d2ff?style=for-the-badge)](https://github.com/debartoloa/LayerZero3D/releases)
 [![Live PWA](https://img.shields.io/badge/Live_App-GitHub_Pages-161e29?style=for-the-badge&logo=github)](https://debartoloa.github.io/LayerZero3D/)
 [![Stack](https://img.shields.io/badge/Stack-Vanilla_HTML%20%7C%20CSS%20%7C%20JS-ff6b00?style=for-the-badge)](https://debartoloa.github.io/LayerZero3D/)
 [![Offline Ready](https://img.shields.io/badge/PWA-Offline_Ready-00d2ff?style=for-the-badge)](https://debartoloa.github.io/LayerZero3D/)
@@ -64,11 +64,11 @@ Zero-build, offline-first Progressive Web App engineered for **Anycubic Kobra X*
 The repository ships with [`assets/bundles/Anycubic_Kobra_X_0.4_nozzle_CLEAN.anycubic_printer`](./assets/bundles/Anycubic_Kobra_X_0.4_nozzle_CLEAN.anycubic_printer) preloaded automatically on first launch:
 
 - **Process Profile (1):** `0.20mm TreeStaccoPulito @AC KX 0.4 nozzle`
-- **Filament Profiles (4):**
-  - `Filamentor-ProfLAB PLA Matte @Anycubic Kobra X 0.4 nozzle` (`215/205 °C`, PEI `60/60 °C`, Flow `0.96`, `13 mm³/s`)
-  - `SUNLU PLA PLA+ v2 @Anycubic Kobra X 0.4 nozzle` (`215/210 °C`, PEI `60/60 °C`, Flow `0.98`, `18 mm³/s`)
-  - `eSUN PETG Base @Anycubic Kobra X 0.4 nozzle` (`240/240 °C`, PEI `80/75 °C`, Flow `0.96`, `14 mm³/s`)
-  - `eSUN PETG Base LowFan 15-30 @Anycubic Kobra X 0.4 nozzle` (`240/240 °C`, PEI `80/75 °C`, Flow `0.96`, `16 mm³/s`)
+- **Filament Profiles (4 — calibrated for UniTak3D Cold Build Plate):**
+  - `Filamentor-ProfLAB PLA Matte @Anycubic Kobra X 0.4 nozzle` (`215/210 °C`, Cold Plate Matte `45/40 °C`, Flow `0.96`, `13 mm³/s`)
+  - `SUNLU PLA PLA+ v2 @Anycubic Kobra X 0.4 nozzle` (`215/210 °C`, Cold Plate Matte `45/40 °C`, Flow `0.98`, `18 mm³/s`)
+  - `eSUN PETG Base @Anycubic Kobra X 0.4 nozzle` (`250/245 °C`, Cold Plate Glossy `65/60 °C`, Flow `0.96`, `14 mm³/s`)
+  - `eSUN PETG Base LowFan 15-30 @Anycubic Kobra X 0.4 nozzle` (`250/245 °C`, Cold Plate Glossy `65/60 °C`, Flow `0.96`, `16 mm³/s`)
 
 ---
 
@@ -91,6 +91,7 @@ LayerZero3D/
 │   │   └── Anycubic_Kobra_X_0.4_nozzle_CLEAN.anycubic_printer
 │   └── img/
 │       ├── kobra-x-hero.png    # Transparent Kobra X render (380x520) for hero banner
+│       ├── cold-plate.jpg      # UniTak3D Cold Build Plate official temperature chart
 │       ├── profili-install.jpg # Profile selection & install guide
 │       ├── warping.jpg         # Warping causes & fixes diagram
 │       ├── rippling.jpeg       # First-layer rippling diagram
@@ -137,5 +138,5 @@ bash tests/run_all.sh
 ---
 
 <div align="center">
-  <sub>Maintained by <a href="https://github.com/debartoloa">@debartoloa</a> · Current release: <code>v0.8.3</code></sub>
+  <sub>Maintained by <a href="https://github.com/debartoloa">@debartoloa</a> · Current release: <code>v0.8.4</code></sub>
 </div>
